@@ -31,9 +31,12 @@ export MOBILECOMMONS_AUTH_PASS=<account password>
 export MOBILECOMMONS_PREGTEXT_COMPANY_KEY=<Pregnancy Text(PT) company key>
 export MOBILECOMMONS_PREGTEXT_AUTH_EMAIL=<PT email account>
 export MOBILECOMMONS_PREGTEXT_AUTH_PASS=<PT account password>
+```
 
-# For loader.io testing
-export LOADERIO_VERIFY_KEY=<loader-io key>
+Similarly for StatHat tracking you'll need to set the StatHat EZ key which can be retrieved from your StatHat account.
+```
+# For StatHat report
+export STATHAT_EZ_KEY=<StatHat EZ key>
 ```
 These additions can be added to your `~/.bash_profile` file for local dev.
 
