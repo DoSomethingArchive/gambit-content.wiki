@@ -41,3 +41,8 @@ export STATHAT_EZ_KEY=<StatHat EZ key>
 These additions can be added to your `~/.bash_profile` file for local dev.
 
 On the production server, they reside in `/etc/profile.d/ds-mdata-responder.sh` in order to be set in the environment in case of server restart and such.
+
+To load environment variable changes without restarting the production box:
+```
+$ source /etc/profile.d/ds-mdata-responder.sh
+```
