@@ -14,13 +14,13 @@ Start the node server. From the ds-mdata-responder root directory:
 $ npm install
 
 # Start the node server
-$ node ds-mdata-responder.js
+$ node server.js
 ```
 
 By default, the server will listen on port 4711.
 
 In order to execute certain operations against the Mobile Commons API, some
-values need to be set in the environment.
+values need to be set in your development environment.
 ```
 # Credentials needed for Mobile Commons ops that require authorization
 export MOBILECOMMONS_COMPANY_KEY=<company key>
