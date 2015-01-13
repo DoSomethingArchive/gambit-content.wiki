@@ -25,8 +25,6 @@ To update config files from the local config to those on production, our current
 
 Currently, there's not a one-step process or script to update production config files with those hosted locally. We did this, because there currently is no specific or obvious use case for bulk uploading config documents from local to production. 
 
-###When might we want to pull the config docs down from production to our local? 
-
 ###How can we pull the config docs down from production to our local? 
 We can do this by running the `pull_config.sh` shell script. 
 
