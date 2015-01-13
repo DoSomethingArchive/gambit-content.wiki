@@ -29,6 +29,7 @@ Currently, there's not a one-step process or script to update production config 
 Luckily, [Compose.io backs up all our databases once every 24 hours.](https://docs.compose.io/backups/overview.html)
 
 ###Configuration document models
+####TIPS
 Model for the tips configuration document. Each object corresponds to one section of 
 the campaign tips flow, for instance: "Birthday Mail 2014 - KNOW". 
 ```
