@@ -25,8 +25,5 @@ To update config files from the local config to those on production, our current
 
 Currently, there's not a one-step process or script to update production config files with those hosted locally. We did this, because there currently is no specific or obvious use case for bulk uploading config documents from local to production. 
 
-###How can we pull the config docs down from production to our local? 
-We can do this by running the `pull_config.sh` shell script. 
-
 ###What if something catastrophic happens? What if I drop the production config database? 
 Luckily, [Compose.io backs up all our databases once every 24 hours.](https://docs.compose.io/backups/overview.html)
