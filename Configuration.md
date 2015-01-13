@@ -27,3 +27,24 @@ Currently, there's not a one-step process or script to update production config 
 
 ###What if something catastrophic happens? What if I drop the production config database? 
 Luckily, [Compose.io backs up all our databases once every 24 hours.](https://docs.compose.io/backups/overview.html)
+
+###Configuration document models
+Model for the tips configuration document. Each object corresponds to one section of 
+the campaign tips flow, for instance: "Birthday Mail 2014 - KNOW". 
+```
+{
+
+  // Reassigning the _id value to the unique id of the mData which controls the tips flow. Automatically indexed. 
+  _id : Number,
+
+  // Contextual information about the campaign. For instance: "Fifth Harmony #ImABoss 2014 - DO". 
+  __comments: String,
+
+  // Name of this stage in the tips flow. Also corresponds to the name of the mData. 
+  name : String,
+
+  // Array of optin path IDs corresponding to the messages sent to the user by the tips mData.
+  optins : [Number],
+
+}
+```
