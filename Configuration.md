@@ -49,3 +49,180 @@ the campaign tips flow, for instance: "Birthday Mail 2014 - KNOW".
 
 }
 ```
+####DONORSCHOOSE
+Model for the DonorsChoose SMS configuration document. Each 
+object corresponds to one DonorsChoose donation endgame flow.
+```
+{
+
+  // Reassigning the _id value. 
+  _id : Number,
+
+  // Contextual information about the donorschoose donation flow. 
+  __comments: String,
+
+  // OIP which begins the donation. 
+  start_donation_flow: Number,
+
+  // Error notification OIP. 
+  invalid_state_oip: Number,
+
+  // Error notification OIP. 
+  invalid_zip_oip: Number,
+
+  // OIP sent after DonorsChoose project found. 
+  found_project_ask_name: Number,
+
+  // OIP sent asking for email address to complete transaction. 
+  received_name_ask_email: Number,
+
+  // OIP sent after donation is complete. 
+  donate_complete: Number,
+
+  // Error notification OIP. 
+  error_direct_user_to_restart: Number
+
+}
+```
+####CAMPAIGN_START
+Model for the campaign-start SMS configuration document, where the user is 
+first asked for what stage of the campaign she wants to learn more about,
+and then opted into a conversation explaining that stage. Each 
+object corresponds to one campaign's campaign-start configuration. 
+```
+{
+
+  // Reassigning the _id value to the unique id of the OIP which asks the user a multiple-choice question. Automatically indexed. 
+  _id: Number,
+
+  // Contextual information about the campaign this is configuring. 
+  __comments: String,
+
+  // OIP which corresponds to the KNOW conversation of this campaign. 
+  know: Number,
+
+  // OIP which corresponds to the PLAN conversation of this campaign.
+  plan: Number,
+
+  // OIP which corresponds to the DO conversation of this campaign. 
+  do: Number,
+
+  // OIP which corresponds to the PROVE reportback conversation of this campaign.
+  prove: Number
+
+}
+```
+####START_CAMPAIGN_TRANSITIONS
+Model for the start campaign transitions configuration document. Each 
+object corresponds to one campaign's transition flow which a) opts the 
+user out of the campaign's introductory conversation, and b) opts the 
+user into the main conversation of the campaign. 
+```
+{
+
+  // Reassigning the _id value to the unique id of the mData which controls this campaign transitions flow. 
+  _id : Number,
+
+  // Which campaign this config doc corresponds to. 
+  __comments: String,
+
+  // OIP of the main campaign conversation we're opting the user into. 
+  optin: Number,
+
+  // OIP of the intro campaign conversation we're opting the user out of. 
+  optout: Number
+
+}
+```
+####YES_NO_PATHS
+Model for the yes-no-paths SMS configuration document. This configures any 
+juncture in a campaign flow where the user is asked to respond yes or no, with 
+either answer bringing about a separate conversation flow with a unique OIP. The most 
+common use case of this yes-no-path is when the user is asked if their phone can send photos 
+(has MMS abilities), and she texts back "yes" or "no." Each object corresponds to one 
+`campaign's yes-no-path configuration. 
+```
+{
+
+  // Reassigning the _id value to the incoming OIP--that OIP which asks the user the yes/no question.
+  _id: Number,
+
+  // Contextual information about yes/no question this is configuring for which campaign. 
+  __comments: String,
+
+  // OIP of the conversation the user's opted into if she texts back "yes".
+  yes: Number,
+
+  // OIP of the conversation the user's opted into if she texts back "no".
+  no: Number,
+
+}
+```
+####COMPETITIVE_STORIES
+Model for the competitive_stories configuration document. Each object configures one SMS game. 
+```
+{
+
+  // Reassigning the _id value to our own self-determined competitive story config id. 
+  _id : Number,
+
+  // Contextual information about the game. 
+  __comments: String,
+
+  // Message sent to the alpha after invites are sent to the beta.
+  alpha_wait_oip: Number,
+
+  // After a beta joins, this message is sent to the alpha asking if she wants to start the game. 
+  alpha_start_ask_oip: Number,
+
+  // Message sent to beta asking if she'd like to join the game. 
+  beta_join_ask_oip: Number,
+
+  // Message sent to beta after she's joined, telling her to wait until the game has begun. 
+  beta_wait_oip: Number,
+
+  // Message sent to the beta after she attempts to join a game in progress. Tells her that a solo game will automatically be created for her. 
+  game_in_progress_oip: Number, 
+
+  // Message sent to a user in game 1 after another user in game 1 has joined game 2. Tells original user that a solo game will automatically be created for her.  
+  game_ended_from_exit_oip: Number,
+
+  // The first message of actual gameplay. (Level 1)
+  story_start_oip: Number,
+
+  // A message informing the user about the solo play option. 
+  ask_solo_play : Number,
+
+  // Collection of messages corresponding to the create-from-mobile user flow.
+  mobile_create: {
+
+    // Message sent to alpha, asking her to provide the phone number of the second beta she wants to invite to the game. (First number was already texted back to the message triggered by the create-from-mobile keyword.)
+    ask_beta_1_oip: Number,
+
+    // Asks alpha to provide phone number of third beta. 
+    ask_beta_2_oip: Number, 
+
+    // Error message informing alpha she provided an invalid mobile number. 
+    invalid_mobile_oip: Number,
+
+    // Error message informing that the alpha has not provided enough numbers (>=1) for the game to begin. 
+    not_enough_players_oip: Number,
+
+  },
+
+  // Flags configuring the game's endgame logic. 
+  endgame_config: {
+
+    // At the end of a game, an individual gets endgame feedback. This specifies whether it's "individual-decision-based" (BullyText 2014), or "rankings-within-group-based" (Science Sleuth 2014). 
+    "indiv-message-end-game-format": String,
+
+    // At the end of a game, all individuals in the game get the same feedback related to their group's performance. This could either be null (BullyText 2014), or "group-success-failure-based" (Science Sleuth 2014). 
+    "group-message-end-game-format": String
+
+  },
+
+  // A large object containing configuration for individual levels of gameplay, end-level logic, and end-game logic. 
+  story: {}
+
+}
+```
