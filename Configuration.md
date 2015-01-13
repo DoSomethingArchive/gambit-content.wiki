@@ -23,6 +23,8 @@ To update config files from the local config to those on production, our current
 3. Add the appropriate config document. 
 4. Test. 
 
+Feel free to refer to the *Configuration Document Models* section below to get more context on what should be within the configuration docs added to Compose.io. 
+
 Currently, there's not a one-step process or script to update production config files with those hosted locally. We did this, because there currently is no specific or obvious use case for bulk uploading config documents from local to production. 
 
 ###What if something catastrophic happens? What if I drop the production config database? 
