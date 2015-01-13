@@ -19,6 +19,12 @@ $ node server.js
 
 By default, the server will listen on port 4711.
 
+We first need to ensure that our app has access to a configuration database so that `smsConfigsLoader` can properly bring the config documents into memory when the app first starts up. Note that our app can either connect to the local config database at `mongodb://localhost/config`, or the remote production database specified at (database connection strings specified at `app/config/index.js`)
+
+In order for our local app to function, we either need to 1) set up an environmental variable for the database string of `CONFIG_DB_URI`, and set it to the a production database **or** 2) pull down the contents of the production config database to populate our local database.
+
+We recommend to 2) pull down the contents of the production config database to populate our local. To do this, copy the contents of pull_config.conf, paste it in a newly created file `.pull_config.conf`, populate the environmental variables listed in the file, and then run `pull_config.conf`. 
+
 In order to execute certain operations against the Mobile Commons API, some
 values need to be set in your development environment.
 ```
@@ -27,10 +33,6 @@ export MOBILECOMMONS_COMPANY_KEY=<company key>
 export MOBILECOMMONS_AUTH_EMAIL=<email account>
 export MOBILECOMMONS_AUTH_PASS=<account password>
 
-# Specifically used by the Pregnancy Text
-export MOBILECOMMONS_PREGTEXT_COMPANY_KEY=<Pregnancy Text(PT) company key>
-export MOBILECOMMONS_PREGTEXT_AUTH_EMAIL=<PT email account>
-export MOBILECOMMONS_PREGTEXT_AUTH_PASS=<PT account password>
 ```
 
 Similarly for StatHat tracking you'll need to set the StatHat EZ key which can be retrieved from your StatHat account.
@@ -46,3 +48,4 @@ To load environment variable changes without restarting the production box:
 ```
 $ source /etc/profile.d/ds-mdata-responder.sh
 ```
+
