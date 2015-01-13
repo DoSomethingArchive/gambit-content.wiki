@@ -5,6 +5,16 @@ Because the experiences we want to provide our users isn't supported entirely by
 
 There are a number of different types of configuration documents that the responder uses. The different kinds of configuration documents all have different schemas. Over the course of development of the responder, we've transitioned the config docs from JSON documents hosted **within** the repo to Mongo documents stored within a configuration database.
 
+###Pulling down config documents
+We want to pull down production configuration documents to our local in two situations:
+1. When we first initialize our repo, 
+2. When we've changed the production config, and want to update our local. 
+
+How to do this?  
+Copy the contents of pull_config.conf, paste it in a newly created file `.pull_config.conf`, populate the environmental variables listed in the file, and then run `pull_config.conf`. 
+
+(Note that if we set up an environmental variable for the database string of `CONFIG_DB_URI` on our local, our local app could potentially use the production config database. This isn't recommended, we want to minimize the chances of accidentally pushing to the config database during development.)
+
 ###How can we update the config docs?
 To update config files from the local config to those on production, our current process is to:
 
