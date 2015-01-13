@@ -25,7 +25,7 @@ We first need to ensure that our app has access to a configuration database so t
 
 In order for our local app to function, we either need to 1) set up an environmental variable for the database string of `CONFIG_DB_URI`, and set it to the a production database **or** 2) pull down the contents of the production config database to populate our local database.
 
-We recommend to 2) pull down the contents of the production config database to populate our local. To do this, copy the contents of pull_config.conf, paste it in a newly created file `.pull_config.conf`, populate the environmental variables listed in the file, and then run `pull_config.conf`. 
+We recommend to the second option: to pull down the contents of the production config database to populate our local. (This will minimize the chance of accidentally pushing to the config database while developing.) To do this, copy the contents of pull_config.conf, paste it in a newly created file `.pull_config.conf`, populate the environmental variables listed in the file, and then run `pull_config.conf`. 
 
 ###Mobile Commons API environmental variables
 In order to execute certain operations against the Mobile Commons API, some
@@ -51,6 +51,5 @@ On the production server, they reside in `/etc/profile.d/ds-mdata-responder.sh` 
 ###Loading environmental variables
 To load environment variable changes without restarting the production box:
 ```
-$ source /etc/profile.d/ds-mdata-responder.sh
+$ source `~/.bash_profile`
 ```
-
