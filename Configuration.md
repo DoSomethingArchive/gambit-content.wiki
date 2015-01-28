@@ -131,7 +131,7 @@ user into the main conversation of the campaign.
   // OIP of the main campaign conversation we're opting the user into. 
   optin: Number,
 
-  // OIP of the intro campaign conversation we're opting the user out of. 
+  // Campaign ID (note, not the OIP) of the intro campaign conversation we're opting the user out of. 
   optout: Number
 
 }
