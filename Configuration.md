@@ -11,7 +11,7 @@ We want to pull down production configuration documents to our local in two situ
 2. When we've changed the production config, and want to update our local. 
 
 How to do this?  
-Copy the contents of pull_config.conf, paste it in a newly created file `.pull_config.conf`, populate the environmental variables listed in the file, and then run `sh pull_config.conf`. Note that if the specific config document already exists on our local, it will **not** be overwritten--drop this document first, then run ` shpull-config.conf`. 
+Copy the contents of pull_config.conf, paste it in a newly created file `.pull_config.conf`, populate the environmental variables listed in the file, and then run `sh pull_config.conf`. Note that if the specific config document already exists on our local, it will **not** be overwritten--drop this document first, then run ` sh pull_config.conf`. 
 
 (Note that if we set up an environmental variable for the database string of `CONFIG_DB_URI` on our local, our local app could potentially use the production config database. This isn't recommended, we want to minimize the chances of accidentally pushing to the config database during development.)
 
