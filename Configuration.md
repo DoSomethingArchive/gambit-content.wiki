@@ -1,3 +1,8 @@
+###Configuration on the Drupal side
+Games can be created on the web form. Here's the URL where we change the URL our Drupal app posts to in order to first create a game creation flow: [https://www.dosomething.org/admin/config/dosomething/dosomething_signup](https://www.dosomething.org/admin/config/dosomething/dosomething_signup). 
+
+In order to configure which game ID the webform posts to, we edit the following page: [https://www.dosomething.org/admin/config/dosomething/opt_in](https://www.dosomething.org/admin/config/dosomething/opt_in).
+
 ###What are the configuration documents? 
 Our responder first determines what text message should be sent to a user at what time, and then sends a request to the MobileCommons API in order to opt that user into the appropriate message opt-in-path. 
 
