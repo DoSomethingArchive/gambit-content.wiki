@@ -1,3 +1,8 @@
+###Configuration on the Mobile Commons side
+1. Clone a previous SMS game
+...@TODO add more content here on how to configure games
+2. Lastly, we need make sure that the the ["Web Beta Join Ask" opt in path](https://secure.mcommons.com/campaigns/135439/opt_in_paths/181495) is white-listed. That is, since this is the message sent to the user in order to invite her to a created game, we'll request Mobile Commons to make sure that this message isn't blocked as spam. Email support [AT] mobilecommons [DOT] com with the URL of that path requesting that the OIP be white-listed. 
+
 ###Configuration on the Drupal side
 There are three configuration steps on the Drupal side: 
 
