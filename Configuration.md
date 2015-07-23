@@ -1,7 +1,11 @@
 ###Configuration on the Drupal side
-Games can be created on the web form. Here's the URL where we change the URL our Drupal app posts to in order to first create a game creation flow: [https://www.dosomething.org/admin/config/dosomething/dosomething_signup](https://www.dosomething.org/admin/config/dosomething/dosomething_signup). 
+There are three configuration steps on the Drupal side: 
 
-In order to configure which game ID the webform posts to, we edit the following page: [https://www.dosomething.org/admin/config/dosomething/opt_in](https://www.dosomething.org/admin/config/dosomething/opt_in).
+1. First, we need to add a new campaign that's an SMS game, and complete all the required fields. After logging into the Drupal app, click: `content --> add content --> campaign`. 
+
+2. Next, we need to configure which game ID the webform on the campaign page posts to. Click `configuration --> dosomething config --> third party opt-ins`. [https://www.dosomething.org/admin/config/dosomething/opt_in](https://www.dosomething.org/admin/config/dosomething/opt_in).
+
+3. Finally, *if we need to change the URL our Drupal app posts to when first creating a game creation flow,* we go to `configuration --> dosomething config --> dosomething signup`. *NOTE:* we don't need to change this URL between games, since we change the game ID in the post request in the step above. We only need to change this if something about the hostname changes, for instance if we migrate the responder app from one hosting provider to another and the URL changes. (say, `ds-mdata-responder.nodejitsu.com` to `ds-mdata-responder.herokuapp.com`.) 
 
 ###What are the configuration documents? 
 Our responder first determines what text message should be sent to a user at what time, and then sends a request to the MobileCommons API in order to opt that user into the appropriate message opt-in-path. 
