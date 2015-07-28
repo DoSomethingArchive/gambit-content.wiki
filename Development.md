@@ -2,6 +2,14 @@
 
 WIP
 
+### General Debugging
+
+1. Install node-inspector  
+  `$ npm install -g node-inspector`
+2. Start the server  
+  `$ node-debug server.js`  
+  (Optionally you can also run the server in test mode: `$ NODE_ENV=test node-debug server.js`)
+
 ### Debugging Mocha Tests
 
 1. Install node-inspector  
