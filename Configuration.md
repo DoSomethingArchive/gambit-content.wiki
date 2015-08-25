@@ -13,8 +13,9 @@
 
 **You only need to clone and create new MDatas for three of these categories--solo play, create from mobile, and create from mobile ask alpha name.**
 
-3. To build the configuration document, we can use the [Intertwine](http://tech.dosomething.org/intertwine/) tool. 
-2. Lastly, we need make sure that the the ["Web Beta Join Ask" opt in path](https://secure.mcommons.com/campaigns/135439/opt_in_paths/181495) is white-listed. That is, since this is the message sent to the user in order to invite her to a created game, we'll request Mobile Commons to make sure that this message isn't blocked as spam. Email support [AT] mobilecommons [DOT] com with the URL of that path requesting that the OIP be white-listed. 
+3. To build the configuration document, we can use the [Intertwine](http://tech.dosomething.org/intertwine/) tool. Check out that [repo's wiki](https://github.com/DoSomething/intertwine/wiki) to find instructions on how to use Intertwine. 
+
+4. Lastly, we need make sure that the the ["Web Beta Join Ask" opt in path](https://secure.mcommons.com/campaigns/135439/opt_in_paths/181495) is white-listed. That is, since this is the message sent to the user in order to invite her to a created game, we'll request Mobile Commons to make sure that this message isn't blocked as spam. Email support [AT] mobilecommons [DOT] com with the URL of that path requesting that the OIP be white-listed. 
 
 ###Configuration on the Drupal side
 There are three configuration steps on the Drupal side: 
