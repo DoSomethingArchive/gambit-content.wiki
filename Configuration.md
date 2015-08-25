@@ -4,12 +4,12 @@
 ...@TODO add more content here on how to configure games
 
 2. There are six MDatas required for games to run:
-* solo play - https://secure.mcommons.com/mdatas/12179 (requires updated game ID)
-* alpha start - https://secure.mcommons.com/mdatas/11986
-* game action - https://secure.mcommons.com/mdatas/11984
-* create from mobile - https://secure.mcommons.com/mdatas/12181 (requires updated game ID)
-* beta join - https://secure.mcommons.com/mdatas/10839
-* create from mobile ask alpha name - https://secure.mcommons.com/mdatas/12209 (requires updated game ID)
+  * solo play - https://secure.mcommons.com/mdatas/12179 (requires updated game ID)
+  * alpha start - https://secure.mcommons.com/mdatas/11986
+  * game action - https://secure.mcommons.com/mdatas/11984
+  * create from mobile - https://secure.mcommons.com/mdatas/12181 (requires updated game ID)
+  * beta join - https://secure.mcommons.com/mdatas/10839
+  * create from mobile ask alpha name - https://secure.mcommons.com/mdatas/12209 (requires updated game ID)
 
 **You only need to clone and create new MDatas for three of these categories--solo play, create from mobile, and create from mobile ask alpha name.**
 
