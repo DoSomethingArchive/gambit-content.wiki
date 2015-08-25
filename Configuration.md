@@ -3,6 +3,16 @@
 
 ...@TODO add more content here on how to configure games
 
+2. There are six MDatas required for games to run:
+solo play - https://secure.mcommons.com/mdatas/12179 (requires updated game ID)
+alpha start - https://secure.mcommons.com/mdatas/11986
+game action - https://secure.mcommons.com/mdatas/11984
+create from mobile - https://secure.mcommons.com/mdatas/12181 (requires updated game ID)
+beta join - https://secure.mcommons.com/mdatas/10839
+create from mobile ask alpha name - https://secure.mcommons.com/mdatas/12209 (requires updated game ID)
+
+**You only need to clone and create new MDatas for three of these categories--solo play, create from mobile, and create from mobile ask alpha name.**
+
 2. Lastly, we need make sure that the the ["Web Beta Join Ask" opt in path](https://secure.mcommons.com/campaigns/135439/opt_in_paths/181495) is white-listed. That is, since this is the message sent to the user in order to invite her to a created game, we'll request Mobile Commons to make sure that this message isn't blocked as spam. Email support [AT] mobilecommons [DOT] com with the URL of that path requesting that the OIP be white-listed. 
 
 ###Configuration on the Drupal side
