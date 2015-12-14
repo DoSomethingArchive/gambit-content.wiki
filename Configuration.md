@@ -1,5 +1,5 @@
 ###Configuration on the Mobile Commons side
-1. Clone a previous SMS game
+1. Clone the [sms game template](https://secure.mcommons.com/campaigns/129065), and rename it to correspond to your new campaign name. 
 
 ...@TODO add more content here on how to configure games
 
