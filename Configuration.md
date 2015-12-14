@@ -1,12 +1,15 @@
 ###Configuration on the Mobile Commons side
 1. Clone the [sms game template](https://secure.mcommons.com/campaigns/129065), and rename it to correspond to your new campaign name. 
 
-2. Clone three MDatas, and ensure that the other MDatas are set up properly. [MDatas](https://mobilecommons.zendesk.com/hc/en-us/articles/202052304-mData) are API endpoints to MobileCommons that are customizable. They send a) the phone number of the user who accesses the MData (by hitting a certain point in a text message flow, or by texting a keyword), b) custom properties attached to that user's name
+2. Clone three MDatas, and ensure that the other MDatas are set up properly. [MDatas](https://mobilecommons.zendesk.com/hc/en-us/articles/202052304-mData) are API endpoints to MobileCommons that are customizable. They send to that API endpoint a) the phone number of the user who accesses the MData (by hitting a certain point in a text message flow, or by texting a keyword), b) custom properties attached to that user's name, and c) what the user texts in. 
+
+Before configuring a game, make sure to understand the functionality of each MData. When getting onboarded with mobile games, it's helpful to walk through the text of a mobile game on Mobile Commons. As you read through the messages and see MData calls at the end of flows, click on that MData. Check out the URL, and then match that URL up with the endpoint on the responder it hits. This process will give you a good idea of how both the responder and SMS games work. 
 
 DoSomething SMS games require six MDatas to run:
   * solo play - https://secure.mcommons.com/mdatas/12179 (requires updated game ID)
     * Makes a request to this app to begin a solo game for a single player. 
   * alpha start - https://secure.mcommons.com/mdatas/11986
+    * 
   * game action - https://secure.mcommons.com/mdatas/11984
   * create from mobile - https://secure.mcommons.com/mdatas/12181 (requires updated game ID)
   * beta join - https://secure.mcommons.com/mdatas/10839
