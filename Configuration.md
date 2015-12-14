@@ -1,9 +1,11 @@
-###Configuration on the Mobile Commons side
-1. Clone the [sms game template](https://secure.mcommons.com/campaigns/129065), and rename it to correspond to your new campaign name. 
+###Background 
 
-2. Clone three MDatas, and ensure that the other MDatas are set up properly. [MDatas](https://mobilecommons.zendesk.com/hc/en-us/articles/202052304-mData) are API endpoints to MobileCommons that are customizable. They send to that API endpoint a) the phone number of the user who accesses the MData (by hitting a certain point in a text message flow, or by texting a keyword), b) custom properties attached to that user's name, and c) what the user texts in. 
+Before configuring a game, make sure to understand how the game works. When first starting to work with the responder, it's helpful to walk through the text of a mobile game on Mobile Commons. As you read through the messages and see MData calls at the end of flows, click on that MData. Check out the URL, and then match that URL up with the endpoint on the responder it hits. This process will give you a good idea of how both the responder and SMS games work. 
 
-Before configuring a game, make sure to understand the functionality of each MData. When getting onboarded with mobile games, it's helpful to walk through the text of a mobile game on Mobile Commons. As you read through the messages and see MData calls at the end of flows, click on that MData. Check out the URL, and then match that URL up with the endpoint on the responder it hits. This process will give you a good idea of how both the responder and SMS games work. 
+###MDatas (or is MData the plural form, and MDatum the singular?)
+Why is our app called the "ds-mdata-responder"? Well, young one, it responds to MDatas!
+
+[MDatas](https://mobilecommons.zendesk.com/hc/en-us/articles/202052304-mData) are API endpoints to MobileCommons that are customizable. They send to that API endpoint a) the phone number of the user who accesses the MData (by hitting a certain point in a text message flow, or by texting a keyword), b) custom properties attached to that user's name, and c) what the user texts in. 
 
 DoSomething SMS games require six MDatas to run:
   * solo play - https://secure.mcommons.com/mdatas/12179 (requires updated game ID)
@@ -25,7 +27,11 @@ DoSomething SMS games require six MDatas to run:
     * hits the `/sms-multiplayer-game/mobile-create` endpoint on the responder. 
     * the endpoint that's hit when the alpha texts back her name during the mobile game creation process. 
 
-**You only need to clone and create new MDatas for three of these categories--solo play, create from mobile, and create from mobile ask alpha name.** Why? Note that those three types of MDatas all send the ID of the game as a URL param in the POST request. This game ID--set by you when creating the game document via Intertwine (see below)--is the game's unique identifier. The other three categories of MData do not send game-specific data, and so can be reused from game to game. 
+**You only need to clone and create new MDatas for three of these categories--solo play, create from mobile, and create from mobile ask alpha name.** Why? Note that those three types of MDatas all send the ID of the game as a URL param in the POST request. This game ID--set by you when creating the game document via Intertwine (see below)--is the game's unique identifier. The other three categories of MDatas do not send game-specific data, and so can be reused from game to game. 
+### Game configuration
+1. Clone the [sms game template](https://secure.mcommons.com/campaigns/129065), and rename it to correspond to your new campaign name. Add new content. 
+
+2. Clone the three required MDatas (mentioned above), and ensure that the other MDatas are set up properly. 
 
 3. To build the configuration document, we can use the [Intertwine](http://tech.dosomething.org/intertwine/) tool. Check out that [repo's wiki](https://github.com/DoSomething/intertwine/wiki) to find instructions on how to use Intertwine. 
 
