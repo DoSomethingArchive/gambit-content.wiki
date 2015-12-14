@@ -1,0 +1,1 @@
+@Todo: add common errors / mistakes people make while configuring
