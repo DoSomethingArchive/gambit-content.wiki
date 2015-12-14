@@ -7,13 +7,23 @@ Before configuring a game, make sure to understand the functionality of each MDa
 
 DoSomething SMS games require six MDatas to run:
   * solo play - https://secure.mcommons.com/mdatas/12179 (requires updated game ID)
+    * hits the `/sms-multiplayer-game/solo` endpoint on the responder. 
     * Makes a request to this app to begin a solo game for a single player. 
   * alpha start - https://secure.mcommons.com/mdatas/11986
-    * 
+    * hits the `/sms-multiplayer-game/alpha-start` endpoint on the responder.
+    * Alpha hits this MData to begin the game before all betas have joined. 
   * game action - https://secure.mcommons.com/mdatas/11984
+    * hits the `/sms-multiplayer-game/user-action` endpoint on the responder.
+    * All players hit this MData when they're actually playing the game. This endpoint receives user input (`A` or `B`), and begins the process of computing game logic.
   * create from mobile - https://secure.mcommons.com/mdatas/12181 (requires updated game ID)
+    * hits the `/sms-multiplayer-game/mobile-create` endpoint on the responder. 
+    * Player hits this MData when creating a game from mobile. Except for the request sending the alpha name, all subsequent requests during the mobile game creation process (what the phone numbers of the other users are, what their first names are) also go to this end point. 
   * beta join - https://secure.mcommons.com/mdatas/10839
+    * hits the `/sms-multiplayer-game/beta-join` endpoint on the responder. 
+    * joins a beta player to the game. 
   * create from mobile ask alpha name - https://secure.mcommons.com/mdatas/12209 (requires updated game ID)
+    * hits the `/sms-multiplayer-game/mobile-create` endpoint on the responder. 
+    * the endpoint that's hit when the alpha texts back her name during the mobile game creation process. 
 
 **You only need to clone and create new MDatas for three of these categories--solo play, create from mobile, and create from mobile ask alpha name.** Why? Note that those three types of MDatas all send the ID of the game as a URL param in the POST request. This game ID--set by you when creating the game document via Intertwine (see below)--is the game's unique identifier. The other three categories of MData do not send game-specific data, and so can be reused from game to game. 
 
