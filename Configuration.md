@@ -1,21 +1,22 @@
 ###Configuration on the Mobile Commons side
 1. Clone the [sms game template](https://secure.mcommons.com/campaigns/129065), and rename it to correspond to your new campaign name. 
 
-...@TODO add more content here on how to configure games
+2. Clone three MDatas, and ensure that the other MDatas are set up properly. [MDatas](https://mobilecommons.zendesk.com/hc/en-us/articles/202052304-mData) are API endpoints to MobileCommons that are customizable. They send a) the phone number of the user who accesses the MData (by hitting a certain point in a text message flow, or by texting a keyword), b) custom properties attached to that user's name
 
-2. There are six MDatas required for games to run:
+DoSomething SMS games require six MDatas to run:
   * solo play - https://secure.mcommons.com/mdatas/12179 (requires updated game ID)
+    * Makes a request to this app to begin a solo game for a single player. 
   * alpha start - https://secure.mcommons.com/mdatas/11986
   * game action - https://secure.mcommons.com/mdatas/11984
   * create from mobile - https://secure.mcommons.com/mdatas/12181 (requires updated game ID)
   * beta join - https://secure.mcommons.com/mdatas/10839
   * create from mobile ask alpha name - https://secure.mcommons.com/mdatas/12209 (requires updated game ID)
 
-**You only need to clone and create new MDatas for three of these categories--solo play, create from mobile, and create from mobile ask alpha name.**
+**You only need to clone and create new MDatas for three of these categories--solo play, create from mobile, and create from mobile ask alpha name.** Why? Note that those three types of MDatas all send the ID of the game as a URL param in the POST request. This game ID--set by you when creating the game document via Intertwine (see below)--is the game's unique identifier. The other three categories of MData do not send game-specific data, and so can be reused from game to game. 
 
 3. To build the configuration document, we can use the [Intertwine](http://tech.dosomething.org/intertwine/) tool. Check out that [repo's wiki](https://github.com/DoSomething/intertwine/wiki) to find instructions on how to use Intertwine. 
 
-4. Lastly, we need make sure that the the ["Web Beta Join Ask" opt in path](https://secure.mcommons.com/campaigns/135439/opt_in_paths/181495) is white-listed. That is, since this is the message sent to the user in order to invite her to a created game, we'll request Mobile Commons to make sure that this message isn't blocked as spam. Email support [AT] mobilecommons [DOT] com with the URL of that path requesting that the OIP be white-listed. 
+4. Lastly, we need make sure that the ["Web Beta Join Ask" opt in path](https://secure.mcommons.com/campaigns/135439/opt_in_paths/181495) is white-listed. That is, since this is the message sent to the user in order to invite her to a created game, we'll request Mobile Commons to make sure that this message isn't blocked as spam. Email support [AT] mobilecommons [DOT] com with the URL of that path requesting that the OIP be white-listed.
 
 ###Configuration on the Drupal side
 There are three configuration steps on the Drupal side: 
