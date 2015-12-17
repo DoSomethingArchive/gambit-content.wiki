@@ -2,7 +2,7 @@ Welcome to the ds-mdata-responder wiki! The `ds-mdata-responder` is the app whic
 
 ###SMS texting games
 ​
-At DoSomething.org I work on our text-message games--roleplaying games themed around social justice issues.
+What are our SMS games? They're roleplaying games themed around social justice issues.
 ​
 We've released [Activist Text](https://www.dosomething.org/campaigns/activist-text), where the user roleplays a day in the life of a young civil rights activist in the 1960s, and [The Bully Text](https://www.dosomething.org/campaigns/bully-text-superstar-edition), where players roleplay anti-bullying techniques in a high school. 
 ​
