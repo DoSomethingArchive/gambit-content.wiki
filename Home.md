@@ -27,8 +27,6 @@ Our game logic application interacts with MobileCommons through its REST-ful API
 ​
 A typical flow: a user texts a keyword to our [shortcode](http://en.wikipedia.org/wiki/Short_code) 38383, which then triggers an MData to make a POST request to our game logic app (also known as our "responder"). The body of the POST request contains user-specific data, like her phone number and the content of the text she just sent, which is processed by our responder. It accomplishes some state change (like starting a game, or recording the user's choice), and then responds to MobileCommons with a request to send the user some text. It's a Node.js app with a MongoDB database which stores user data and game state data.
 
-@TODO: add description of stack, what services we use and where? 
-
 * [Setup](https://github.com/DoSomething/ds-mdata-responder/wiki/Setup)
 * [Configuration](https://github.com/DoSomething/ds-mdata-responder/wiki/Configuration)
 * [Development](https://github.com/DoSomething/ds-mdata-responder/wiki/Development)
