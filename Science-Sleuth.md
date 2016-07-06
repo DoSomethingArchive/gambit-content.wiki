@@ -1,4 +1,8 @@
 2014
+
+- [pull#191](https://github.com/DoSomething/ds-mdata-responder/pull/191) -- Adds donation transactions API
+
+Notes
 - donations live the whole time
 - we pull closest project to being funded within your zipcode
 - you funded x's class, 2nd graders now have iPads
@@ -11,3 +15,6 @@
 - just unblock minnesota, where 3m is based
 - highest priority projects, go and fund all of these projects up to this point
 - got rid of zipcode finder, we predetermined projects via csv
+
+2016
+- [Internal timeline](https://docs.google.com/spreadsheets/d/16ILyJ3tPsjkcC3ISmpUhGf3CfjjA_OZhxuqPp3fWvVw/edit#gid=0)
