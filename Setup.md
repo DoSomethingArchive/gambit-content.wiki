@@ -25,24 +25,20 @@ We first need to ensure that our app has access to a configuration database so t
 
 Check out the wiki's [configuration page](https://github.com/DoSomething/ds-mdata-responder/wiki/Configuration)--there are instructions under the *Pulling down config documents* header. 
 
-###Mobile Commons API environmental variables
-In order to execute certain operations against the Mobile Commons API, some
-values need to be set in your development environment.
+## Environment variables
+
 ```
 # Credentials needed for Mobile Commons ops that require authorization
 export MOBILECOMMONS_COMPANY_KEY=<company key>
 export MOBILECOMMONS_AUTH_EMAIL=<email account>
 export MOBILECOMMONS_AUTH_PASS=<account password>
 
-```
-
-###StatHat tracking environmental variables
-Similarly for StatHat tracking you'll need to set the StatHat EZ key which can be retrieved from your StatHat account.
-```
 # For StatHat report
 export STATHAT_EZ_KEY=<StatHat EZ key>
 ```
-These additions can be added to your `~/.bash_profile` file for local dev.
+
+Add these into a `.env` file for local development, and run the app using `heroku local`.
+- An alternative to using heroku and a `.env` is to add them your `~/.bash_profile` file.
 
 On the production server, they reside in `/etc/profile.d/ds-mdata-responder.sh` in order to be set in the environment in case of server restart and such.
 
