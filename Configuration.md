@@ -5,46 +5,11 @@ Before configuring a game, make sure to understand how the game works. When firs
 ###MDatas (or is MData the plural form, and MDatum the singular?)
 Why is our app called the "ds-mdata-responder"? Well, young one, it responds to MDatas!
 
-[MDatas](https://mobilecommons.zendesk.com/hc/en-us/articles/202052304-mData) are API endpoints to MobileCommons that are customizable. They send to that API endpoint a) the phone number of the user who accesses the MData (by hitting a certain point in a text message flow, or by texting a keyword), b) custom properties attached to that user's name, and c) what the user texts in. 
+[MDatas](https://mobilecommons.zendesk.com/hc/en-us/articles/202052304-mData) are API endpoints to MobileCommons that are customizable. They send to that API endpoint:
+* the phone number of the user who accesses the MData (by hitting a certain point in a text message flow, or by texting a keyword)
+* custom properties attached to that user's name
+* what the user texts in. 
 
-DoSomething SMS games require six MDatas to run:
-  * solo play - https://secure.mcommons.com/mdatas/12179 (requires updated game ID)
-    * hits the `/sms-multiplayer-game/solo` endpoint on the responder. 
-    * Makes a request to this app to begin a solo game for a single player. 
-  * alpha start - https://secure.mcommons.com/mdatas/11986
-    * hits the `/sms-multiplayer-game/alpha-start` endpoint on the responder.
-    * Alpha hits this MData to begin the game before all betas have joined. 
-  * game action - https://secure.mcommons.com/mdatas/11984
-    * hits the `/sms-multiplayer-game/user-action` endpoint on the responder.
-    * All players hit this MData when they're actually playing the game. This endpoint receives user input (`A` or `B`), and begins the process of computing game logic.
-  * create from mobile - https://secure.mcommons.com/mdatas/12181 (requires updated game ID)
-    * hits the `/sms-multiplayer-game/mobile-create` endpoint on the responder. 
-    * Player hits this MData when creating a game from mobile. Except for the request sending the alpha name, all subsequent requests during the mobile game creation process (what the phone numbers of the other users are, what their first names are) also go to this end point. 
-  * beta join - https://secure.mcommons.com/mdatas/10839
-    * hits the `/sms-multiplayer-game/beta-join` endpoint on the responder. 
-    * joins a beta player to the game. 
-  * create from mobile ask alpha name - https://secure.mcommons.com/mdatas/12209 (requires updated game ID)
-    * hits the `/sms-multiplayer-game/mobile-create` endpoint on the responder. 
-    * the endpoint that's hit when the alpha texts back her name during the mobile game creation process. 
-
-**You only need to clone and create new MDatas for three of these categories--solo play, create from mobile, and create from mobile ask alpha name.** Why? Note that those three types of MDatas all send the ID of the game as a URL param in the POST request. This game ID--set by you when creating the game document via Intertwine (see below)--is the game's unique identifier. The other three categories of MDatas do not send game-specific data, and so can be reused from game to game. 
-### Game configuration
-1. Clone the [sms game template](https://secure.mcommons.com/campaigns/129065), and rename it to correspond to your new campaign name. Add new content. 
-
-2. Clone the three required MDatas (mentioned above), and ensure that the other MDatas are set up properly. 
-
-3. To build the configuration document, we can use the [Intertwine](http://tech.dosomething.org/intertwine/) tool. Check out that [repo's wiki](https://github.com/DoSomething/intertwine/wiki) to find instructions on how to use Intertwine. 
-
-4. Lastly, we need make sure that the ["Web Beta Join Ask" opt in path](https://secure.mcommons.com/campaigns/135439/opt_in_paths/181495) is white-listed. That is, since this is the message sent to the user in order to invite her to a created game, we'll request Mobile Commons to make sure that this message isn't blocked as spam. Email support [AT] mobilecommons [DOT] com with the URL of that path requesting that the OIP be white-listed.
-
-###Configuration on the Drupal side
-There are three configuration steps on the Drupal side: 
-
-1. First, we need to add a new campaign that's an SMS game, and complete all the required fields. After logging into the Drupal app, click: `content --> add content --> campaign`. 
-
-2. Next, we need to configure which game ID the webform on the campaign page posts to. Click `configuration --> dosomething config --> third party opt-ins`. [https://www.dosomething.org/admin/config/dosomething/opt_in](https://www.dosomething.org/admin/config/dosomething/opt_in).
-
-3. Finally, *if we need to change the URL our Drupal app posts to when first creating a game creation flow,* we go to `configuration --> dosomething config --> dosomething signup`. *NOTE:* we don't need to change this URL between games, since we change the game ID in the post request in the step above. We only need to change this if something about the hostname changes, for instance if we migrate the responder app from one hosting provider to another and the URL changes. (say, `ds-mdata-responder.nodejitsu.com` to `ds-mdata-responder.herokuapp.com`.) 
 
 ###What are the configuration documents? 
 Our responder first determines what text message should be sent to a user at what time, and then sends a request to the MobileCommons API in order to opt that user into the appropriate message opt-in-path. 
