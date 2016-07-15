@@ -1,6 +1,9 @@
-We are currently not running any multi-player games, so it seems the code in [`/lib/sms-games`](https://github.com/DoSomething/ds-mdata-responder/blob/ea70e38c6c9a33299dd50730014234bdb2f83327/app/router.js#L14) is live on production but never used anymore (at least intentionally).
+Current iteration (1.0.0) of the `ds-mdata-responder` supports a multi-player game feature: where multiple users can play the same SMS game together, with user decisions collectively influencing game outcomes.
 
-Moved the multi-player setup docs from the main [Configuration wiki](https://github.com/DoSomething/ds-mdata-responder/wiki/Configuration) into section below:
+We are no longer running multi-player games; players would usually instead playing solo instead of waiting for friends to join (couldn't start a game without them joining).  We no longer point mDatas to the `/sms-multiplayer-game/` route -- the code in [`/lib/sms-games`](https://github.com/DoSomething/ds-mdata-responder/blob/ea70e38c6c9a33299dd50730014234bdb2f83327/app/router.js#L14) is live on production but never used anymore (at least intentionally).
+
+
+Moved the SMS Multi-player Game setup docs from the main [Configuration wiki](https://github.com/DoSomething/ds-mdata-responder/wiki/Configuration) into section below:
 
 ## Configuration
 
