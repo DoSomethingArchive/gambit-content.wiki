@@ -1,6 +1,6 @@
 ###Background 
 
-Before configuring a game, make sure to understand how the game works. When first starting to work with the responder, it's helpful to walk through the text of a mobile game on Mobile Commons. As you read through the messages and see MData calls at the end of flows, click on that MData. Check out the URL, and then match that URL up with the endpoint on the responder it hits. This process will give you a good idea of how both the responder and SMS games work. 
+Before configuring a campaign, make sure to understand how the flow works. When first starting to work with the responder, it's helpful to walk through the text of a campaign on Mobile Commons. As you read through the messages and see MData calls at the end of flows, click on that MData. Check out the URL, and then match that URL up with the endpoint on the responder it hits. This process will give you a good idea of how both the responder and SMS campaigns work. 
 
 ###MDatas (or is MData the plural form, and MDatum the singular?)
 Why is our app called the "ds-mdata-responder"? Well, young one, it responds to MDatas!
@@ -14,34 +14,21 @@ Why is our app called the "ds-mdata-responder"? Well, young one, it responds to 
 ###What are the configuration documents? 
 Our responder first determines what text message should be sent to a user at what time, and then sends a request to the MobileCommons API in order to opt that user into the appropriate message opt-in-path. 
 
-Because the experiences we want to provide our users isn't supported entirely by MobileCommons (their campaigns can't calculate game logic, for instance), we have configuration documents which bridge that gap. Our responder thus needs to know the IDs of the text messages it will be telling MobileCommons to send users. These are known as opt-in-path IDs, or simply OIPs. 
+Because the experiences we want to provide our users isn't supported entirely by MobileCommons (their campaigns can't calculate conversation logic, for instance), we have configuration documents which bridge that gap. Our responder thus needs to know the IDs of the text messages it will be telling MobileCommons to send users. These are known as opt-in-path IDs, or simply OIPs. 
 
-There are a number of different types of configuration documents that the responder uses. The different kinds of configuration documents all have different schemas. Over the course of development of the responder, we've transitioned the config docs from JSON documents hosted **within** the repo to Mongo documents stored within a configuration database.
+There are a number of different types of configuration documents that the responder uses; each has a different schema.
 
-###Pulling down config documents, updating both our app-hosted config files and local config db
-We want to pull down production configuration documents to our local in two situations:
-1. When we first initialize our repo, 
-2. When we've changed the production config, and want to update our local. 
+### Pulling down production data
 
-How to do this?  
-Copy the contents of pull_config.conf, paste it in a newly created file `.pull_config.conf`, populate the environmental variables listed in the file, and then run `sh pull_config.conf`. Note that if the specific config document already exists on our local, it will **not** be overwritten--drop this document first, then run ` sh pull_config.conf`. 
+* Copy the contents of `pull_config.conf`
+* paste it in a newly created file `.pull_config.conf`
+* populate the environmental variables listed in the file
+* run `sh pull_config.conf`. 
+
+Note that if the specific config document already exists on our local, it will **not** be overwritten--drop this document first, then run ` sh pull_config.conf`. 
 
 (Note that if we set up an environmental variable for the database string of `CONFIG_DB_URI` on our local, our local app could potentially use the production config database. This isn't recommended, we want to minimize the chances of accidentally pushing to the config database during development.)
 
-###How can we update the config docs?
-To update config files from the local config to those on production, our current process is to:
-
-1. Log into [Compose.io](compose.io). 
-2. Navigate into the `/config` db, and then into the appropriate collection. 
-3. Add the appropriate config document. 
-4. Test. 
-
-Feel free to refer to the *Configuration Document Models* section below to get more context on what should be within the configuration docs added to Compose.io. 
-
-Currently, there's not a one-step process or script to update production config files with those hosted locally. We did this, because there currently is no specific or obvious use case for bulk uploading config documents from local to production. 
-
-###What if something catastrophic happens? What if I drop the production config database? 
-Luckily, [Compose.io backs up all our databases once every 24 hours.](https://docs.compose.io/backups/overview.html)
 
 ###Configuration document models
 ####TIPS
