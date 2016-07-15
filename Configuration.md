@@ -2,35 +2,21 @@
 
 Before configuring a campaign, make sure to understand how the flow works. When first starting to work with the responder, it's helpful to walk through the text of a campaign on Mobile Commons. As you read through the messages and see MData calls at the end of flows, click on that MData. Check out the URL, and then match that URL up with the endpoint on the responder it hits. This process will give you a good idea of how both the responder and SMS campaigns work. 
 
-###MDatas (or is MData the plural form, and MDatum the singular?)
-Why is our app called the "ds-mdata-responder"? Well, young one, it responds to MDatas!
+###MDatas 
 
-[MDatas](https://mobilecommons.zendesk.com/hc/en-us/articles/202052304-mData) are API endpoints to MobileCommons that are customizable. They send to that API endpoint:
+[MDatas](https://mobilecommons.zendesk.com/hc/en-us/articles/202052304-mData) are API endpoints to MobileCommons that are customizable. They [send to that API endpoint](https://mobilecommons.zendesk.com/hc/en-us/articles/202052494-mData-web-services):
 * the phone number of the user who accesses the MData (by hitting a certain point in a text message flow, or by texting a keyword)
 * custom properties attached to that user's name
 * what the user texts in. 
 
 
-###What are the configuration documents? 
+### Config documents
 Our responder first determines what text message should be sent to a user at what time, and then sends a request to the MobileCommons API in order to opt that user into the appropriate message opt-in-path. 
 
 Because the experiences we want to provide our users isn't supported entirely by MobileCommons (their campaigns can't calculate conversation logic, for instance), we have configuration documents which bridge that gap. Our responder thus needs to know the IDs of the text messages it will be telling MobileCommons to send users. These are known as opt-in-path IDs, or simply OIPs. 
 
-There are a number of different types of configuration documents that the responder uses; each has a different schema.
+There are a number of different types of `config` documents that the responder uses; each has a different schema:
 
-### Pulling down production data
-
-* Copy the contents of `pull_config.conf`
-* paste it in a newly created file `.pull_config.conf`
-* populate the environmental variables listed in the file
-* run `sh pull_config.conf`. 
-
-Note that if the specific config document already exists on our local, it will **not** be overwritten--drop this document first, then run ` sh pull_config.conf`. 
-
-(Note that if we set up an environmental variable for the database string of `CONFIG_DB_URI` on our local, our local app could potentially use the production config database. This isn't recommended, we want to minimize the chances of accidentally pushing to the config database during development.)
-
-
-###Configuration document models
 ####TIPS
 Model for the tips configuration document. Each object corresponds to one section of 
 the campaign tips flow, for instance: "Birthday Mail 2014 - KNOW". 
@@ -53,7 +39,7 @@ the campaign tips flow, for instance: "Birthday Mail 2014 - KNOW".
 ```
 ####DONORSCHOOSE
 Model for the DonorsChoose SMS configuration document. Each 
-object corresponds to one DonorsChoose donation endgame flow.
+object corresponds to one DonorsChoose donation flow.
 ```
 {
 
@@ -116,9 +102,9 @@ object corresponds to one campaign's campaign-start configuration.
 ```
 ####START_CAMPAIGN_TRANSITIONS
 Model for the start campaign transitions configuration document. Each 
-object corresponds to one campaign's transition flow which a) opts the 
-user out of the campaign's introductory conversation, and b) opts the 
-user into the main conversation of the campaign. 
+object corresponds to one campaign's transition flow which 
+* a) opts the user out of the campaign's introductory conversation, and 
+* b) opts the user into the main conversation of the campaign. 
 ```
 {
 
@@ -160,7 +146,42 @@ common use case of this yes-no-path is when the user is asked if their phone can
 
 }
 ```
-####COMPETITIVE_STORIES
+
+####REPORTBACKS
+Configuration defining a reportback flow.
+```
+{
+  // Mobile Commons ID of the campaign just completed
+  campaign_completed_id: Number,
+
+  // Drupal node ID
+  campaign_nid: Number,
+
+  // Mobile Commons campaign ID to opt user out of
+  campaign_optout_id: Number,
+
+  // Resource name used as endpoint in URL
+  endpoint: String,
+
+  // Mobile Commons opt-in path ID for successfully completed report back
+  message_complete: Number,
+
+  // Mobile Commons opt-in path ID for when the MMS response doesn't contain a photo
+  message_not_a_photo: Number,
+
+  // Mobile Commons opt-in path ID to ask for quantity
+  message_quantity: Number,
+
+  // Mobile Commons opt-in path ID to ask why
+  message_why: Number
+}
+```
+
+### Deprecated
+
+See [Multi-player](https://github.com/DoSomething/ds-mdata-responder/wiki/Multi-player-games).
+
+####COMPETITIVE_STORIES 
 Model for the competitive_stories configuration document. Each object configures one SMS game. 
 ```
 {
@@ -217,43 +238,3 @@ Model for the competitive_stories configuration document. Each object configures
 
 }
 ```
-
-####REPORTBACKS
-Configuration defining a report back flow.
-```
-{
-  // Mobile Commons ID of the campaign just completed
-  campaign_completed_id: Number,
-
-  // Drupal node ID
-  campaign_nid: Number,
-
-  // Mobile Commons campaign ID to opt user out of
-  campaign_optout_id: Number,
-
-  // Resource name used as endpoint in URL
-  endpoint: String,
-
-  // Mobile Commons opt-in path ID for successfully completed report back
-  message_complete: Number,
-
-  // Mobile Commons opt-in path ID for when the MMS response doesn't contain a photo
-  message_not_a_photo: Number,
-
-  // Mobile Commons opt-in path ID to ask for quantity
-  message_quantity: Number,
-
-  // Mobile Commons opt-in path ID to ask why
-  message_why: Number
-}
-```
-
-
-## Phoenix
-There are three configuration steps on the Phoenix side: 
-
-1. First, we need to add a new campaign that's an SMS game, and complete all the required fields. After logging into the Drupal app, click: `content --> add content --> campaign`. 
-
-2. Next, we need to configure which game ID the webform on the campaign page posts to. Click `configuration --> dosomething config --> third party opt-ins`. [https://www.dosomething.org/admin/config/dosomething/opt_in](https://www.dosomething.org/admin/config/dosomething/opt_in).
-
-3. Finally, *if we need to change the URL our Drupal app posts to when first creating a game creation flow,* we go to `configuration --> dosomething config --> dosomething signup`. *NOTE:* we don't need to change this URL between games, since we change the game ID in the post request in the step above. We only need to change this if something about the hostname changes, for instance if we migrate the responder app from one hosting provider to another and the URL changes. (say, `ds-mdata-responder.nodejitsu.com` to `ds-mdata-responder.herokuapp.com`.)
