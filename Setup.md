@@ -35,6 +35,7 @@ Note that if the specific config document already exists on our local, it will *
 
 
 ## Environment variables
+See [ServerConfig wiki](https://github.com/DoSomething/ServerConfig/wiki/4.0-mData-Responder) for credentials.
 
 ```
 # Mobile Commons
