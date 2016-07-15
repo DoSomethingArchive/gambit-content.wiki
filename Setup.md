@@ -20,10 +20,19 @@ $ node server.js
 
 By default, the server will listen on port 4711.
 
-###Connecting to a configuration database
-We first need to ensure that our app has access to a configuration database so that `smsConfigsLoader` can properly bring the config documents into memory when the app first starts up. 
+### Pulling down configuration data
+We first need to ensure that our app has access to a configuration database so that `smsConfigsLoader` can properly bring the [config documents](https://github.com/DoSomething/ds-mdata-responder/wiki/Configuration) into memory when the app first starts up. 
 
-Check out the wiki's [configuration page](https://github.com/DoSomething/ds-mdata-responder/wiki/Configuration)--there are instructions under the *Pulling down config documents* header. 
+* Copy the contents of `pull_config.conf`
+* paste it in a newly created file `.pull_config.conf`
+* populate the environmental variables listed in the file
+* run `sh pull_config.conf`. 
+
+Note that if the specific config document already exists on our local, it will **not** be overwritten--drop this document first, then run ` sh pull_config.conf`. 
+
+(Note that if we set up an environmental variable for the database string of `CONFIG_DB_URI` on our local, our local app could potentially use the production config database. This isn't recommended, we want to minimize the chances of accidentally pushing to the config database during development.)
+
+
 
 ## Environment variables
 
