@@ -39,11 +39,3 @@ export STATHAT_EZ_KEY=<StatHat EZ key>
 
 Add these into a `.env` file for local development, and run the app using `heroku local`.
 - An alternative to using heroku and a `.env` is to add them your `~/.bash_profile` file.
-
-On the production server, they reside in `/etc/profile.d/ds-mdata-responder.sh` in order to be set in the environment in case of server restart and such.
-
-###Loading environmental variables
-To load environment variable changes without restarting the production box:
-```
-$ source `~/.bash_profile`
-```
