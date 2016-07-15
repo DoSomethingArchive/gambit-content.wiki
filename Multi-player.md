@@ -4,7 +4,6 @@ Moved the multi-player setup docs from the main [Configuration wiki](https://git
 
 ## Configuration
 
-
 DoSomething SMS games require six MDatas to run:
   * solo play - https://secure.mcommons.com/mdatas/12179 (requires updated game ID)
     * hits the `/sms-multiplayer-game/solo` endpoint on the responder. 
@@ -34,12 +33,4 @@ DoSomething SMS games require six MDatas to run:
 3. To build the configuration document, we can use the [Intertwine](http://tech.dosomething.org/intertwine/) tool. Check out that [repo's wiki](https://github.com/DoSomething/intertwine/wiki) to find instructions on how to use Intertwine. 
 
 4. Lastly, we need make sure that the ["Web Beta Join Ask" opt in path](https://secure.mcommons.com/campaigns/135439/opt_in_paths/181495) is white-listed. That is, since this is the message sent to the user in order to invite her to a created game, we'll request Mobile Commons to make sure that this message isn't blocked as spam. Email support [AT] mobilecommons [DOT] com with the URL of that path requesting that the OIP be white-listed.
-
-###Configuration on the Drupal side
-There are three configuration steps on the Drupal side: 
-
-1. First, we need to add a new campaign that's an SMS game, and complete all the required fields. After logging into the Drupal app, click: `content --> add content --> campaign`. 
-
-2. Next, we need to configure which game ID the webform on the campaign page posts to. Click `configuration --> dosomething config --> third party opt-ins`. [https://www.dosomething.org/admin/config/dosomething/opt_in](https://www.dosomething.org/admin/config/dosomething/opt_in).
-
-3. Finally, *if we need to change the URL our Drupal app posts to when first creating a game creation flow,* we go to `configuration --> dosomething config --> dosomething signup`. *NOTE:* we don't need to change this URL between games, since we change the game ID in the post request in the step above. We only need to change this if something about the hostname changes, for instance if we migrate the responder app from one hosting provider to another and the URL changes. (say, `ds-mdata-responder.nodejitsu.com` to `ds-mdata-responder.herokuapp.com`.) 
+ 
