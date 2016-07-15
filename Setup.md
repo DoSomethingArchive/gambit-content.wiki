@@ -28,14 +28,23 @@ Check out the wiki's [configuration page](https://github.com/DoSomething/ds-mdat
 ## Environment variables
 
 ```
-# Credentials needed for Mobile Commons ops that require authorization
-export MOBILECOMMONS_COMPANY_KEY=<company key>
-export MOBILECOMMONS_AUTH_EMAIL=<email account>
-export MOBILECOMMONS_AUTH_PASS=<account password>
+# Mobile Commons
+MOBILECOMMONS_COMPANY_KEY=< ... >
+MOBILECOMMONS_AUTH_EMAIL=< ... >
+MOBILECOMMONS_AUTH_PASS=< ... >
 
-# For StatHat report
-export STATHAT_EZ_KEY=<StatHat EZ key>
+# DS Content API
+DS_CONTENT_API_PASSWORD=< ... >
+DS_CONTENT_API_PASSWORD_KEY=< ... >
+DS_CONTENT_API_USER_REGISTRATION_SOURCE=sms
+DS_CONTENT_API_USERNAME=< ... >
+
+# Mongo
+DB_URI=mongodb://localhost:27017
+
+# StatHat
+STATHAT_EZ_KEY=< ... >
 ```
 
 Add these into a `.env` file for local development, and run the app using `heroku local`.
-- An alternative to using heroku and a `.env` is to add them your `~/.bash_profile` file.
+- An alternative to using heroku and a `.env` is to add them your `~/.bash_profile` file, adding an `export`: e.g. `export STATHAT_EZ_KEY=< ... >`.
