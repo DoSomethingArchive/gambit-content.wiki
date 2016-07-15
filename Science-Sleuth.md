@@ -1,3 +1,12 @@
+[Science Sleuth](https://www.dosomething.org/campaigns/science-sleuth), is a DoSomething.org SMS game promoting STEM careers for young women. The user's asked to use basic STEM knowledge to solve a mystery at her high school, after which she's given:
+*  the opportunity to give $10 (donated by the corporate sponsor of the campaign, 3M) to a DonorsChoose.org project in her zipcode, and then
+* entered in a sequence of text messages to learn about the lives of female scientists and engineers at 3M.
+
+The `donations` code in this repo queries the DonorsChoose API to integrate into our Mobile Commons messaging.
+
+***
+## Notes
+
 2014
 
 - [pull#191](https://github.com/DoSomething/ds-mdata-responder/pull/191) -- Adds donation transactions API
