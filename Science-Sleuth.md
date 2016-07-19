@@ -5,6 +5,9 @@
 The `donations` code in this repo queries the DonorsChoose API to integrate into our Mobile Commons messaging.
 
 ***
+## Questions
+* Walking through posting and saving data back to Mobile Commons, assuming its via custom fields on Profile?
+
 ## Notes
 
 2014
