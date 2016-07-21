@@ -5,10 +5,9 @@
 The `donations` code in this repo queries the DonorsChoose API to integrate into our Mobile Commons messaging.
 
 ***
-## Questions
-* Walking through posting and saving data back to Mobile Commons, assuming its via custom fields on Profile?
 
 ## Notes
+* If a DonorsChoose project.costToComplete value is less than the donation amount, the API call will fail
 
 2014
 
@@ -24,9 +23,9 @@ Notes
 2015
 - [ScienceSleuth2015 Donation Flow](https://dosomething.mcommons.com/campaigns/137049) 
 - [Spec / Copy](https://docs.google.com/document/d/1CglUNrQ-T93ubuAZ0kt7Sm3otwTPnZ3TLGZF_PoEu70)
-- just unblock minnesota, where 3m is based
+- just unlock projects in minnesota, where 3m is based
 - highest priority projects, go and fund all of these projects up to this point
-- got rid of zipcode finder, we predetermined projects via csv
+- got rid of zipcode finder, we used predetermined projects via csv
 
 2016
-- [Internal timeline](https://docs.google.com/spreadsheets/d/16ILyJ3tPsjkcC3ISmpUhGf3CfjjA_OZhxuqPp3fWvVw/edit#gid=0)
+We'll go back to a 2014 type flow, where we pull closest project funded within your zipcode.
