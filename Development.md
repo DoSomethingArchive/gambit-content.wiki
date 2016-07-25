@@ -1,6 +1,14 @@
-### Development on the responder
+### Development 
 
-WIP
+#### Branching
+
+Starting with our 1.0.0 release, we've been adhering to the [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/#creating-a-release-branch) convention of branching. 
+
+Feature branches should branch from `dev`, and named according to issues, like `issue-491`. Open pull requests against `dev` when ready to merge in.
+
+Release branches are branched from `dev`, and named according to the next release, e.g. `release-1.0.3`. These branches are merged into `master` per http://nvie.com/posts/a-successful-git-branching-model/#creating-a-release-branch.
+
+
 
 ### General Debugging
 
