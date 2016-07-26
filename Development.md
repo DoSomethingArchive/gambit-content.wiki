@@ -8,6 +8,12 @@ Feature branches should branch from `dev`, and named according to issues, like `
 
 Release branches are branched from `dev`, and named according to the next release, e.g. `release-1.0.3`. These branches are merged into `master` per http://nvie.com/posts/a-successful-git-branching-model/#creating-a-release-branch.
 
+#### Testing locally
+* Install [ngrok](https://ngrok.com/) to expose your local server to the interwebs. Careful now.
+* Update the relevant [staging mDatas with your ngrok URL](https://github.com/DoSomething/ServerConfig/wiki/4.1-Gambit-Staging#mdata), and text into the staging keyword accordingly.
+* 🔥 Make sure to change the staging mData's back to the standard staging URL when you've finished testing 🔥 
+
+
 
 
 ### General Debugging
