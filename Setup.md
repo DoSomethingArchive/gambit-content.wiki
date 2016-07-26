@@ -26,7 +26,7 @@ We first need to ensure that our app has access to a configuration database so t
 * Copy the contents of `pull_config.conf`
 * paste it in a newly created file `.pull_config.conf`
 * populate the environmental variables listed in the file
-* run `sh pull_config.conf`. 
+* run `sh pull_config.sh`. 
 
 Note that if the specific config document already exists on our local, it will **not** be overwritten--drop this document first, then run ` sh pull_config.conf`. 
 
