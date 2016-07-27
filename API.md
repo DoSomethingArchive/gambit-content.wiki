@@ -21,6 +21,11 @@ Expected body params:
 
 
 ## Deprecated
+
+### Tips
+
+See [gambit#542](https://github.com/DoSomething/ds-mdata-responder/issues/542)
+
 #### `/ds-routing/tips`
 > Retrieve in-order tips.
 
