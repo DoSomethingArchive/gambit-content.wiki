@@ -1,4 +1,4 @@
-Staff Pick campaigns use MoCo mData's which point to the following endpoints:
+Staff Pick campaigns use MoCo mData's which POST to the following endpoints:
 
 #### `/ds-routing/campaign-transition`
 
@@ -9,7 +9,16 @@ Expected body params:
 * `mdata_id` - the ID of the mData making the POST request
 
 
- 
+#### `/ds-routing/yes-no-gateway`
+
+Used by the "Reportback MMS Check" mData's, to opt member into relevant MoCo opt-in-path based on their response.
+
+Expected body params:
+* `phone` 
+* `args` - What the member texts back
+* `opt_in_path_id` - the incoming opt-in-id that fired the mData, making the request
+
+
 
 ## Deprecated
 #### `/ds-routing/tips`
