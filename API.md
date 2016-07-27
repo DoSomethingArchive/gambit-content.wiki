@@ -1,3 +1,5 @@
+Staff Pick campaigns use MoCo mData's which point to the following endpoints:
+
 #### `/ds-routing/campaign-transition`
 
 Used by the "Campaign Start" mData's, to opt member out of Signup MoCo campaign and into the Campaign MoCo campaign.
