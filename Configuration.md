@@ -17,89 +17,6 @@ Because the experiences we want to provide our users isn't supported entirely by
 
 There are a number of different types of `config` documents that the responder uses; each has a different schema:
 
-####TIPS
-Model for the tips configuration document. Each object corresponds to one section of 
-the campaign tips flow, for instance: "Birthday Mail 2014 - KNOW". 
-```
-{
-
-  // Reassigning the _id value to the unique id of the mData which controls the tips flow. Automatically indexed. 
-  _id : Number,
-
-  // Contextual information about the campaign. For instance: "Fifth Harmony #ImABoss 2014 - DO". 
-  __comments: String,
-
-  // Name of this stage in the tips flow. Also corresponds to the name of the mData. 
-  name : String,
-
-  // Array of optin path IDs corresponding to the messages sent to the user by the tips mData.
-  optins : [Number],
-
-}
-```
-####DONORSCHOOSE
-Model for the DonorsChoose SMS configuration document. Each 
-object corresponds to one DonorsChoose donation flow.
-```
-{
-
-  // Reassigning the _id value. 
-  _id : Number,
-
-  // Contextual information about the donorschoose donation flow. 
-  __comments: String,
-
-  // OIP which begins the donation. 
-  start_donation_flow: Number,
-
-  // Error notification OIP. 
-  invalid_state_oip: Number,
-
-  // Error notification OIP. 
-  invalid_zip_oip: Number,
-
-  // OIP sent after DonorsChoose project found. 
-  found_project_ask_name: Number,
-
-  // OIP sent asking for email address to complete transaction. 
-  received_name_ask_email: Number,
-
-  // OIP sent after donation is complete. 
-  donate_complete: Number,
-
-  // Error notification OIP. 
-  error_direct_user_to_restart: Number
-
-}
-```
-####CAMPAIGN_START
-Model for the campaign-start SMS configuration document, where the user is 
-first asked for what stage of the campaign she wants to learn more about,
-and then opted into a conversation explaining that stage. Each 
-object corresponds to one campaign's campaign-start configuration. 
-```
-{
-
-  // Reassigning the _id value to the unique id of the OIP which asks the user a multiple-choice question. Automatically indexed. 
-  _id: Number,
-
-  // Contextual information about the campaign this is configuring. 
-  __comments: String,
-
-  // OIP which corresponds to the KNOW conversation of this campaign. 
-  know: Number,
-
-  // OIP which corresponds to the PLAN conversation of this campaign.
-  plan: Number,
-
-  // OIP which corresponds to the DO conversation of this campaign. 
-  do: Number,
-
-  // OIP which corresponds to the PROVE reportback conversation of this campaign.
-  prove: Number
-
-}
-```
 ####START_CAMPAIGN_TRANSITIONS
 Model for the start campaign transitions configuration document. Each 
 object corresponds to one campaign's transition flow which 
@@ -128,7 +45,7 @@ juncture in a campaign flow where the user is asked to respond yes or no, with
 either answer bringing about a separate conversation flow with a unique OIP. The most 
 common use case of this yes-no-path is when the user is asked if their phone can send photos 
 (has MMS abilities), and she texts back "yes" or "no." Each object corresponds to one 
-`campaign's yes-no-path configuration. 
+campaign's yes-no-path configuration. 
 ```
 {
 
@@ -176,13 +93,97 @@ Configuration defining a reportback flow.
   message_why: Number
 }
 ```
+####DONORSCHOOSE
+Model for the DonorsChoose SMS configuration document. Each 
+object corresponds to one DonorsChoose donation flow.
+```
+{
 
-### Deprecated
+  // Reassigning the _id value. 
+  _id : Number,
 
-See [Multi-player](https://github.com/DoSomething/ds-mdata-responder/wiki/Multi-player-games).
+  // Contextual information about the donorschoose donation flow. 
+  __comments: String,
+
+  // OIP which begins the donation. 
+  start_donation_flow: Number,
+
+  // Error notification OIP. 
+  invalid_state_oip: Number,
+
+  // Error notification OIP. 
+  invalid_zip_oip: Number,
+
+  // OIP sent after DonorsChoose project found. 
+  found_project_ask_name: Number,
+
+  // OIP sent asking for email address to complete transaction. 
+  received_name_ask_email: Number,
+
+  // OIP sent after donation is complete. 
+  donate_complete: Number,
+
+  // Error notification OIP. 
+  error_direct_user_to_restart: Number
+
+}
+```
+
+## Deprecated
+
+####CAMPAIGN_START
+Model for the campaign-start SMS configuration document, where the user is 
+first asked for what stage of the campaign she wants to learn more about,
+and then opted into a conversation explaining that stage. Each 
+object corresponds to one campaign's campaign-start configuration. 
+```
+{
+
+  // Reassigning the _id value to the unique id of the OIP which asks the user a multiple-choice question. Automatically indexed. 
+  _id: Number,
+
+  // Contextual information about the campaign this is configuring. 
+  __comments: String,
+
+  // OIP which corresponds to the KNOW conversation of this campaign. 
+  know: Number,
+
+  // OIP which corresponds to the PLAN conversation of this campaign.
+  plan: Number,
+
+  // OIP which corresponds to the DO conversation of this campaign. 
+  do: Number,
+
+  // OIP which corresponds to the PROVE reportback conversation of this campaign.
+  prove: Number
+
+}
+```
+####TIPS
+Model for the tips configuration document. Each object corresponds to one section of 
+the campaign tips flow, for instance: "Birthday Mail 2014 - KNOW". 
+```
+{
+
+  // Reassigning the _id value to the unique id of the mData which controls the tips flow. Automatically indexed. 
+  _id : Number,
+
+  // Contextual information about the campaign. For instance: "Fifth Harmony #ImABoss 2014 - DO". 
+  __comments: String,
+
+  // Name of this stage in the tips flow. Also corresponds to the name of the mData. 
+  name : String,
+
+  // Array of optin path IDs corresponding to the messages sent to the user by the tips mData.
+  optins : [Number],
+
+}
+```
+
 
 ####COMPETITIVE_STORIES 
 Model for the competitive_stories configuration document. Each object configures one SMS game. 
+See [Multi-player](https://github.com/DoSomething/ds-mdata-responder/wiki/Multi-player-games).
 ```
 {
 
