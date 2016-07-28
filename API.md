@@ -1,34 +1,59 @@
-Staff Pick campaigns use MoCo mData's which POST to the following endpoints:
+Staff Pick campaigns use MoCo mData's that **POST** to the following endpoints:
 
-#### `/ds-routing/campaign-transition`
+## MoCo Campaign transition
+`````
+POST http://ds-mdata-responder.heroku.com/ds-routing/campaign-transition
+`````
 
-Used by the "Campaign Start" mData's, to opt member out of Signup MoCo campaign and into the Campaign MoCo campaign.
+The "Campaign Start" mData's **POST** to this endpoint to opt member out of a Signup MoCo Campaign and into the corresponding Campaign MoCo Campaign.
 
-Expected body params:
+##### Required body params:
 * `phone` 
-* `mdata_id` - mData ID making the incoming POST request
+* `mdata_id` - mData ID making the incoming POST request. This value is used to query for the corresponding [`start_campaign_transitions` config document](https://github.com/DoSomething/ds-mdata-responder/wiki/Configuration#start_campaign_transitions) and find the next oip to opt user into.
 
+## Yes No
+````
+POST http://ds-mdata-responder.heroku.com/ds-routing/yes-no-gateway
+````
 
-#### `/ds-routing/yes-no-gateway`
+The "Reportback MMS Check" mData's **POST** to this endpoint to opt member into relevant MoCo opt-in-path based on their response.
 
-Used by the "Reportback MMS Check" mData's, to opt member into relevant MoCo opt-in-path based on their response.
-
-Expected body params:
+##### Required:
 * `phone` 
 * `args` - What the member texts back
-* `opt_in_path_id` - the incoming opt-in-id that fired the mData, making the request
+* `opt_in_path_id` - the oip that fired the mData, making the incoming POST request. This value is used to query for the corresponding [`yes_no_path` config document](https://github.com/DoSomething/ds-mdata-responder/wiki/Configuration#yes_no_paths) and find the next oip to opt user into.
 
+## Reportback
+````
+POST http://ds-mdata-responder.heroku.com/reportback/:campaignName
+````
 
+The "Campaign - Reportback" mData's **POST** to this endpoint to upsert a `reportback` document for the member/campaign, and eventually post the data to the [Phoenix `campaign/:campaignId/reportback` endpoint](https://github.com/DoSomething/phoenix/blob/dev/documentation/endpoints/campaigns.md#campaign-reportback) after collecting all required fields.
+
+The `:campaignName` in the URL must match the `endpoint` property set for the campaign's [relevant `reportback` document in the `config` database](https://github.com/DoSomething/ds-mdata-responder/wiki/Configuration#reportbacks).
+
+##### Required:
+* `phone`
+
+##### Optional:
+* `args` - What the member texts back
+* `mms_image_url` - URL of photo member has sent
+
+##### Note:
+The `reportback` endpoint supports query string variables `save_to` and `config_override` to save reportback property values in via query string. It's a feature that is not commonly used, see [pull#516](https://github.com/DoSomething/ds-mdata-responder/pull/516).
 
 ## Deprecated
 
 ### Tips
 
-See [gambit#542](https://github.com/DoSomething/ds-mdata-responder/issues/542)
+See [issue#542](https://github.com/DoSomething/ds-mdata-responder/issues/542)
 
-#### `/ds-routing/tips`
+`````
+POST http://ds-mdata-responder.heroku.com/ds-routing/tips
+````
 > Retrieve in-order tips.
 
-
-#### `/ds-routing/handle-start-campaign-response`
+`````
+POST http://ds-mdata-responder.heroku.com//ds-routing/handle-start-campaign-response`
+````
 > Once in the actual campaign, the first message a user gets is a welcome message with the KNOW, PLAN, DO, and PROVE options. People can text 1-4 to select what they want to do. This handles that.
