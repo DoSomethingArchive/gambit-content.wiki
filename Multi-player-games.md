@@ -43,3 +43,13 @@ There are three configuration steps on the Phoenix side:
 2. Next, we need to configure which game ID the webform on the campaign page posts to. Click `configuration --> dosomething config --> third party opt-ins`. [https://www.dosomething.org/admin/config/dosomething/opt_in](https://www.dosomething.org/admin/config/dosomething/opt_in).
 
 3. Finally, *if we need to change the URL our Drupal app posts to when first creating a game creation flow,* we go to `configuration --> dosomething config --> dosomething signup`. *NOTE:* we don't need to change this URL between games, since we change the game ID in the post request in the step above. We only need to change this if something about the hostname changes, for instance if we migrate the responder app from one hosting provider to another and the URL changes. (say, `ds-mdata-responder.nodejitsu.com` to `ds-mdata-responder.herokuapp.com`.)
+
+
+## Troubleshooting
+
+### Problems caused by lingering database documents
+What are some examples of these problems? 
+In the past, we've had issues with sms game documents remaining open, even after players have lost interest and stopped playing. This has caused some unwanted side-effects--for instance, if a user is invited into game B (but was previously in game A, two weeks ago, which was never closed), the other players of Game A will all receive the message. 
+Clearing the database usually helps to resolve errors caused by lingering database documents. 
+
+We've since solved for this problem by only querying for game docs created after a certain time interval. But this problem may show up in the future in other cases which also use game docs. 
