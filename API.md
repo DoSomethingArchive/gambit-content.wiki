@@ -6,7 +6,7 @@ Used by the "Campaign Start" mData's, to opt member out of Signup MoCo campaign 
 
 Expected body params:
 * `phone` 
-* `mdata_id` - the ID of the mData making the POST request
+* `mdata_id` - mData ID making the incoming POST request
 
 
 #### `/ds-routing/yes-no-gateway`
