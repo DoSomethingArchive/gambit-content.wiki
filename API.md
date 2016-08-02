@@ -1,4 +1,6 @@
-Staff Pick campaigns use MoCo mData's that **POST** to the following endpoints:
+#DS Campaigns
+
+Staff Pick DS campaigns use MoCo mData's that **POST** to the following endpoints:
 
 ## MoCo Campaign transition
 `````
@@ -42,9 +44,37 @@ The `:campaignName` in the URL must match the `endpoint` property set for the ca
 ##### Note:
 The `reportback` endpoint supports query string variables `save_to` and `config_override` to save reportback property values in via query string. It's a feature that is not commonly used, see [pull#516](https://github.com/DoSomething/ds-mdata-responder/pull/516).
 
-## Deprecated
+# Donations
 
-### Tips
+We currently only support donations to DonorsChoose.org STEM projects, called from [Science Sleuth](https://github.com/DoSomething/ds-mdata-responder/wiki/Science-Sleuth) mData's.
+
+## Start
+````
+POST http://ds-mdata-responder.heroku.com/donations/donors-choose/start?id=201
+````
+
+The "ScienceSleuth - Start" mData's **POST** to this endpoint to create a `donation_infos` document for mobile number.
+
+##### Required:
+* `phone`
+
+## First Name
+````
+POST http://ds-mdata-responder.heroku.com/donations/donors-choose/receive-firstname?id=201
+````
+
+The "ScienceSleuth - Receive First Name" mData's **POST** to this endpoint to update the user's `donation_infos` document with their first name. 
+
+**NOTE:** Currently only updates the first document found, which may lead to bugs if the selected project changes when the user happens to text the KEYWORD to start a 2nd time without completing...
+
+##### Required:
+* `phone`
+* `args` -- What member texts back. Gambit is expecting their first name here and validating accordingly.
+
+
+# Deprecated
+
+## Tips
 
 See [issue#542](https://github.com/DoSomething/ds-mdata-responder/issues/542)
 
