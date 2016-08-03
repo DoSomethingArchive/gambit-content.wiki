@@ -26,6 +26,9 @@ Notes
 - just unlock projects in minnesota, where 3m is based
 - highest priority projects, go and fund all of these projects up to this point
 - got rid of zipcode finder, we used predetermined projects via csv
+- user gets 3 messages back upon successful donation:
+
+![messages](https://cloud.githubusercontent.com/assets/1236811/17380281/4a79ef62-597b-11e6-8fce-ff96601a733a.jpg)
 
 ### 2016
 We'll go back to a 2014 type flow, where we pull closest project funded within your zipcode.
