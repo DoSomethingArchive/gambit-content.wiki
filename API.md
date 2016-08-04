@@ -11,7 +11,7 @@ The "Campaign Start" mData's **POST** to this endpoint to opt member out of a Si
 
 ##### Required body params:
 * `phone` 
-* `mdata_id` - mData ID making the incoming POST request. This value is used to query for the corresponding [`start_campaign_transitions` config document](https://github.com/DoSomething/ds-mdata-responder/wiki/Configuration#start_campaign_transitions) and find the next oip to opt user into.
+* `mdata_id` - mData ID making the incoming POST request. This value is used to query for the corresponding [`start_campaign_transitions` config document](https://github.com/DoSomething/ds-mdata-responder/wiki/Configuration#start_campaign_transitions) and find the next oip to opt user into. e.g. the mData ID of "Heisenberg - Start". 
 
 ## Yes No
 ````
@@ -23,7 +23,7 @@ The "Reportback MMS Check" mData's **POST** to this endpoint to opt member into 
 ##### Required:
 * `phone` 
 * `args` - What the member texts back
-* `opt_in_path_id` - the oip that fired the mData, making the incoming POST request. This value is used to query for the corresponding [`yes_no_path` config document](https://github.com/DoSomething/ds-mdata-responder/wiki/Configuration#yes_no_paths) and find the next oip to opt user into.
+* `opt_in_path_id` - the oip that fired the mData, making the incoming POST request. This value is used to query for the corresponding [`yes_no_path` config document](https://github.com/DoSomething/ds-mdata-responder/wiki/Configuration#yes_no_paths) and find the next oip to opt user into. e.g. the OIP of "Reportback Start Keyword" in the Campaign MoCo Campaign. 
 
 ## Reportback
 ````
