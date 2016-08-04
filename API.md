@@ -58,7 +58,7 @@ The "ScienceSleuth - Start" mData's **POST** to this endpoint to create a `donat
 ##### Required:
 * `phone`
 
-## First Name
+## Retrieve First Name
 ````
 POST http://ds-mdata-responder.heroku.com/donations/donors-choose/receive-firstname?id=201
 ````
@@ -70,6 +70,20 @@ The "ScienceSleuth - Receive First Name" mData's **POST** to this endpoint to up
 ##### Required:
 * `phone`
 * `args` -- What member texts back. Gambit is expecting their first name here and validating accordingly.
+
+
+## Retrieve Email
+````
+POST http://ds-mdata-responder.heroku.com/donations/donors-choose/receive-email?id=201
+````
+
+The "ScienceSleuth - Receive First Name" mData's **POST** to this endpoint to update the user's `donation_infos` document with their email, and submits the donation to the DonorsChoose API. 
+
+**NOTE:** Same edge-case as Retrieve First Name for unfinished donations.
+
+##### Required:
+* `phone`
+* `args` -- What member texts back. Gambit is expecting an email here and validating accordingly.
 
 
 # Deprecated
