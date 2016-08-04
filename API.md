@@ -41,6 +41,15 @@ The `:campaignName` in the URL must match the `endpoint` property set for the ca
 * `args` - What the member texts back
 * `mms_image_url` - URL of photo member has sent
 
+
+To test locally, make requests in the following order:
+1. with `mms_image_url` set to an [image URL](https://i.ytimg.com/vi/8rhge-os-18/maxresdefault.jpg), don't include `args`. don't send any more `mms_image_url` params after you've sent this one
+2. `args`: caption for photo
+3. `args`: numeric quantity
+4> `args:` why participated
+
+The reportback should then post to Phoenix upon the 4th request with why participated.
+
 ##### Note:
 The `reportback` endpoint supports query string variables `save_to` and `config_override` to save reportback property values in via query string. It's a feature that is not commonly used, see [pull#516](https://github.com/DoSomething/ds-mdata-responder/pull/516).
 
