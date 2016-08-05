@@ -31,6 +31,5 @@ Notes
 ![messages](https://cloud.githubusercontent.com/assets/1236811/17380281/4a79ef62-597b-11e6-8fce-ff96601a733a.jpg)
 
 ### 2016
-We'll go back to a 2014 type flow, where we pull closest project funded within your zipcode.
+Prompt member for zip code and return first project with lowest cost to complete.
 
-- ScienceSleuth2016 Donation Flow campaign: https://secure.mcommons.com/campaigns/146307
