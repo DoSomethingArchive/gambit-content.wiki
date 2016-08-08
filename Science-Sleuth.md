@@ -5,6 +5,11 @@
 The `donations` code in this repo queries the DonorsChoose API to integrate into our Mobile Commons messaging.
 
 ***
+## Setup
+
+Starting in 2016 run, the Donation Flow MoCo Campaign ID to use is set as a config variable `DONORSCHOOSE_CONFIG_ID`. (introduced in [pull#556](https://github.com/DoSomething/ds-mdata-responder/pull/556/files)).
+
+Previous runs had a config id coded into the query string of each mData. Added it as a config variable to cut down on places for configuration error (refs [issue#552](https://github.com/DoSomething/ds-mdata-responder/issues/552))
 
 ## Notes
 * If a DonorsChoose project.costToComplete value is less than the donation amount, the API call will fail
