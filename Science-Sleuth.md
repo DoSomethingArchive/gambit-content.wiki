@@ -6,6 +6,7 @@ The `donations` code in this repo queries the DonorsChoose API to integrate into
 
 ***
 ## Setup
+See [ServerConfig DonorsChoose](https://github.com/DoSomething/ServerConfig/wiki/4.2-DonorsChoose) for MoCo links.
 
 Starting in 2016 run, the Donation Flow MoCo Campaign ID to use is set as a config variable `DONORSCHOOSE_CONFIG_ID`. (introduced in [pull#556](https://github.com/DoSomething/ds-mdata-responder/pull/556/files)).
 
