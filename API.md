@@ -59,40 +59,51 @@ We currently only support donations to DonorsChoose.org STEM projects, called fr
 
 ## Start
 ````
-POST http://ds-mdata-responder.heroku.com/donations/donors-choose/start?id=201
+POST http://ds-mdata-responder.heroku.com/donations/donors-choose/start
 ````
 
-The "ScienceSleuth - Start" mData's **POST** to this endpoint to create a `donation_infos` document for mobile number.
+The "ScienceSleuth - Start" mData's **POST** to this endpoint to opt user into Retrieve Zip if they are able to donate, into the Max Donations OIP if not.
 
 ##### Required:
 * `phone`
 
-## Retrieve First Name
+## Retrieve Zip
 ````
-POST http://ds-mdata-responder.heroku.com/donations/donors-choose/receive-firstname?id=201
+POST http://ds-mdata-responder.heroku.com/donations/donors-choose/receive-fzip
 ````
 
-The "ScienceSleuth - Receive First Name" mData's **POST** to this endpoint to update the user's `donation_infos` document with their first name. 
+The "ScienceSleuth - Zip" mData's **POST** to this endpoint to query the DonorsChoose API with the given zip code, and return a project, prompting for first name.
+
+##### Required:
+* `phone`
+* `args` - expecting zip code
+
+## Retrieve First Name
+````
+POST http://ds-mdata-responder.heroku.com/donations/donors-choose/receive-firstname
+````
+
+The "ScienceSleuth - First Name" mData's **POST** to this endpoint to update the user's `donation_infos` document with their first name. 
 
 **NOTE:** Currently only updates the first document found, which may lead to bugs if the selected project changes when the user happens to text the KEYWORD to start a 2nd time without completing...
 
 ##### Required:
 * `phone`
-* `args` -- What member texts back. Gambit is expecting their first name here and validating accordingly.
+* `args` -- expecting first name
 
 
 ## Retrieve Email
 ````
-POST http://ds-mdata-responder.heroku.com/donations/donors-choose/receive-email?id=201
+POST http://ds-mdata-responder.heroku.com/donations/donors-choose/receive-email
 ````
 
-The "ScienceSleuth - Receive First Name" mData's **POST** to this endpoint to update the user's `donation_infos` document with their email, and submits the donation to the DonorsChoose API. 
+The "ScienceSleuth - Email" mData's **POST** to this endpoint to update the user's `donation_infos` document with their email, and submits the donation to the DonorsChoose API. 
 
 **NOTE:** Same edge-case as Retrieve First Name for unfinished donations.
 
 ##### Required:
 * `phone`
-* `args` -- What member texts back. Gambit is expecting an email here and validating accordingly.
+* `args` -- expecting an email
 
 
 # Deprecated
