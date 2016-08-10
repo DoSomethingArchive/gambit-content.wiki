@@ -69,7 +69,7 @@ The "ScienceSleuth - Start" mData's **POST** to this endpoint to opt user into R
 
 ## Retrieve Zip
 ````
-POST http://ds-mdata-responder.heroku.com/donations/donors-choose/receive-fzip
+POST http://ds-mdata-responder.heroku.com/donations/donors-choose/receive-zip
 ````
 
 The "ScienceSleuth - Zip" mData's **POST** to this endpoint to query the DonorsChoose API with the given zip code, and return a project, prompting for first name.
