@@ -4,7 +4,7 @@ Staff Pick DS campaigns use MoCo mData's that **POST** to the following endpoint
 
 ## MoCo Campaign transition
 `````
-POST http://ds-mdata-responder.heroku.com/ds-routing/campaign-transition
+POST /ds-routing/campaign-transition
 `````
 
 The "Campaign Start" mData's **POST** to this endpoint to opt member out of a Signup MoCo Campaign and into the corresponding Campaign MoCo Campaign.
@@ -15,7 +15,7 @@ The "Campaign Start" mData's **POST** to this endpoint to opt member out of a Si
 
 ## Yes No
 ````
-POST http://ds-mdata-responder.heroku.com/ds-routing/yes-no-gateway
+POST /ds-routing/yes-no-gateway
 ````
 
 The "Reportback MMS Check" mData's **POST** to this endpoint to opt member into relevant MoCo opt-in-path based on their response.
@@ -27,7 +27,7 @@ The "Reportback MMS Check" mData's **POST** to this endpoint to opt member into 
 
 ## Reportback
 ````
-POST http://ds-mdata-responder.heroku.com/reportback/:campaignName
+POST /reportback/:campaignName
 ````
 
 The "Campaign - Reportback" mData's **POST** to this endpoint to upsert a `reportback` document for the member/campaign, and eventually post the data to the [Phoenix `campaign/:campaignId/reportback` endpoint](https://github.com/DoSomething/phoenix/blob/dev/documentation/endpoints/campaigns.md#campaign-reportback) after collecting all required fields.
@@ -57,53 +57,19 @@ The `reportback` endpoint supports query string variables `save_to` and `config_
 
 We currently only support donations to DonorsChoose.org STEM projects, called from [Science Sleuth](https://github.com/DoSomething/ds-mdata-responder/wiki/Science-Sleuth) mData's.
 
-## Start
+## Chatbot
 ````
-POST http://ds-mdata-responder.heroku.com/donations/donors-choose/start
+POST /donations/donors-choose
 ````
-
-The "ScienceSleuth - Start" mData's **POST** to this endpoint to opt user into Retrieve Zip if they are able to donate, into the Max Donations OIP if not.
 
 ##### Required:
 * `phone`
+##### Optional:
+* `args`
+* `profile_email`
+* `profile_first_name`
+* `profile_postal_code`
 
-## Retrieve Zip
-````
-POST http://ds-mdata-responder.heroku.com/donations/donors-choose/receive-zip
-````
-
-The "ScienceSleuth - Zip" mData's **POST** to this endpoint to query the DonorsChoose API with the given zip code, and return a project, prompting for first name.
-
-##### Required:
-* `phone`
-* `args` - expecting zip code
-
-## Retrieve First Name
-````
-POST http://ds-mdata-responder.heroku.com/donations/donors-choose/receive-firstname
-````
-
-The "ScienceSleuth - First Name" mData's **POST** to this endpoint to update the user's `donation_infos` document with their first name. 
-
-**NOTE:** Currently only updates the first document found, which may lead to bugs if the selected project changes when the user happens to text the KEYWORD to start a 2nd time without completing...
-
-##### Required:
-* `phone`
-* `args` -- expecting first name
-
-
-## Retrieve Email
-````
-POST http://ds-mdata-responder.heroku.com/donations/donors-choose/receive-email
-````
-
-The "ScienceSleuth - Email" mData's **POST** to this endpoint to update the user's `donation_infos` document with their email, and submits the donation to the DonorsChoose API. 
-
-**NOTE:** Same edge-case as Retrieve First Name for unfinished donations.
-
-##### Required:
-* `phone`
-* `args` -- expecting an email
 
 
 # Deprecated
@@ -113,11 +79,11 @@ The "ScienceSleuth - Email" mData's **POST** to this endpoint to update the user
 See [issue#542](https://github.com/DoSomething/ds-mdata-responder/issues/542)
 
 `````
-POST http://ds-mdata-responder.heroku.com/ds-routing/tips
+POST /ds-routing/tips
 ````
 > Retrieve in-order tips.
 
 `````
-POST http://ds-mdata-responder.heroku.com//ds-routing/handle-start-campaign-response`
+POST /ds-routing/handle-start-campaign-response
 ````
 > Once in the actual campaign, the first message a user gets is a welcome message with the KNOW, PLAN, DO, and PROVE options. People can text 1-4 to select what they want to do. This handles that.
