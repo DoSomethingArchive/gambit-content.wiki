@@ -64,6 +64,7 @@ POST /donations/donors-choose
 
 ##### Required:
 * `phone`
+
 ##### Optional:
 * `args`
 * `profile_email`
