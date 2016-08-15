@@ -70,6 +70,7 @@ POST /donations/donors-choose
 * `profile_email`
 * `profile_first_name`
 * `profile_postal_code`
+* `profile_ss_2016_donation_count` -- This property name may change upon subsequent runs of Science Sleuth. Was introduced in 2016 in [#573](https://github.com/DoSomething/gambit/pull/573)
 
 
 
