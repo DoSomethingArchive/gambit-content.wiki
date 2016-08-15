@@ -76,6 +76,15 @@ POST /donations/donors-choose
 
 # Deprecated
 
+## Donations
+See [pull#573](https://github.com/DoSomething/gambit/pull/573)
+````
+POST /donations/donors-choose/start
+POST /donations/donors-choose/retrieve-firstname
+POST /donations/donors-choose/retrieve-email
+POST /donations/donors-choose/retrieve-location
+POST /donations/donors-choose/retrieve-zip
+````
 ## Tips
 
 See [issue#542](https://github.com/DoSomething/ds-mdata-responder/issues/542)
