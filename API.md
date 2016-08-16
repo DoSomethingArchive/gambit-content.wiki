@@ -62,6 +62,11 @@ We currently only support donations to DonorsChoose.org STEM projects, called fr
 POST /donations/donors-choose
 ````
 
+### Parameters
+* `start` - boolean. Optional. If set to `true`, start a new conversation (refs [#580])(https://github.com/DoSomething/gambit/pull/580)).
+
+### Input
+
 ##### Required:
 * `phone`
 
