@@ -128,20 +128,3 @@ object corresponds to one DonorsChoose donation flow.
 
 }
 ```
-
-## Deprecated
-
-## Tips
-Refs https://github.com/DoSomething/gambit/pull/590
-
-`campaign_start` - Model for the campaign-start SMS configuration document, where the user is first asked for what stage of the campaign she wants to learn more about, and then opted into a conversation explaining that stage. Each object corresponds to one campaign's campaign-start configuration. 
-
-`tips` - Model for the tips configuration document. Each object corresponds to one section of 
-the campaign tips flow, for instance: "Birthday Mail 2014 - KNOW". 
-
-
-## Competitive Stories
-
-Refs https://github.com/DoSomething/gambit/pull/592
-
-`competitive_stories` -- Each object configures one SMS game. 
