@@ -59,7 +59,7 @@ We currently only support donations to DonorsChoose.org STEM projects, called fr
 
 ## Chatbot
 ````
-POST /donations/donors-choose
+POST /v2/donations/donors-choose
 ````
 
 ### Parameters
@@ -77,7 +77,10 @@ POST /donations/donors-choose
 * `profile_postal_code`
 * `profile_ss_2016_donation_count` -- This property name may change upon subsequent runs of Science Sleuth. Was introduced in 2016 in [#573](https://github.com/DoSomething/gambit/pull/573)
 
-
+````
+POST /v2/donations/donors-choose/sync
+````
+Loads `donorschoose_bot` conversation response messages from Gambit Jr. API for each `donorschoose_bot` we have a configuration document for in the `config.donorschoose_bots` collection.
 
 # Deprecated
 
