@@ -57,7 +57,7 @@ The `reportback` endpoint supports query string variables `save_to` and `config_
 
 We currently only support donations to DonorsChoose.org STEM projects, called from [Science Sleuth](https://github.com/DoSomething/ds-mdata-responder/wiki/Science-Sleuth) mData's.
 
-## Chatbot
+## Bot
 ````
 POST /v2/donations/donors-choose
 ````
@@ -76,6 +76,8 @@ POST /v2/donations/donors-choose
 * `profile_first_name`
 * `profile_postal_code`
 * `profile_ss_2016_donation_count` -- This property name may change upon subsequent runs of Science Sleuth. Was introduced in 2016 in [#573](https://github.com/DoSomething/gambit/pull/573)
+
+## Sync bots
 
 ````
 POST /v2/donations/donors-choose/sync
