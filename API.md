@@ -53,37 +53,6 @@ The reportback should then post to Phoenix upon the 4th request with why partici
 ##### Note:
 The `reportback` endpoint supports query string variables `save_to` and `config_override` to save reportback property values in via query string. It's a feature that is not commonly used, see [pull#516](https://github.com/DoSomething/ds-mdata-responder/pull/516).
 
-# Donations
-
-We currently only support donations to DonorsChoose.org STEM projects, called from [Science Sleuth](https://github.com/DoSomething/ds-mdata-responder/wiki/Science-Sleuth) mData's.
-
-## Bot
-````
-POST /v2/donations/donors-choose
-````
-
-### Parameters
-* `start` - boolean. Optional. If set to `true`, start a new conversation (refs [#580])(https://github.com/DoSomething/gambit/pull/580)).
-
-### Input
-
-##### Required:
-* `phone`
-
-##### Optional:
-* `args`
-* `profile_email`
-* `profile_first_name`
-* `profile_postal_code`
-* `profile_ss_2016_donation_count` -- This property name may change upon subsequent runs of Science Sleuth. Was introduced in 2016 in [#573](https://github.com/DoSomething/gambit/pull/573)
-
-## Sync bots
-
-````
-POST /v2/donations/donors-choose/sync
-````
-Loads `donorschoose_bot` conversation response messages from Gambit Jr. API for each `donorschoose_bot` we have a configuration document for in the `config.donorschoose_bots` collection.
-
 # Deprecated
 
 ## Donations
