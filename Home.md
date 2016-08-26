@@ -1,7 +1,7 @@
-The `ds-mdata-responder` is a Node.js app with a MongoDB database which stores user and conversation/campaign state data.
+Gambit is a Node.js app with a MongoDB database which stores user and conversation/campaign state data.
 ​
 
-We use [the MobileCommons platform](https://www.mobilecommons.com/) to send and receive text messages to users. Our responder application processes the logic of the conversation (what message should be sent to which user when), and then communicates with the MobileCommons platform through its REST-ful API. MobileCommons is fairly flexible, and allows the creation of MDatas--webhooks which listen to certain SMS events (a user texting in a certain keyword, for instance) to send requests to URIs of our choice.
+We use [the Mobile Commons platform](https://www.mobilecommons.com/) to send and receive text messages to users. Our Gambit responder application processes the logic of the conversation (what message should be sent to which user when), and then communicates with the Mobile Commons platform through its REST-ful API. We can post to the Gambit API from Mobile Commons via MDatas--webhooks which listen to certain SMS events (a user texting in a certain keyword, for instance) to send requests to URIs of our choice.
 
 
 ## A typical flow
