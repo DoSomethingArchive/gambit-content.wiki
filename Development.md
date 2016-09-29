@@ -1,20 +1,81 @@
 # Development 
 
+
 ## Branching
 
-Starting with our 1.0.0 release, we've been adhering to the [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/#creating-a-release-branch) convention of branching. 
+We use [gitflow](http://nvie.com/posts/a-successful-git-branching-model/#creating-a-release-branch): 
 
-Feature branches should branch from `develop`, and named according to issues, like `issue-491`. Open pull requests against `develop` when ready to merge in.
+* Create your feature branch from `develop`, named according to its issue, e.g. `issue-491`. 
+* Pull requests are opened against `develop`
+* Create release branches from `develop`, named according to the next release, e.g. `release-1.0.3`
+* Merge release branch into `master` and tag with our release number 1.0.3
+* Deploy 1.0.3 to `master`
+* Merge `release-1.0.3` back into `develop`
+* Delete the release branch
+* Celebrate
 
-Release branches are created from `develop`, and named according to the next release, e.g. `release-1.0.3`. These branches are merged into `master` per http://nvie.com/posts/a-successful-git-branching-model/#creating-a-release-branch.
+For [hotfixes](http://nvie.com/posts/a-successful-git-branching-model/#hotfix-branches) - create a hotfix branch from `master`.
 
-## Testing locally
-* Install [ngrok](https://ngrok.com/) to expose your local server to the interwebs. Careful now.
-* Update the relevant [staging mDatas with your ngrok URL](https://github.com/DoSomething/ServerConfig/wiki/4.1-Gambit-Staging#mdata), and text into the staging keyword accordingly.
-* 🔥 Make sure to change the staging mData's back to the standard staging URL when you've finished testing 🔥 
+## Testing
+Test your branch on our staging environment via the Gambit [Heroku pipeline](https://github.com/DoSomething/gambit/pull/637#event-807401558).
+
+To re-test a CampaignBot signup for Campaign 789: 
+* Remove your Signup for Campaign 789 via the Phoenix admin UI (node/789/unsignup)
+* After the Signup has been removed, text in the Clear Cache command to CampaignBot to clear your cached Signups and create a new Signup for 789. 
+
+### Local development
+Post to your local Gambit API [per docs](https://github.com/DoSomething/gambit/tree/develop/documentation) with a client like Postman or Paw.
+
+To localhost with incoming Mobile Commons requests (we rarely do this, but in case) :
+* Run [ngrok](https://ngrok.com/) to create a public URL to your Gambit localhost.
+
+* Update the relevant [staging mDatas with your ngrok URL](https://github.com/DoSomething/ServerConfig/wiki/4.1-Gambit-Staging#mdata), and text in the relevant keyword to DS to test your changes.
+
+* The last and most important step: Change the staging mData's back to the staging URL when you've finished testing. A better way around this might be to log the incoming requests with `logger.verbose`.
+
+* Stop ngrok
 
 
+## Configuration
 
+* `GAMBIT_API_KEY` - Required for all incoming POST requests
+
+* `GAMBIT_CMD_CLEAR_CACHE` - If set, its the Clear Cache command that a DS staff user may text to CampaignBot to clear their cached Signups and refresh from the DS API.
+
+### DS Services
+
+* `DS_API_POST_SOURCE` - Sets Signup and Reportback `source` value
+
+[Phoenix](https://github.com/DoSomething/phoenix-js)
+
+* `DS_PHOENIX_API_BASEURI`
+* `DS_NORTHSTAR_API_BASEURI` - e.g. https://puppet-sloth.dosomething.org/v1
+* `DS_NORTHSTAR_API_KEY`
+
+[Northstar](https://github.com/DoSomething/northstar-js)
+
+* `DS_PHOENIX_API_BASEURI` - e. g. https://slothie-boi.dosomething.org/api/v1
+* `DS_PHOENIX_API_USERNAME`
+* `DS_PHOENIX_API_PASSWORD`
+
+### Third-party
+
+#### Mobile Commons
+
+* `MOBILECOMMONS_AUTH_EMAIL`
+* `MOBILECOMMONS_AUTH_PASS`
+* `MOBILECOMMONS_COMPANY_KEY`
+
+#### DonorsChoose
+
+* `DONORSCHOOSE_API_KEY`
+* `DONORSCHOOSE_API_PASSWORD`
+* `DONORSCHOOSE_DEFAULT_EMAIL`
+* `DONORSCHOOSE_DONATION_AMOUNT`
+* `DONORSCHOOSE_MAX_DONATIONS_ALLOWED`
+* `DONORSCHOOSE_MOCO_CAMPAIGN_ID`
+* `DONORSCHOOSE_PROPOSALS_OLDERTHAN`
+* `DONORSCHOOSEBOT_ID` - The numeric id of the `[DonorsChooseBot](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/donorschoosebots/31)` to load response message copy from.
 
 ## General Debugging
 
