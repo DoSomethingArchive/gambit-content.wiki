@@ -99,9 +99,3 @@ To localhost with incoming Mobile Commons requests (we rarely do this, but in ca
 3. Start node-inspector in a separate shell  
   `$ node-inspector`
 4. Direct web browser to: `http://localhost:8080/debug?port=5858`
-
-## Notes
-Phoenix API requests work because `request` used to escape json body values automatically in v2.34.x. They removed this later: https://github.com/request/request/pull/1396
-Context:
-https://dosomething.slack.com/archives/phoenix/p1470327207001120
-https://dosomething.slack.com/archives/phoenix/p1470328982001125
