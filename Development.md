@@ -3,11 +3,11 @@
 
 ## Branching
 
-We use [gitflow](http://nvie.com/posts/a-successful-git-branching-model/#creating-a-release-branch): 
+We use [gitflow](http://nvie.com/posts/a-successful-git-branching-model/#creating-a-release-branch). TLDR: 
 
-* Create your feature branch from `develop`, named according to its issue, e.g. `issue-491`. 
+* Create your feature branch from `develop`, named per issue, e.g. `issue-491`. 
 * Pull requests are opened against `develop`
-* Create release branches from `develop`, named according to the next release, e.g. `release-1.0.3`
+* Create release branches from `develop`, named per next release, e.g. `release-1.0.3`
 * Merge release branch into `master` and tag with our release number 1.0.3
 * Deploy 1.0.3 to `master`
 * Merge `release-1.0.3` back into `develop`
