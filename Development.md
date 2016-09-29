@@ -19,9 +19,10 @@ For [hotfixes](http://nvie.com/posts/a-successful-git-branching-model/#hotfix-br
 ## Testing
 Test your branch on our staging environment via the Gambit [Heroku pipeline](https://github.com/DoSomething/gambit/pull/637#event-807401558).
 
-To re-test a CampaignBot signup for Campaign 789: 
+To re-test a CampaignBot signup and reportback for Campaign 789: 
 * Remove your Signup for Campaign 789 via the Phoenix admin UI (node/789/unsignup)
-* After the Signup has been removed, text in the Clear Cache command to CampaignBot to clear your cached Signups and create a new Signup for 789. 
+* Remove your Reportback for Campaign 789 via the Phoenix admin UI by its Reportback ID (reportback/170978/delete)
+* Now that both your Signup and Reportback have been deleted from Phoenix, text in the Clear Cache command to CampaignBot to clear your cached campaign activity and create a new Signup for Campaign 789.
 
 ### Local development
 Post to your local Gambit API [per docs](https://github.com/DoSomething/gambit/tree/develop/documentation) with a client like Postman or Paw.
