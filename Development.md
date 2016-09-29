@@ -1,5 +1,9 @@
 # Development 
 
+The Gambit chatbot loads content for chat response messages from the Gambit Jr. API:
+
+* [CampaignBots](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/campaignbots)
+* [DonorsChooseBots](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/donorschoosebots)
 
 ## Branching
 
@@ -76,7 +80,7 @@ To localhost with incoming Mobile Commons requests (we rarely do this, but in ca
 * `DONORSCHOOSE_MAX_DONATIONS_ALLOWED`
 * `DONORSCHOOSE_MOCO_CAMPAIGN_ID`
 * `DONORSCHOOSE_PROPOSALS_OLDERTHAN`
-* `DONORSCHOOSEBOT_ID` - The numeric id of the `[DonorsChooseBot](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/donorschoosebots/31)` to load response message copy from.
+* `DONORSCHOOSEBOT_ID` - The numeric id of the [`DonorsChooseBot`](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/donorschoosebots/31) to load response message copy from.
 
 ## General Debugging
 
