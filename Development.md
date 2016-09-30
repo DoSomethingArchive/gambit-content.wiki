@@ -21,6 +21,9 @@ We use [gitflow](http://nvie.com/posts/a-successful-git-branching-model/#creatin
 For [hotfixes](http://nvie.com/posts/a-successful-git-branching-model/#hotfix-branches) - create a hotfix branch from `master`.
 
 ## Testing
+
+Run `npm test` locally to lint your changes with our [DoSomething ESLint config](https://github.com/DoSomething/eslint-config).
+
 Test your branch on our staging environment via the Gambit [Heroku pipeline](https://github.com/DoSomething/gambit/pull/637#event-807401558).
 
 To re-test a CampaignBot signup and reportback for Campaign 789: 
