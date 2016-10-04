@@ -13,13 +13,14 @@
 
 * `DS_API_POST_SOURCE` - Sets Signup and Reportback `source` value
 
-[Phoenix](https://github.com/DoSomething/phoenix-js)
 
-* `DS_PHOENIX_API_BASEURI`
+[Northstar](https://github.com/DoSomething/northstar-js)
+
 * `DS_NORTHSTAR_API_BASEURI` - e.g. https://puppet-sloth.dosomething.org/v1
 * `DS_NORTHSTAR_API_KEY`
 
-[Northstar](https://github.com/DoSomething/northstar-js)
+
+[Phoenix](https://github.com/DoSomething/phoenix-js)
 
 * `DS_PHOENIX_API_BASEURI` - e. g. https://slothie-boi.dosomething.org/api/v1
 * `DS_PHOENIX_API_USERNAME`
