@@ -44,47 +44,6 @@ To localhost with incoming Mobile Commons requests (we rarely do this, but in ca
 * Stop ngrok
 
 
-## Configuration
-
-* `GAMBIT_API_KEY` - Required for all incoming POST requests
-
-* `GAMBIT_CMD_CLEAR_CACHE` - If set, its the Clear Cache command that a DS staff user may text to CampaignBot to clear their cached Signups and refresh from the DS API.
-
-### DS Services
-
-* `DS_API_POST_SOURCE` - Sets Signup and Reportback `source` value
-
-[Phoenix](https://github.com/DoSomething/phoenix-js)
-
-* `DS_PHOENIX_API_BASEURI`
-* `DS_NORTHSTAR_API_BASEURI` - e.g. https://puppet-sloth.dosomething.org/v1
-* `DS_NORTHSTAR_API_KEY`
-
-[Northstar](https://github.com/DoSomething/northstar-js)
-
-* `DS_PHOENIX_API_BASEURI` - e. g. https://slothie-boi.dosomething.org/api/v1
-* `DS_PHOENIX_API_USERNAME`
-* `DS_PHOENIX_API_PASSWORD`
-
-### Third-party
-
-#### Mobile Commons
-
-* `MOBILECOMMONS_AUTH_EMAIL`
-* `MOBILECOMMONS_AUTH_PASS`
-* `MOBILECOMMONS_COMPANY_KEY`
-
-#### DonorsChoose
-
-* `DONORSCHOOSE_API_KEY`
-* `DONORSCHOOSE_API_PASSWORD`
-* `DONORSCHOOSE_DEFAULT_EMAIL`
-* `DONORSCHOOSE_DONATION_AMOUNT`
-* `DONORSCHOOSE_MAX_DONATIONS_ALLOWED`
-* `DONORSCHOOSE_MOCO_CAMPAIGN_ID`
-* `DONORSCHOOSE_PROPOSALS_OLDERTHAN`
-* `DONORSCHOOSEBOT_ID` - The numeric id of the [`DonorsChooseBot`](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/donorschoosebots/31) to load response message copy from.
-
 ## General Debugging
 
 1. Install node-inspector  
