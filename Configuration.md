@@ -1,130 +1,43 @@
-###Background 
+* `GAMBIT_API_KEY` - Required for all incoming POST requests
 
-Before configuring a campaign, make sure to understand how the flow works. When first starting to work with the responder, it's helpful to walk through the text of a campaign on Mobile Commons. As you read through the messages and see MData calls at the end of flows, click on that MData. Check out the URL, and then match that URL up with the endpoint on the responder it hits. This process will give you a good idea of how both the responder and SMS campaigns work. 
+* `GAMBIT_CMD_CLEAR_CACHE` - If set, its the Clear Cache command that a DS staff user may text to CampaignBot to clear their cached Signups and refresh from the DS API.
 
-###MDatas 
+* `CAMPAIGNBOT_ID` - The [CampaignBot](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/campaignbots) to use for default DS Campaign messaging.
 
-[MDatas](https://mobilecommons.zendesk.com/hc/en-us/articles/202052304-mData) are API endpoints to MobileCommons that are customizable. They [send to that API endpoint](https://mobilecommons.zendesk.com/hc/en-us/articles/202052494-mData-web-services):
-* the phone number of the user who accesses the MData (by hitting a certain point in a text message flow, or by texting a keyword)
-* custom properties attached to that user's name
-* what the user texts in. 
+* `CAMPAIGNBOT_MOBILECOMMONS_OIP` - The [Mobile Commons Opt-in Path ID](https://github.com/DoSomething/gambit/wiki/Chatbot#campaignbot) to send CampaignBot messages to.
 
 
-### Config documents
-Our responder first determines what text message should be sent to a user at what time, and then sends a request to the MobileCommons API in order to opt that user into the appropriate message opt-in-path. 
+### DS Services
 
-Because the experiences we want to provide our users isn't supported entirely by MobileCommons (their campaigns can't calculate conversation logic, for instance), we have configuration documents which bridge that gap. Our responder thus needs to know the IDs of the text messages it will be telling MobileCommons to send users. These are known as opt-in-path IDs, or simply OIPs. 
+* `DS_API_POST_SOURCE` - Sets Signup and Reportback `source` value
 
-There are a number of different types of `config` documents that the responder uses; each has a different schema:
+[Phoenix](https://github.com/DoSomething/phoenix-js)
 
-####START_CAMPAIGN_TRANSITIONS
-Model for the start campaign transitions configuration document. Each 
-object corresponds to one campaign's transition flow which 
-* a) opts the user out of the campaign's introductory conversation, and 
-* b) opts the user into the main conversation of the campaign. 
-```
-{
+* `DS_PHOENIX_API_BASEURI`
+* `DS_NORTHSTAR_API_BASEURI` - e.g. https://puppet-sloth.dosomething.org/v1
+* `DS_NORTHSTAR_API_KEY`
 
-  // Reassigning the _id value to the unique id of the mData which controls this campaign transitions flow. 
-  _id : Number,
+[Northstar](https://github.com/DoSomething/northstar-js)
 
-  // Which campaign this config doc corresponds to. 
-  __comments: String,
+* `DS_PHOENIX_API_BASEURI` - e. g. https://slothie-boi.dosomething.org/api/v1
+* `DS_PHOENIX_API_USERNAME`
+* `DS_PHOENIX_API_PASSWORD`
 
-  // OIP of the main campaign conversation we're opting the user into. 
-  optin: Number,
+### Third-party
 
-  // Campaign ID (note, not the OIP) of the intro campaign conversation we're opting the user out of. 
-  optout: Number
+#### Mobile Commons
 
-}
-```
-####YES_NO_PATHS
-Model for the yes-no-paths SMS configuration document. This configures any 
-juncture in a campaign flow where the user is asked to respond yes or no, with 
-either answer bringing about a separate conversation flow with a unique OIP. The most 
-common use case of this yes-no-path is when the user is asked if their phone can send photos 
-(has MMS abilities), and she texts back "yes" or "no." Each object corresponds to one 
-campaign's yes-no-path configuration. 
-```
-{
+* `MOBILECOMMONS_AUTH_EMAIL`
+* `MOBILECOMMONS_AUTH_PASS`
+* `MOBILECOMMONS_COMPANY_KEY`
 
-  // Reassigning the _id value to the incoming OIP--that OIP which asks the user the yes/no question.
-  _id: Number,
+#### DonorsChoose
 
-  // Contextual information about yes/no question this is configuring for which campaign. 
-  __comments: String,
-
-  // OIP of the conversation the user's opted into if she texts back "yes".
-  yes: Number,
-
-  // OIP of the conversation the user's opted into if she texts back "no".
-  no: Number,
-
-}
-```
-
-####REPORTBACKS
-Configuration defining a reportback flow.
-```
-{
-  // Mobile Commons ID of the campaign just completed
-  campaign_completed_id: Number,
-
-  // Drupal node ID
-  campaign_nid: Number,
-
-  // Mobile Commons campaign ID to opt user out of
-  campaign_optout_id: Number,
-
-  // Resource name used as endpoint in URL
-  endpoint: String,
-
-  // Mobile Commons opt-in path ID for successfully completed report back
-  message_complete: Number,
-
-  // Mobile Commons opt-in path ID for when the MMS response doesn't contain a photo
-  message_not_a_photo: Number,
-
-  // Mobile Commons opt-in path ID to ask for quantity
-  message_quantity: Number,
-
-  // Mobile Commons opt-in path ID to ask why
-  message_why: Number
-}
-```
-####DONORSCHOOSE
-Model for the DonorsChoose SMS configuration document. Each 
-object corresponds to one DonorsChoose donation flow.
-```
-{
-
-  // Reassigning the _id value. 
-  _id : Number,
-
-  // Contextual information about the donorschoose donation flow. 
-  __comments: String,
-
-  // OIP which begins the donation. 
-  start_donation_flow: Number,
-
-  // Error notification OIP. 
-  invalid_state_oip: Number,
-
-  // Error notification OIP. 
-  invalid_zip_oip: Number,
-
-  // OIP sent after DonorsChoose project found. 
-  found_project_ask_name: Number,
-
-  // OIP sent asking for email address to complete transaction. 
-  received_name_ask_email: Number,
-
-  // OIP sent after donation is complete. 
-  donate_complete: Number,
-
-  // Error notification OIP. 
-  error_direct_user_to_restart: Number
-
-}
-```
+* `DONORSCHOOSE_API_KEY`
+* `DONORSCHOOSE_API_PASSWORD`
+* `DONORSCHOOSE_DEFAULT_EMAIL`
+* `DONORSCHOOSE_DONATION_AMOUNT`
+* `DONORSCHOOSE_MAX_DONATIONS_ALLOWED`
+* `DONORSCHOOSE_MOCO_CAMPAIGN_ID`
+* `DONORSCHOOSE_PROPOSALS_OLDERTHAN`
+* `DONORSCHOOSEBOT_ID` - The numeric id of the [`DonorsChooseBot`](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/donorschoosebots/31) to load response message copy from.
