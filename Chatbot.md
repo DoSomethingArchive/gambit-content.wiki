@@ -4,7 +4,7 @@ To add a new keyword:
 
 1. Add the Campaign's keywords to the Campaign in Compose (to be completed in #655)
 
-2. Add the new Campaign keywords to the CampaignBot mData:
+2. Add the new Campaign keywords to the CampaignBot [mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata).
 
 
 ### Setup
