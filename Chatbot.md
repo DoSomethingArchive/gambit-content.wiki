@@ -27,6 +27,6 @@ When our `chatbot` endpoint receives the request and renders the message to resp
 
 #### mData
 
-A single mData POSTs to our our Gambit `chatbot` endpoint. It's triggered from the Mobile Commons Campaign's Chat OIP, and also by any live Campaign keyword:
+A single mData POSTs to our `chatbot` endpoint. It's triggered from the Mobile Commons Campaign's Chat OIP, and also by any live Campaign keyword:
 
 <img width="621" alt="screen shot 2016-10-07 at 1 54 11 pm" src="https://cloud.githubusercontent.com/assets/1236811/19206693/9f2f8786-8c9f-11e6-862e-cb295ba80227.png">
