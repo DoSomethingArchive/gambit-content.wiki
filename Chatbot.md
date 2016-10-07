@@ -8,11 +8,11 @@ The Mobile Commons Campaign has 2 Opt-in Paths (OIPs):
     * Triggers an mData to POST the incoming Mobile Commons request to Gambit `chatbot` endpoint.
 
 *  End chat -- `MOBILECOMMONS_OIP_AGENTVIEW`
-    * Does not trigger an mData, sending all subsequent messages from the User into Mobile Commons Agent View.
+    * Does not trigger an mData, sending all subsequent messages from the User to Mobile Commons Agent View.
 
 Each OIP conversation renders the member's `{{gambit_chatbot_response}}` Mobile Commons Profile Custom Field value.
 
-When the Gambit `chatbot` endpoint receives the request, it posts a `profile_update` request to either `MOBILECOMMONS_OIP_CAMPAIGNBOT` or `MOBILECOMMONS_OIP_AGENTVIEW`, setting the User's `gambit_chatbot_response` Custom Field value to be delivered.
+When the Gambit `chatbot` endpoint receives the request and determines what message to send back to the User, it POSTs to the Mobile Commons `profile_update` API endpoint to either `MOBILECOMMONS_OIP_CAMPAIGNBOT` or `MOBILECOMMONS_OIP_AGENTVIEW`, setting the User's `gambit_chatbot_response` Custom Field value to be delivered.
 
 ### Screenshots
 
