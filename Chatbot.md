@@ -4,10 +4,10 @@ We use a single [Mobile Commons Campaign](https://mobilecommons.zendesk.com/hc/e
 
 The Mobile Commons Campaign has 2 Opt-in Paths (OIPs):
 
-*  Chat (`MOBILECOMMONS_OIP_CAMPAIGNBOT`)
+*  Chat -- `MOBILECOMMONS_OIP_CAMPAIGNBOT`
     * Triggers an mData to POST the incoming Mobile Commons request to Gambit `chatbot` endpoint.
 
-*  End chat (`MOBILECOMMONS_OIP_AGENTVIEW`)
+*  End chat -- `MOBILECOMMONS_OIP_AGENTVIEW`
     * Does not trigger an mData, sending all subsequent messages from the User into Mobile Commons Agent View.
 
 Each OIP conversation renders the member's `{{gambit_chatbot_response}}` Mobile Commons Profile Custom Field value.
