@@ -12,7 +12,7 @@ The Mobile Commons Campaign has 2 Opt-in Paths (OIPs):
 
 Each OIP Conversation displays the saved `{{gambit_chatbot_response}}` Custom Field value on the User's Mobile Commons Profile.  
 
-When the Gambit `chatbot` endpoint receives the request and renders the message to respond with back to the User, Gambit` POSTs to the Mobile Commons `profile_update` API endpoint (passing either `MOBILECOMMONS_OIP_CAMPAIGNBOT` or `MOBILECOMMONS_OIP_AGENTVIEW` depending on our response message) and saving the User's `gambit_chatbot_response` Custom Field value to be delivered.
+When our `chatbot` endpoint receives the request and renders the message to respond with back to the User, we POST to the Mobile Commons API [`profile_update`](https://mobilecommons.zendesk.com/hc/en-us/articles/202052534-REST-API#ProfileUpdate) endpoint (passing either `MOBILECOMMONS_OIP_CAMPAIGNBOT` or `MOBILECOMMONS_OIP_AGENTVIEW` depending on our response message), saving the User's `gambit_chatbot_response` Custom Field value to be delivered.
 
 ### Screenshots
 
