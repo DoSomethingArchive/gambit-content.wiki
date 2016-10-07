@@ -1,6 +1,17 @@
 ## CampaignBot
 
-We use a Mobile Commons Campaign called CampaignBot to deliver CampaignBot conversations over SMS. Our CampaignBot Mobile Commons Campaign has a single Opt-in Path, used to post responses back to the Gambit `chatbot` endpoint.
+We use a single [Mobile Commons Campaign](https://mobilecommons.zendesk.com/hc/en-us/articles/202052534-REST-API#ListCampaigns) to send CampaignBot SMS messages for all DS Campaigns. 
+
+The Mobile Commons Campaign has 2 Opt-in Paths (OIPs). Each OIP conversation renders the member's `{{gambit_chatbot_response}}` Mobile Commons Profile Custom Field value. We need 2 because 1 posts to an Mdata, and the other doesnt:
+
+*  Chat (`MOBILECOMMONS_OIP_CAMPAIGNBOT`)
+    * Triggers an mData to POST an incoming Mobile Commons requests to the Gambit `/v1/chatbot` endpoint.
+
+*  End chat (`MOBILECOMMONS_OIP_AGENTVIEW`)
+    * Does not trigger an mData, sending all subsequent messages from the User into Mobile Commons Agent View.
+
+
+When Gambit receives the request, it posts a `profile_update` request to Mobile Commons, opting the member back into the Opt-in Path (`MOBILECOMMONS_OIP_CAMPAIGNBOT`)
 
 ###  Mobile Commons campaign
 
