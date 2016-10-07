@@ -1,12 +1,16 @@
 ## Mobile Commons
 
-To add a new keyword:
+To add a new DS Campaign:
 
-1. Add the Campaign's keywords to the Campaign in Compose (to be completed in #655)
+1. Add its Campaign id to the `CAMPAIGNBOT_CAMPAIGNS` config var
 
-2. Add the new Campaign keywords to the CampaignBot [mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata).
+2. Restart Gambit to upsert the corresponding document in Gambit's `config.campaigns` MongoDB collection 
 
+3. Update the Campaign's keywords via Compose (to be completed in #655)
 
+4. Define the new Campaign keywords on the CampaignBot [mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata) in Mobile Commons.
+
+ 
 ### Setup
 
 #### Campaign
