@@ -2,22 +2,25 @@
 
 We use a single [Mobile Commons Campaign](https://mobilecommons.zendesk.com/hc/en-us/articles/202052534-REST-API#ListCampaigns) to send CampaignBot SMS messages for all DS Campaigns. 
 
-The Mobile Commons Campaign has 2 Opt-in Paths (OIPs). Each OIP conversation renders the member's `{{gambit_chatbot_response}}` Mobile Commons Profile Custom Field value. We need 2 because 1 posts to an Mdata, and the other doesnt:
+The Mobile Commons Campaign has 2 Opt-in Paths (OIPs):
 
 *  Chat (`MOBILECOMMONS_OIP_CAMPAIGNBOT`)
-    * Triggers an mData to POST an incoming Mobile Commons requests to the Gambit `/v1/chatbot` endpoint.
+    * Triggers an mData to POST the incoming Mobile Commons request to Gambit `chatbot` endpoint.
 
 *  End chat (`MOBILECOMMONS_OIP_AGENTVIEW`)
     * Does not trigger an mData, sending all subsequent messages from the User into Mobile Commons Agent View.
 
+Each OIP conversation renders the member's `{{gambit_chatbot_response}}` Mobile Commons Profile Custom Field value.
 
-When Gambit receives the request, it posts a `profile_update` request to Mobile Commons, opting the member back into the Opt-in Path (`MOBILECOMMONS_OIP_CAMPAIGNBOT`)
+When the Gambit `chatbot` endpoint receives the request, it posts a `profile_update` request to either `MOBILECOMMONS_OIP_CAMPAIGNBOT` or `MOBILECOMMONS_OIP_AGENTVIEW`, setting the User's `gambit_chatbot_response` Custom Field value to be delivered.
 
-###  Mobile Commons campaign
+### Screenshots
+
+#### Chat OIP
 
 <img width="563" alt="screen shot 2016-10-04 at 10 01 14 am" src="https://cloud.githubusercontent.com/assets/1236811/19084278/c2e8057c-8a1a-11e6-84db-db5591b3c56a.png" style="max-width:100%;">
 
-### mData
+#### mData
 
 <img width="767" alt="screen shot 2016-10-04 at 10 11 45 am" src="https://cloud.githubusercontent.com/assets/1236811/19084437/751515a0-8a1b-11e6-8d41-aa45d66578db.png" style="max-width:100%;">
 
