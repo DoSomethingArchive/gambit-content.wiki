@@ -13,6 +13,11 @@ Messages to send for completing DS Campaigns.
 
 * `{{br}}` - Line break
 
+#### Commands 
+
+* `{{cmd_reportback}}` - Begins a new Reportback submission
+* `{{cmd_member_support}}` - Opts current User out of CampaignBot and into Agent View
+
 #### Campaign 
 
 * `{{title}}` 
@@ -23,7 +28,7 @@ Messages to send for completing DS Campaigns.
 
 #### Reportback 
 
-* `{{quantity}}` - Reportback quantity the member has submitted
+* `{{quantity}}` - Last Reportback quantity the current User has submitted
 
 ## DonorsChooseBot
 
