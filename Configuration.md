@@ -1,15 +1,19 @@
 * `GAMBIT_API_KEY` - Required for all incoming POST requests
 
-## DS Campaigns
-
 * `CAMPAIGNBOT_ID` - The [CampaignBot](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/campaignbots) to use for default DS Campaign messaging.
 
 * `GAMBIT_CMD_CLEAR_CACHE` - If set, its the Clear Cache command that a DS staff user may text to CampaignBot to clear their cached Signups and refresh from the DS API.
 
-* `CAMPAIGNBOT_MOBILECOMMONS_OIP` - The [Mobile Commons Opt-in Path ID](https://github.com/DoSomething/gambit/wiki/Chatbot#campaignbot) to send CampaignBot messages to.
+* `GAMBIT_CMD_MEMBER_SUPPORT` - Opts Member into AgentView OIP
+
+* `GAMBIT_CMD_REPORTBACK` - Begins a new Reportback Submission
+
+* `MOBILECOMMONS_OIP_AGENTVIEW` 
+
+* `MOBILECOMMONS_OIP_CHATBOT` 
 
 
-### DS API
+## DS API
 
 * `DS_API_POST_SOURCE` - Sets Signup and Reportback `source` value
 
@@ -31,11 +35,11 @@
 
 * `DONORSCHOOSEBOT_ID` - The [DonorsChooseBot](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/donorschoosebots) to use for DonorsChoose donation messaging.
 
-* `DONORSCHOOSEBOT_MOBILECOMMONS_OIP` - OIP that triggers mData to post back to `api/v1/chatbot?bot_type=donorschoosebot`
+* `MOBILECOMMONS_OIP_DONORSCHOOSEBOT` - OIP that triggers mData to post back to `api/v1/chatbot?bot_type=donorschoosebot`
 
-* `DONORSCHOOSEBOT_MOBILECOMMONS_OIP_SUCCESS` - OIP to stop listening for responses and log a successful donation
+* `MOBILECOMMONS_OIP_DONORSCHOOSEBOT_SUCCESS` - OIP to stop listening for responses and log a successful donation
 
-* `DONORSCHOOSEBOT_MOBILECOMMONS_OIP_ERROR`- OIP to stop listening for responses and log that an error has occurred
+* `MOBILECOMMONS_OIP_DONORSCHOOSEBOT_ERROR`- OIP to stop listening for responses and log that an error has occurred
 
 * `DONORSCHOOSE_DONATION_AMOUNT`
 
