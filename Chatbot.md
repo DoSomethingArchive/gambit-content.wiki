@@ -1,4 +1,4 @@
-## Mobile Commons
+## Adding Campaigns
 
 To add a new DS Campaign:
 
@@ -10,8 +10,13 @@ To add a new DS Campaign:
 
 4. In Mobile Commons, add each new Campaign keyword on the CampaignBot [mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata).
 
- 
-### Setup
+## Overriding CampaignBot 
+
+Add the CampaignBot `msg` property you want to override to the Campaign's corresponding document in the Gambit `campaigns` collection.
+
+e.g. `"msg_ask_quantity": "G'day mate! How many {{rb_noun}} would you say you have {{rb_verb}}, good chap?",`
+
+## Mobile Commons
 
 #### Campaign
 
@@ -34,3 +39,9 @@ When our `chatbot` endpoint receives the request and renders the message to resp
 A single mData POSTs to our `chatbot` endpoint. It's triggered from the Chat OIP on our Chatbot [Mobile Commons Campaign](https://github.com/DoSomething/gambit/wiki/Chatbot#campaign), and from all Mobile Commons keywords we defined on it:
 
 <img width="621" alt="screen shot 2016-10-07 at 1 54 11 pm" src="https://cloud.githubusercontent.com/assets/1236811/19206693/9f2f8786-8c9f-11e6-862e-cb295ba80227.png">
+
+Required mData configuration:
+* **POST** to Gambit `/v1/chatbot`
+* Check "Use Advanced Request Builder", and pass `x-gambit-api-key` in "Custom request headers"
+* "Just text a keyword" should be selected for How users interact
+* "Send all future replies to this mData, even without a keyword." should be checked
