@@ -6,9 +6,9 @@ To add a new DS Campaign:
 
 2. Restart Gambit to upsert the corresponding document in Gambit's `config.campaigns` MongoDB collection 
 
-3. Update the Campaign's keywords via Compose (to be completed in #655)
+3. Update the Campaign document's `keywords` array in Gambit DB
 
-4. Define the new Campaign keywords on the CampaignBot [mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata) in Mobile Commons.
+4. In Mobile Commons, add each new Campaign keyword on the CampaignBot [mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata).
 
  
 ### Setup
@@ -31,6 +31,6 @@ When our `chatbot` endpoint receives the request and renders the message to resp
 
 #### mData
 
-A single mData POSTs to our `chatbot` endpoint. It's triggered from the Chat OIP on our Chatbot [Mobile Commons Campaign](https://github.com/DoSomething/gambit/wiki/Chatbot#campaign)  , and from all the Mobile Commons keywords we defined on it:
+A single mData POSTs to our `chatbot` endpoint. It's triggered from the Chat OIP on our Chatbot [Mobile Commons Campaign](https://github.com/DoSomething/gambit/wiki/Chatbot#campaign), and from all Mobile Commons keywords we defined on it:
 
 <img width="621" alt="screen shot 2016-10-07 at 1 54 11 pm" src="https://cloud.githubusercontent.com/assets/1236811/19206693/9f2f8786-8c9f-11e6-862e-cb295ba80227.png">
