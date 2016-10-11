@@ -6,7 +6,7 @@ To add a new DS Campaign:
 
 2. Restart Gambit dynos in Heroku to upsert the corresponding document in Gambit DB `campaigns` collection 
 
-3. Set the document's `keywords` property as array of all possible keywords to create a Signup for the Campaign, e.g. `"keywords": ["ALLIGATOR", "CROCODILLIE", "DUNDEE", "DINGO"],`
+3. Set the document's `keywords` property as array of all possible keywords to create a Signup for the Campaign, e.g. `"keywords": ["alligator", "crocs", "dundee", "dingo"],`
 
 4. In Mobile Commons, add each new Campaign keyword on the CampaignBot [mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata).
 
