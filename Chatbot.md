@@ -2,11 +2,11 @@
 
 To add a new DS Campaign:
 
-1. Add its Campaign id to the `CAMPAIGNBOT_CAMPAIGNS` config var
+1. Add its Campaign id to Gambit `CAMPAIGNBOT_CAMPAIGNS` config variable.
 
-2. Restart Gambit to upsert the corresponding document in Gambit's `config.campaigns` MongoDB collection 
+2. Restart Gambit dynos in Heroku to upsert the corresponding document in Gambit DB `campaigns` collection 
 
-3. Update the Campaign document's `keywords` array in Gambit DB
+3. Add Campaign keywords to its document's `keywords` array in Gambit DB
 
 4. In Mobile Commons, add each new Campaign keyword on the CampaignBot [mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata).
 
