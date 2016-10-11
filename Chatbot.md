@@ -14,7 +14,7 @@ To add a new DS Campaign:
 
 Add the CampaignBot `msg` property you want to override to the Campaign's corresponding document in the Gambit `campaigns` collection.
 
-e.g. `"msg_ask_quantity": "G'day mate! How many {{rb_noun}} would you say you have {{rb_verb}}, good chap?",`
+e.g. `"msg_ask_quantity": "G'day mate! How many {{rb_noun}} would you say you have {{rb_verb}}, old chap?",`
 
 ## Mobile Commons
 
