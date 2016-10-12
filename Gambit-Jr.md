@@ -1,4 +1,4 @@
-Gambit Jr. is a Wordpress installation set up for editing and delivering the content to be used by the Gambit chatbot.
+[Gambit Jr.](https://github.com/DoSomething/gambit-jr) is a Wordpress installation set up for editing and delivering the content to be used by the Gambit chatbot.
 
 There are 2 types of chatbots supported in Gambit Jr., `CampaignBots` and `DonorsChooseBots`.
 
