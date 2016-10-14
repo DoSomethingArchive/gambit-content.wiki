@@ -2,12 +2,12 @@
 
 To add a new DS Campaign:
 
-1. Add its Campaign id (711) to Gambit `CAMPAIGNBOT_CAMPAIGNS` config variable.
+1. Add its Campaign id (711) to Gambit `CAMPAIGNBOT_CAMPAIGNS` config variable in Heroku.
     > ````
     > CAMPAIGNBOT_CAMPAIGNS=362,2900,2070,711
     > ````
 
-2. Restart Gambit dynos in Heroku to upsert a `campaigns` DB document for Campaign `_id = 711`
+2. Restart Heroku dynos to restart app and upsert a `campaigns` DB document for Campaign `_id = 711`
 
 3. Add the Campaign Signup keyword(s) to the document `keywords` property.  The `keywords` are stored as array, even if we only use 1 Signup keyword for the Campaign. Examples:
 
@@ -20,12 +20,29 @@ To add a new DS Campaign:
 
 4. In Mobile Commons, add each new Campaign keyword on the CampaignBot [mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata).
 
-## Overriding CampaignBot 
+## Overriding messages 
 
-Add the CampaignBot `msg` property you want to override to the Campaign's corresponding document in the Gambit `campaigns` collection.
+To override a chatbot message per Campaign, set the `msg` name to override (e.g. `msg_invalid_quantity`, `msg_menu_signedup`) on the document for the Campaign in the `campaigns` DB collection.
 
-e.g. `"msg_ask_quantity": "G'day mate! How many {{rb_noun}} would you say you have {{rb_verb}}, old chap?",`
+e.g. To override the Ask Quantity message (`msg_ask_quantity`) for Campaign 2900:
+````
+{
+    "_id" : 2900,
+    "rb_verb" : "collected",
+    "rb_noun" : "historical figures",
+    "title" : "Get Excellent",
+    "tagline" : "Stash our fortune tellers with tips on using condoms.",
+    "status" : "active",
+    "keywords" : [ 
+        "BILLANDTEDSEXCELLENTADVENTURE"
+    ],
+    "__v" : 0,
+    "msg_rb_confirmation" : "Score! Thanks for telling people what's up with history.",
+    "msg_ask_quantity": "G'day mate! How many {{rb_noun}} would you say you have {{rb_verb}}, old chap?"
+}
+````
 
+The Gambit app will need to be restarted for the copy to update (clearing the Campaign's cached data).
 
 ## Networking
 
