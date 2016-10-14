@@ -18,6 +18,8 @@ To add a new DS Campaign:
     > "keywords": ["alligator", "crocs", "dundee", "dingo"],
     > ````
 
+Restart to load the new `app.locals.keywords` for the Campaign.
+
 4. In Mobile Commons, add each new Campaign keyword on the CampaignBot [mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata).
 
 ## Overriding responses 
