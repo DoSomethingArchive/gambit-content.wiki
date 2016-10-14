@@ -14,13 +14,15 @@ We use [gitflow](http://nvie.com/posts/a-successful-git-branching-model/#creatin
 
 For [hotfixes](http://nvie.com/posts/a-successful-git-branching-model/#hotfix-branches) - create a hotfix branch from `master`.
 
-### Running locally
+## Running locally
+
 * `sudo mongod`
 * `heroku local`
 
 Post to your local Gambit API [per docs](https://github.com/DoSomething/gambit/tree/develop/documentation) with a client like Postman or Paw.
 
-To localhost with incoming Mobile Commons requests (we rarely do this, but in case) :
+To post from Mobile Commons to your localhost (should rarely do this, but in case we need to inspect incoming requests):
+
 * Run [ngrok](https://ngrok.com/) to create a public URL to your Gambit localhost.
 
 * Update the relevant [staging mDatas with your ngrok URL](https://github.com/DoSomething/ServerConfig/wiki/4.1-Gambit-Staging#mdata), and text in the relevant keyword to DS to test your changes.
