@@ -9,10 +9,7 @@ To add a new DS Campaign:
 
 2. Restart Heroku dynos to restart app and upsert a `campaigns` DB document for Campaign `_id = 711`
 
-3. Add the Campaign Signup keyword(s) to the document `keywords` property.  The `keywords` are stored as array, even if we only use 1 Signup keyword for the Campaign. Then restart to load the new `app.locals.keywords` for the Campaign.
-
-Examples:
-
+3. Add the Campaign Signup keyword(s) to the document `keywords` property.  The `keywords` are stored as array, even if we only use 1 Signup keyword for the Campaign. Then restart to load the new `app.locals.keywords` for the Campaign. Examples:
     > ````
     > "keywords": ["zombie"],
     > ````
