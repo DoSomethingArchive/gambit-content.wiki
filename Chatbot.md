@@ -22,7 +22,7 @@ To add a new DS Campaign:
 
 ## Overriding messages 
 
-To override a chatbot message per Campaign, set the `msg` name to override (e.g. `msg_invalid_quantity`, `msg_menu_signedup`) on the document for the Campaign in the `campaigns` DB collection.
+To override a Campaign [chatbot message](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/campaignbots/41), set the `msg` name to override (e.g. `msg_invalid_quantity`, `msg_menu_signedup`) on the document for the Campaign in the `campaigns` DB collection.
 
 e.g. To override the Ask Quantity message (`msg_ask_quantity`) for Campaign 2900:
 ````
