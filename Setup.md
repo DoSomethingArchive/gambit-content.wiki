@@ -1,60 +1,77 @@
-###Getting started
-Start a mongo server:
-```
-# Requires /data/db/ directory to be created
-$ mongod
-
-# Or to set your own location for the database
-$ mongod --dbpath <location>
-ex: $ mongod --dbpath ~/data/db
-```
-
-Start the node server. From the ds-mdata-responder root directory:
-```
-# Get required packages
-$ npm install
-
-# Start the node server
-$ node server.js
-```
-
-By default, the server will listen on port 4711.
-
-### Pulling down configuration data
-We first need to ensure that our app has access to a configuration database so that `smsConfigsLoader` can properly bring the [config documents](https://github.com/DoSomething/ds-mdata-responder/wiki/Configuration) into memory when the app first starts up. 
-
-* Copy the contents of `pull_config.conf`
-* paste it in a newly created file `.pull_config.conf`
-* populate the environmental variables listed in the file
-* run `sh pull_config.sh`. 
-
-Note that if the specific config document already exists on our local, it will **not** be overwritten--drop this document first, then run ` sh pull_config.conf`. 
-
-(Note that if we set up an environmental variable for the database string of `CONFIG_DB_URI` on our local, our local app could potentially use the production config database. This isn't recommended, we want to minimize the chances of accidentally pushing to the config database during development.)
+## Running
+* `sudo mongod`
+* `heroku local`
 
 
+## Config
 
-## Environment variables
-See [ServerConfig wiki](https://github.com/DoSomething/ServerConfig/wiki/4.0-Gambit) for credentials.
+* `GAMBIT_API_KEY` - Required for all incoming POST requests
 
-```
-# Mobile Commons
-MOBILECOMMONS_COMPANY_KEY=< ... >
-MOBILECOMMONS_AUTH_EMAIL=< ... >
-MOBILECOMMONS_AUTH_PASS=< ... >
+* `CAMPAIGNBOT_ID` - The [CampaignBot](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/campaignbots) to use for default DS Campaign messaging.
 
-# DS Content API
-DS_CONTENT_API_PASSWORD=< ... >
-DS_CONTENT_API_PASSWORD_KEY=< ... >
-DS_CONTENT_API_USER_REGISTRATION_SOURCE=sms
-DS_CONTENT_API_USERNAME=< ... >
+* `GAMBIT_CMD_CLEAR_CACHE` - If set, its the Clear Cache command that a DS staff user may text to CampaignBot to clear their cached Signups and refresh from the DS API.
 
-# Mongo
-DB_URI=mongodb://localhost:27017
+* `GAMBIT_CMD_MEMBER_SUPPORT` - Opts Member into AgentView OIP
 
-# StatHat
-STATHAT_EZ_KEY=< ... >
-```
+* `GAMBIT_CMD_REPORTBACK` - Begins a new Reportback Submission
 
-Add these into a `.env` file for local development, and run the app using `heroku local`.
-- An alternative to using heroku and a `.env` is to add them your `~/.bash_profile` file, adding an `export`: e.g. `export STATHAT_EZ_KEY=< ... >`.
+* `MOBILECOMMONS_OIP_AGENTVIEW` 
+
+* `MOBILECOMMONS_OIP_CHATBOT` 
+
+
+## DS API
+
+* `DS_API_POST_SOURCE` - Sets Signup and Reportback `source` value
+
+
+[Northstar](https://github.com/DoSomething/northstar-js)
+
+* `DS_NORTHSTAR_API_BASEURI` - e.g. https://puppet-sloth.dosomething.org/v1
+* `DS_NORTHSTAR_API_KEY`
+
+
+[Phoenix](https://github.com/DoSomething/phoenix-js)
+
+* `DS_PHOENIX_API_BASEURI` - e. g. https://slothie-boi.dosomething.org/api/v1
+* `DS_PHOENIX_API_USERNAME`
+* `DS_PHOENIX_API_PASSWORD`
+
+
+## DonorsChoose Donations
+
+* `DONORSCHOOSEBOT_ID` - The [DonorsChooseBot](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/donorschoosebots) to use for DonorsChoose donation messaging.
+
+* `MOBILECOMMONS_OIP_DONORSCHOOSEBOT` - OIP that triggers mData to post back to `api/v1/chatbot?bot_type=donorschoosebot`
+
+* `MOBILECOMMONS_OIP_DONORSCHOOSEBOT_SUCCESS` - OIP to stop listening for responses and log a successful donation
+
+* `MOBILECOMMONS_OIP_DONORSCHOOSEBOT_ERROR`- OIP to stop listening for responses and log that an error has occurred
+
+* `DONORSCHOOSE_DONATION_AMOUNT`
+
+* `DONORSCHOOSE_MAX_DONATIONS_ALLOWED`
+
+* `DONORSCHOOSE_PROPOSALS_OLDERTHAN` -- see [#626](https://github.com/DoSomething/gambit/pull/626)
+
+* `DONORSCHOOSE_API_KEY`
+
+* `DONORSCHOOSE_API_PASSWORD`
+
+* `DONORSCHOOSE_DEFAULT_EMAIL`
+
+
+## Third-party
+
+### Mobile Commons
+
+* `MOBILECOMMONS_AUTH_EMAIL`
+* `MOBILECOMMONS_AUTH_PASS`
+* `MOBILECOMMONS_COMPANY_KEY`
+
+### New Relic
+
+* `NEW_RELIC_APP_NAME`
+* `NEW_RELIC_ENABLED`
+* `NEW_RELIC_LICENSE_KEY`
+* `NEW_RELIC_LOGGING_LEVEL`
