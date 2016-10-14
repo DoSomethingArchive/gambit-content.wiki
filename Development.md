@@ -1,9 +1,3 @@
-# Development 
-
-Gambit loads content for chatbot response messages from the Gambit Jr. API and caches it in our `config` collection.
-
-* [CampaignBots](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/campaignbots)
-* [DonorsChooseBots](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/donorschoosebots)
 
 ## Branching
 
