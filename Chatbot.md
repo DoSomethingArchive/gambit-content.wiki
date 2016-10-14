@@ -2,11 +2,14 @@
 
 To add a new DS Campaign:
 
-1. Add its Campaign id to Gambit `CAMPAIGNBOT_CAMPAIGNS` config variable.
+1. Add its Campaign id (711) to Gambit `CAMPAIGNBOT_CAMPAIGNS` config variable.
+    > ````
+    > CAMPAIGNBOT_CAMPAIGNS=362,2900,2070,711
+    > ````
 
-2. Restart Gambit dynos in Heroku to upsert the corresponding document in Gambit DB `campaigns` collection 
+2. Restart Gambit dynos in Heroku to upsert a `campaigns` DB document for Campaign `_id = 711`
 
-3. Set the Campaign document's `keywords` property to set its Signup keyword(s).  The keywords are stored as array, even if we only want to use single keyword for the Campaign. Examples:
+3. Add the Campaign Signup keyword(s) to the document `keywords` property.  The `keywords` are stored as array, even if we only use 1 Signup keyword for the Campaign. Examples:
 
     > ````
     > "keywords": ["zombie"],
