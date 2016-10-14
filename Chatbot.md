@@ -60,7 +60,7 @@ The Gambit app will need to be restarted for the copy to update (clearing the Ca
 * `{{tagline}}` - aka Call to action
 * `{{rb_noun}}` 
 * `{{rb_verb}}`
-* `{{rb_confirmed}}` - Reportback confirmation message 
+* `{{rb_confirmation_msg}}` - Reportback confirmation message 
 
 #### Reportback 
 
