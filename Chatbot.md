@@ -20,18 +20,19 @@ To add a new DS Campaign:
 
 4. In Mobile Commons, add each new Campaign keyword on the CampaignBot [mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata).
 
-## Overriding messages 
+## Overriding responses 
+The [default Chatbot responses](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/campaignbots/41) are maintained via [Gambit Jr](https://github.com/DoSomething/gambit-jr). :hatching_chick:
 
-To override a Campaign [chatbot message](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/campaignbots/41), set the `msg` name to override (e.g. `msg_invalid_quantity`, `msg_menu_signedup`) on the document for the Campaign in the `campaigns` DB collection.
+To override a chatbot message for a specific Campaign, find its `campaigns` document in the Gambit DB and set the `msg` (e.g. `msg_invalid_quantity`, `msg_menu_signedup`) property to override.
 
-e.g. To override the Ask Quantity (How many nouns did you verb?) message for Campaign 2900, we add a `msg_ask_quantity` property to the `campaigns` document with `_id` 2900:
+Example to override the `msg_ask_quantity` (How many nouns did you verb?) message for Campaign 2900:
 ````
 {
     "_id" : 2900,
     "rb_verb" : "collected",
     "rb_noun" : "historical figures",
     "title" : "Get Excellent",
-    "tagline" : "Stash our fortune tellers with tips on using condoms.",
+    "tagline" : "Stash our time travelling phone booth literally with the historical figures.",
     "status" : "active",
     "keywords" : [ 
         "BILLANDTEDSEXCELLENTADVENTURE"
@@ -43,6 +44,27 @@ e.g. To override the Ask Quantity (How many nouns did you verb?) message for Cam
 ````
 
 The Gambit app will need to be restarted for the copy to update (clearing the Campaign's cached data).
+
+### Available variables
+
+* `{{br}}` - Line break
+
+#### Commands 
+
+* `{{cmd_reportback}}` - Begins a new Reportback submission
+* `{{cmd_member_support}}` - Opts current User out of CampaignBot and into Agent View
+
+#### Campaign 
+
+* `{{title}}` 
+* `{{tagline}}` - aka Call to action
+* `{{rb_noun}}` 
+* `{{rb_verb}}`
+* `{{rb_confirmed}}` - Reportback confirmation message 
+
+#### Reportback 
+
+* `{{quantity}}` - Last Reportback quantity the current User has submitted
 
 ## Networking
 
