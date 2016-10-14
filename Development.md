@@ -47,7 +47,7 @@ To localhost with incoming Mobile Commons requests (we rarely do this, but in ca
 * `MOBILECOMMONS_OIP_CHATBOT` 
 
 
-## DS API
+### DS API
 
 * `DS_API_POST_SOURCE` - Sets Signup and Reportback `source` value
 
@@ -65,7 +65,7 @@ To localhost with incoming Mobile Commons requests (we rarely do this, but in ca
 * `DS_PHOENIX_API_PASSWORD`
 
 
-## DonorsChoose Donations
+### DonorsChoose Donations
 
 * `DONORSCHOOSEBOT_ID` - The [DonorsChooseBot](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/donorschoosebots) to use for DonorsChoose donation messaging.
 
@@ -88,15 +88,15 @@ To localhost with incoming Mobile Commons requests (we rarely do this, but in ca
 * `DONORSCHOOSE_DEFAULT_EMAIL`
 
 
-## Third-party
+### Third-party
 
-### Mobile Commons
+#### Mobile Commons
 
 * `MOBILECOMMONS_AUTH_EMAIL`
 * `MOBILECOMMONS_AUTH_PASS`
 * `MOBILECOMMONS_COMPANY_KEY`
 
-### New Relic
+#### New Relic
 
 * `NEW_RELIC_APP_NAME`
 * `NEW_RELIC_ENABLED`
