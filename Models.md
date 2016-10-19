@@ -1,5 +1,5 @@
 ## User
-Models a Northstar User.
+Models a Northstar User, cached from Northstar API.
 
 * `_id` -- Northstar ID
 * `campaigns` -- Hash map of User's current Signups for campaigns, indexed by Campaign ID.
