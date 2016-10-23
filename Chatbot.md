@@ -108,3 +108,10 @@ Required mData configuration:
 * Check "Use Advanced Request Builder", and pass `x-gambit-api-key` in "Custom request headers"
 * "Just text a keyword" should be selected for How users interact
 * "Send all future replies to this mData, even without a keyword." should be checked
+
+
+## Quicksilver
+
+Quicksilver posts every new Signup `id` and `source` to the `chatbot` endpoint, to trigger delivery of a Signup confirmation SMS message. If the Signup source is not equal to the Gambit `DS_API_POST_SOURCE`, the chatbot looks up the given Signup ID and then its corresponding Signup User [from Northstar]((https://github.com/DoSomething/gambit/wiki/Chatbot#mdata)) to deliver the confirmation (if the Signup Campaign is defined in `CAMPAIGNBOT_CAMPAIGNS`).
+
+See [gambit pull#675](https://github.com/DoSomething/gambit/pull/675).
