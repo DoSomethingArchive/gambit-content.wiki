@@ -7,7 +7,7 @@ CAMPAIGNBOT_CAMPAIGNS=362,2900,2070
 
 To add a new DS Campaign:
 
-1. Add its Campaign id (711) by changing the Gambit app's Heroku Settings >  `CAMPAIGNBOT_CAMPAIGNS` config var (click Reveal Config vars to edit):
+1. Add its Campaign id (711) by changing the Gambit app's Heroku Settings >  `CAMPAIGNBOT_CAMPAIGNS` config var (click the "Reveal Config Vars" to edit):
     > ````
     > CAMPAIGNBOT_CAMPAIGNS=362,2900,2070,711
     > ````
