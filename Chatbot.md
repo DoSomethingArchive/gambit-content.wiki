@@ -1,8 +1,13 @@
+The list of active Gambot campaigns is defined in the Gambit `CAMPAIGNBOT_CAMPAIGNS` config var, expecting a comma separated string of campaign ID's.
+````
+CAMPAIGNBOT_CAMPAIGNS=362,2900,2070
+````
+
 ## Adding Campaigns
 
 To add a new DS Campaign:
 
-1. Add its Campaign id (711) to Gambit `CAMPAIGNBOT_CAMPAIGNS` config variable in Heroku.
+1. Add its Campaign id (711) by changing the Gambit app's Heroku Settings >  `CAMPAIGNBOT_CAMPAIGNS` config var (click Reveal Config vars to edit):
     > ````
     > CAMPAIGNBOT_CAMPAIGNS=362,2900,2070,711
     > ````
