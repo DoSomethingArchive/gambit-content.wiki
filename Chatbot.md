@@ -1,9 +1,11 @@
+## Configuration
+
 The list of active Gambot campaigns is defined in the Gambit `CAMPAIGNBOT_CAMPAIGNS` config var, expecting a comma separated string of campaign ID's.
 ````
 CAMPAIGNBOT_CAMPAIGNS=362,2900,2070
 ````
 
-## Adding Campaigns
+### Adding Campaigns
 
 To add a new DS Campaign:
 
@@ -25,7 +27,7 @@ To add a new DS Campaign:
 
 4. In Mobile Commons, add each new Campaign keyword on the CampaignBot [mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata).
 
-## Overriding responses 
+### Overriding responses 
 The [default Chatbot responses](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/campaignbots/41) are maintained via [Gambit Jr](https://github.com/DoSomething/gambit-jr). :hatching_chick:
 
 To override a chatbot message for a specific Campaign, find its `campaigns` document in the Gambit DB and set the `msg` (e.g. `msg_invalid_quantity`, `msg_menu_signedup`) property to override.
@@ -50,16 +52,16 @@ Example to override the `msg_ask_quantity` (How many nouns did you verb?) messag
 
 The Gambit app will need to be restarted for the copy to update (clearing the Campaign's cached data).
 
-### Available variables
+#### Available variables
 
 * `{{br}}` - Line break
 
-#### Commands 
+##### Commands 
 
 * `{{cmd_reportback}}` - Begins a new Reportback submission
 * `{{cmd_member_support}}` - Opts current User out of CampaignBot and into Agent View
 
-#### Campaign 
+##### Campaign 
 
 * `{{title}}` 
 * `{{tagline}}` - aka Call to action
@@ -67,9 +69,16 @@ The Gambit app will need to be restarted for the copy to update (clearing the Ca
 * `{{rb_verb}}`
 * `{{rb_confirmation_msg}}` - Reportback confirmation message 
 
-#### Reportback 
+##### Reportback 
 
 * `{{quantity}}` - Last Reportback quantity the current User has submitted
+
+### Closed Campaigns
+If a closed Campaign message is returned, the Campaign's Mobile Commons keyword is still active on the CampaignBot mData.  Ways to fix:
+
+* Remove the keyword from the mData, so it's no longer a Signup keyword.
+
+* Remove the keyword from the closed Campaign document in the Gambit DB `campaigns` collection, and instead define the keyword on an active Campaign currently listed in our `CAMPAIGNBOT_CAMPAIGNS`.
 
 ## Networking
 
