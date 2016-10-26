@@ -80,6 +80,12 @@ If a closed Campaign message is returned, the Campaign's Mobile Commons keyword 
 
 * Remove the keyword from the closed Campaign document in the Gambit DB `campaigns` collection, and instead define the keyword on an active Campaign currently listed in our `CAMPAIGNBOT_CAMPAIGNS`.
 
+### Menu Commands
+
+The `{{cmd_reportback}}` and `{{cmd_member_support}}` tags are defined as config variables in Heroku:
+
+<img width="500" src="https://cloud.githubusercontent.com/assets/1236811/19730271/7db27178-9b4e-11e6-97d6-b16659b13532.png">
+
 ## Networking
 
 The Gambit `/chatbot` (Gambot?) API endpoint receives incoming requests from our [Mobile Commons Chatbot mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata). The `config/chatbot-router` determines how to reply, and responds to the sender via SMS by POSTing to the Mobile Commons [`/profile_update` API endpoint](https://mobilecommons.zendesk.com/hc/en-us/articles/202052534-REST-API#ProfileUpdate) (which triggers SMS/MMS delivery).
