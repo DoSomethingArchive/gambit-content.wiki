@@ -49,6 +49,9 @@ To post from Mobile Commons to your localhost (should rarely do this, but in cas
 
 * `MOBILECOMMONS_OIP_CHATBOT` 
 
+### Gambit Microservices
+* `GAMBIT_GROUPS_API_URI` - e.g. `https://gambit-groups-prod.herokuapp.com/api/v1`
+* `GAMBIT_GROUPS_API_KEY`
 
 ### DS API
 
