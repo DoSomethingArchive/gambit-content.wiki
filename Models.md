@@ -12,7 +12,7 @@ Example:
     "phoenix_id" : 1176550,
     "email" : "aschachter@dosomething.org",
     "first_name" : "Aaron",
-    "mobile" : "7322416750",
+    "mobile" : "12125551211",
     "__v" : 0,
     "current_campaign" : 2900
 }
