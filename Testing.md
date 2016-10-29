@@ -27,3 +27,14 @@ To re-test Signup and Reportback for Campaign 789:
 * Delete your Signup for Campaign 789 via the Phoenix admin UI (node/789/unsignup)
 * Delete your Reportback for Campaign 789 via the Phoenix admin UI by its Reportback ID (reportback/170978/delete)
 * Now that both your Signup and Reportback have been deleted from Phoenix, text in the Clear Cache command to CampaignBot to clear your cached campaign activity and create a new Signup for Campaign 789.
+
+## Error handling
+
+### Handle when CampaignBot Campaigns contains a closed Campaign:
+Desired behavior: User receives a Closed Campaign message.
+
+* `CAMPAIGNBOT_CAMPAIGNS` contains an ID and keyword XYZ for a closed Campaign
+* Mobile Commons chatbot mData also has keyword XYZ  
+* Text XYZ and confirm closed message is returned
+
+
