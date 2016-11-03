@@ -50,8 +50,8 @@ To post from Mobile Commons to your localhost (should rarely do this, but in cas
 * `MOBILECOMMONS_OIP_CHATBOT` 
 
 ### Gambit Microservices
-* `MESSAGING_GROUPS_API_URI` - e.g. `https://gambit-groups-prod.herokuapp.com/api/v1`
-* `MESSAGING_GROUPS_API_KEY`
+* `DS_MESSAGING_GROUPS_API_URI` - e.g. `https://messaging-groups-prod.herokuapp.com/api/v1`
+* `DS_MESSAGING_GROUPS_API_KEY`
 
 ### DS API
 
