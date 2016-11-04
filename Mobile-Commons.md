@@ -44,6 +44,8 @@ We aim to prevent cloning mData's as much as we can, because they need to be con
 * "Just text a keyword" should be selected for How users interact
 * "Send all future replies to this mData, even without a keyword." should be checked
 
+The more mData's we add, the more `x-gambit-api-key`'s we'll need to manually change (or ask Mobile Commons to run an update query for all mData's).
+
 ## Broadcasts
 
 We use Mobile Commons Broadcasts to send two types of broadcasts: Signups and Reminders.
