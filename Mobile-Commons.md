@@ -2,9 +2,7 @@ We use Mobile Commons as our SMS provider to send and receive messages for compl
 
 ## Mobile Commons Campaign
 
-We use a single [Mobile Commons Campaign](https://mobilecommons.zendesk.com/hc/en-us/articles/202052534-REST-API#ListCampaigns) and mData to send CampaignBot SMS messages for all DS Campaigns. 
-
-The Mobile Commons Campaign has 2 Opt-in Paths (OIPs):
+The Gambot receives sends SMS messages using a single[Mobile Commons Campaign](https://mobilecommons.zendesk.com/hc/en-us/articles/202052534-REST-API#ListCampaigns) configured with 2 Opt-in Paths (OIPs):
 
 *  [Chat (`MOBILECOMMONS_OIP_CAMPAIGNBOT`)](https://cloud.githubusercontent.com/assets/1236811/19084278/c2e8057c-8a1a-11e6-84db-db5591b3c56a.png) -- triggers our Gambit chatbot [mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata).
 
@@ -20,16 +18,28 @@ When our `chatbot` endpoint receives the request and renders the message to resp
 
 ## mData
 
-A single mData POSTs to our `chatbot` endpoint. It's triggered from the Chat OIP on our Chatbot [Mobile Commons Campaign](https://github.com/DoSomething/gambit/wiki/Chatbot#campaign), and from all Mobile Commons keywords we defined on it:
+We use 2 mData's to post to the Gambit API.
+
+### Chat
+
+Our [Mobile Commons Campaign Chat OIP]([Mobile Commons Campaign](https://github.com/DoSomething/gambit/wiki/Chatbot#campaign)) is set to trigger our CampaignBot mData, which posts the user's response to the Gambit `/v1/chatbot` endpoint. It's also triggered by all the Mobile Commons keywords we define on it:
 
 <img width="621" alt="screen shot 2016-10-07 at 1 54 11 pm" src="https://cloud.githubusercontent.com/assets/1236811/19206693/9f2f8786-8c9f-11e6-862e-cb295ba80227.png">
 
-Required mData configuration:
-* **POST** to Gambit `/v1/chatbot`
+
+### Signup Broadcast
+
+When we send a Signup Broadcast, the Conversation needs to trigger the CampaignBot Signup Broadcast mData. This mData looks a lot like our Chat OIP, except it adds `broadcast=true` query string parameter, posting to `/v1/chatbot?broadcast=true`.
+
+It should **not** have any keywords defined -- this mData is only for use with Signup Broadcasts.
+
+
+### Required configuration
+We aim to prevent cloning mData's as much as we can, because they need to be configured just right:
+
 * Check "Use Advanced Request Builder", and pass `x-gambit-api-key` in "Custom request headers"
 * "Just text a keyword" should be selected for How users interact
 * "Send all future replies to this mData, even without a keyword." should be checked
-
 
 ## Broadcasts
 
