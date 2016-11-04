@@ -2,19 +2,22 @@ We use Mobile Commons as our SMS provider to send and receive messages for compl
 
 ## Mobile Commons Campaign
 
-The Gambot receives sends SMS messages using a single[Mobile Commons Campaign](https://mobilecommons.zendesk.com/hc/en-us/articles/202052534-REST-API#ListCampaigns) configured with 2 Opt-in Paths (OIPs):
+The Gambot receives sends SMS messages using a single [Mobile Commons Campaign](https://mobilecommons.zendesk.com/hc/en-us/articles/202052534-REST-API#ListCampaigns) configured with 2 Opt-in Paths (OIPs):
 
 *  [Chat (`MOBILECOMMONS_OIP_CAMPAIGNBOT`)](https://cloud.githubusercontent.com/assets/1236811/19084278/c2e8057c-8a1a-11e6-84db-db5591b3c56a.png) -- triggers our Gambit chatbot [mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata).
 
-   * :loudspeaker: ***NOTE:*** This OIP needs to [configured specifically to resend conversation if a subscriber opts in again](https://cloud.githubusercontent.com/assets/1236811/19402111/f95bf4b4-9213-11e6-8bf7-089c8db69f7a.png). If it is not, the sender will not receive subsequent response messages (only the first).
-
-    * The OIP Conversation needs to be set to "Force MMS" to avoid truncation of chatbot response messages. By default, Mobile Commons will send the custom field as SMS, which will truncate strings longer than 160 characters. The maximum length a Mobile Commons Custom Field can store is 2,550 characters (not documented -- was confirmed by Mobile Commons)
 
 *  End chat (`MOBILECOMMONS_OIP_AGENTVIEW`) -- Does not trigger an mData, sending all subsequent messages from the User to Mobile Commons Agent View.
 
 Each OIP Conversation displays the saved `{{gambit_chatbot_response}}` Custom Field value on the User's Mobile Commons Profile. 
 
 When our `chatbot` endpoint receives the request and renders the message to respond with back to the User, we POST to the Mobile Commons API [`profile_update`](https://mobilecommons.zendesk.com/hc/en-us/articles/202052534-REST-API#ProfileUpdate) endpoint (passing either `MOBILECOMMONS_OIP_CAMPAIGNBOT` or `MOBILECOMMONS_OIP_AGENTVIEW` depending on our response message), saving the User's `gambit_chatbot_response` Custom Field value to be delivered.
+
+### Required configuration
+
+*  [If a subscriber opts in again, resend conversation](https://cloud.githubusercontent.com/assets/1236811/19402111/f95bf4b4-9213-11e6-8bf7-089c8db69f7a.png). If it is not, the sender will not receive subsequent response messages (only the first).
+
+* The Chat Conversation (or any OIP that displays `gambit_chatbot_response`) needs to be set to "Force MMS" to avoid truncation of chatbot response messages. By default, Mobile Commons will send the custom field as SMS, which will truncate strings longer than 160 characters. The maximum length a Mobile Commons Custom Field can store is 2,550 characters (not documented -- was confirmed by Mobile Commons)
 
 ## mData
 
