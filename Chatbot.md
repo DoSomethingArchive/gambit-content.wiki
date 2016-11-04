@@ -36,7 +36,7 @@ CAMPAIGNBOT_BROADCAST_CAMPAIGN=2900
 * The Broadcast Campaign needs to be active in Phoenix, otherwise users who reply Yes will receive the CampaignBot `msg_campaign_closed` message.
 
 ### No responses
-If a member texts back a No response to the Signup Broadcast, the CampaignBot will deliver its `msg_signup_broadcast_declined` message.
+If a member texts back a No response to the Signup Broadcast, the CampaignBot will deliver its `msg_signup_broadcast_declined` message and placed into Agent View.
 
 ## Overriding responses 
 The [default Chatbot responses](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/campaignbots/41) are maintained via [Gambit Jr](https://github.com/DoSomething/gambit-jr). :hatching_chick:
