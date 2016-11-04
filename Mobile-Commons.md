@@ -25,10 +25,12 @@ We use 2 mData's to post to the Gambit API.
 
 ### Chat
 
-Our [Mobile Commons Campaign Chat OIP]([Mobile Commons Campaign](https://github.com/DoSomething/gambit/wiki/Chatbot#campaign)) is set to trigger our CampaignBot mData, which posts the user's response to the Gambit `/v1/chatbot` endpoint. It's also triggered by all the Mobile Commons keywords we define on it:
+Our [Mobile Commons Campaign Chat OIP]([Mobile Commons Campaign](https://github.com/DoSomething/gambit/wiki/Chatbot#campaign)) is set to trigger our CampaignBot mData, which posts the user's response to the Gambit `/v1/chatbot` endpoint. 
 
 <img width="621" alt="screen shot 2016-10-07 at 1 54 11 pm" src="https://cloud.githubusercontent.com/assets/1236811/19206693/9f2f8786-8c9f-11e6-862e-cb295ba80227.png">
 
+#### Keywords
+The Chat mData is also triggered by all the Mobile Commons keywords we define on it, which correspond to keywords used to signup for DS Campaigns. [Each keyword needs to also manually added into the Gambit `campaigns` document's `keyword` property](https://github.com/DoSomething/gambit/wiki/Chatbot#adding-campaigns) on the DS Campaign it should post a Signup for. 
 
 ### Signup Broadcast
 
