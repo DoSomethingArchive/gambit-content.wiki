@@ -26,7 +26,7 @@ To add a new DS Campaign:
 4. In Mobile Commons, add each new Campaign keyword on the CampaignBot [mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata).
 
 ## Broadcast Campaign
-The Mobile Commons CampaignBot Broadcast mData will prompt members who receive a Signup Broadcast for whatever Campaign the `CAMPAIGNBOT_BROADCAST_CAMPAIGN` Heroku config variable is set to.
+The [CampaignBot Signup Broadcast mData](https://github.com/DoSomething/gambit/wiki/Mobile-Commons#signup-broadcast) will prompt members who receive a Signup Broadcast for whatever Campaign the `CAMPAIGNBOT_BROADCAST_CAMPAIGN` Heroku config variable is set to.
 
 ````
 CAMPAIGNBOT_BROADCAST_CAMPAIGN=2900
