@@ -29,3 +29,17 @@ Required mData configuration:
 * Check "Use Advanced Request Builder", and pass `x-gambit-api-key` in "Custom request headers"
 * "Just text a keyword" should be selected for How users interact
 * "Send all future replies to this mData, even without a keyword." should be checked
+
+
+## Broadcasts
+
+We use Mobile Commons Broadcasts to send two types of broadcasts: Signups and Reminders.
+
+### Signups
+
+A Signup Broadcast prompts members to signup for the current Broadcast Campaign.
+
+To add a Signup Broadcast:
+
+* Go to the production CampaignBot campaign
+* Schedule new broadcast. The broadcast will need to be sent in conjunction with whatever the desired Broadcast Campaign is set to.
