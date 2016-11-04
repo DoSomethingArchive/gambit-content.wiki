@@ -6,7 +6,7 @@ The Gambot receives sends SMS messages using a single[Mobile Commons Campaign](h
 
 *  [Chat (`MOBILECOMMONS_OIP_CAMPAIGNBOT`)](https://cloud.githubusercontent.com/assets/1236811/19084278/c2e8057c-8a1a-11e6-84db-db5591b3c56a.png) -- triggers our Gambit chatbot [mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata).
 
-    * :loudspeaker: ***NOTE:*** This OIP needs to [configured specifically to resend conversation if a subscriber opts in again](https://cloud.githubusercontent.com/assets/1236811/19402111/f95bf4b4-9213-11e6-8bf7-089c8db69f7a.png). If it is not, the sender will not receive subsequent response messages (only the first).
+   * :loudspeaker: ***NOTE:*** This OIP needs to [configured specifically to resend conversation if a subscriber opts in again](https://cloud.githubusercontent.com/assets/1236811/19402111/f95bf4b4-9213-11e6-8bf7-089c8db69f7a.png). If it is not, the sender will not receive subsequent response messages (only the first).
 
     * The OIP Conversation needs to be set to "Force MMS" to avoid truncation of chatbot response messages. By default, Mobile Commons will send the custom field as SMS, which will truncate strings longer than 160 characters. The maximum length a Mobile Commons Custom Field can store is 2,550 characters (not documented -- was confirmed by Mobile Commons)
 
@@ -49,7 +49,10 @@ We use Mobile Commons Broadcasts to send two types of broadcasts: Signups and Re
 
 A Signup Broadcast prompts members to signup for the current Broadcast Campaign.
 
-To add a Signup Broadcast:
+To create a Signup Broadcast:
 
-* Go to the production CampaignBot campaign
-* Schedule new broadcast. The broadcast will need to be sent in conjunction with whatever the desired Broadcast Campaign is set to.
+* Go to the production CampaignBot Mobile Commons Campaign
+
+* Create new Broadcast, where Conversation needs to trigger the [CampaignBot Signup Broadcast mData](https://github.com/DoSomething/gambit/wiki/Mobile-Commons#signup-broadcast) to handle the user's response as a Yes/No to signing up for the Broadcast Campaign.
+
+* Schedule the broadcast and **ensure that CampaignBot Broadcast Campaign is set to the current DS Campaign at the time of broadcast**
