@@ -1,11 +1,9 @@
-## Configuration
-
 The list of active Gambot campaigns is defined in the Gambit `CAMPAIGNBOT_CAMPAIGNS` config var, expecting a comma separated string of campaign ID's.
 ````
 CAMPAIGNBOT_CAMPAIGNS=362,2900,2070
 ````
 
-### Adding Campaigns
+## Adding Campaigns
 
 To add a new DS Campaign:
 
@@ -27,7 +25,17 @@ To add a new DS Campaign:
 
 4. In Mobile Commons, add each new Campaign keyword on the CampaignBot [mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata).
 
-### Overriding responses 
+## Broadcast Campaign
+The Mobile Commons CampaignBot Broadcast mData will prompt members who receive a Signup Broadcast for whatever Campaign the `CAMPAIGNBOT_BROADCAST_CAMPAIGN` Heroku config variable is set to.
+
+````
+CAMPAIGNBOT_BROADCAST_CAMPAIGN=2900
+````
+
+* Needs to be set already in `CAMPAIGNBOT_CAMPAIGNS`
+* Make sure the Campaign is active in Phoenix
+
+## Overriding responses 
 The [default Chatbot responses](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/campaignbots/41) are maintained via [Gambit Jr](https://github.com/DoSomething/gambit-jr). :hatching_chick:
 
 To override a chatbot message for a specific Campaign, find its `campaigns` document in the Gambit DB and set the `msg` (e.g. `msg_invalid_quantity`, `msg_menu_signedup`) property to override.
@@ -52,16 +60,11 @@ Example to override the `msg_ask_quantity` (How many nouns did you verb?) messag
 
 The Gambit app will need to be restarted for the copy to update (clearing the Campaign's cached data).
 
-#### Available variables
+### Available variables
 
 * `{{br}}` - Line break
 
-##### Commands 
-
-* `{{cmd_reportback}}` - Begins a new Reportback submission
-* `{{cmd_member_support}}` - Opts current User out of CampaignBot and into Agent View
-
-##### Campaign 
+#### Campaign 
 
 * `{{title}}` 
 * `{{tagline}}` - aka Call to action
@@ -70,22 +73,27 @@ The Gambit app will need to be restarted for the copy to update (clearing the Ca
 * `{{rb_verb}}`
 * `{{rb_confirmation_msg}}` - Reportback confirmation message 
 
-##### Reportback 
+#### Reportback 
 
 * `{{quantity}}` - Last Reportback quantity the current User has submitted
 
-### Closed Campaigns
+#### Commands 
+
+* `{{cmd_reportback}}` - Begins a new Reportback submission
+* `{{cmd_member_support}}` - Opts current User out of CampaignBot and into Agent View
+
+These command values are defined as [Heroku config variables](https://cloud.githubusercontent.com/assets/1236811/19730271/7db27178-9b4e-11e6-97d6-b16659b13532.png).
+
+
+
+## Closed Campaigns
 If a closed Campaign message is returned, the Campaign's Mobile Commons keyword is still active on the CampaignBot mData.  Ways to fix:
 
 * Remove the keyword from the mData, so it's no longer a Signup keyword.
 
 * Remove the keyword from the closed Campaign document in the Gambit DB `campaigns` collection, and instead define the keyword on an active Campaign currently listed in our `CAMPAIGNBOT_CAMPAIGNS`.
 
-### Menu Commands
 
-The `{{cmd_reportback}}` and `{{cmd_member_support}}` tags are defined as config variables in Heroku:
-
-<img width="500" src="https://cloud.githubusercontent.com/assets/1236811/19730271/7db27178-9b4e-11e6-97d6-b16659b13532.png">
 
 ## Networking
 
@@ -99,7 +107,7 @@ Gambot checks to see if the sender has a Northstar ID saved on their Mobile Comm
 Gambot posts Campaign Signups and Reportbacks to Phoenix API (via [Phoenix JS](https://github.com/dosomething/phoenix-js) for now.  Adding support to [Northstar JS](https://github.com/dosomething/phoenix-js) is blocked by Northstar [issue#429](https://github.com/DoSomething/northstar/issues/429). 
 
 
-## Quicksilver
+### Quicksilver
 
 Quicksilver posts every new Signup `id` and `source` to the `chatbot` endpoint, to trigger delivery of a Signup confirmation SMS message. If the Signup source is not equal to the Gambit `DS_API_POST_SOURCE`, the chatbot looks up the given Signup ID and then its corresponding Signup User [from Northstar]((https://github.com/DoSomething/gambit/wiki/Chatbot#mdata)) to deliver the confirmation (if the Signup Campaign is defined in `CAMPAIGNBOT_CAMPAIGNS`).
 
