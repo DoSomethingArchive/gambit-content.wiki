@@ -13,7 +13,7 @@ The final Opt-in Path of the SMS Game needs to trigger the **DonorsChooseBot: St
 
 ## Mobile Commons
 
-See https://github.com/DoSomething/gambit/wiki/Mobile-Commons for information on required Mobile Commons Opt-in Path and mData configuration.
+See https://github.com/DoSomething/gambit/wiki/Mobile-Commons for information on required configurations when using Mobile Commons Opt-in Path and mDatas
 
 DonorsChooseBot uses a single Mobile Commons Campaign with 2 OIPs:
 
@@ -30,3 +30,12 @@ It also requires 2 mData's:
 * **DonorsChooseBot: Start** --  posts to Gambit `/v1/donorschoose?start=true`. Used to send message to User to begin DonorsChooseBot conversation (and ignoring whatever they sent). Opt-in paths should trigger this mData to start the donation conversation.
 
 * **DonorsChooseBot: Chat** -- posts to Gambit `/v1/donorschoosebot`. Inspects incoming message from User to continue conversation.
+
+## Re-running Science Sleuth
+
+The Donation Count is currently stored in a Mobile Commons Profile Field, `ss2016_donation_count`.
+
+To re-run Science Sleuth:
+* Delete the `ss2016_donation_count` if we don't need it anymore
+* Create a new custom field to store Donation Count for the new run of Science Sleuth
+* Set the `DONORSCHOOSE_DONATION_COUNT_FIELDNAME` to new field created
