@@ -4,14 +4,11 @@ The DonorsChooseBot retrieves and saves the User's first name, email, and zip in
 
 Each successful Donation transaction creates a [DonorsChooseDonation](https://github.com/DoSomething/gambit/blob/develop/app/models/DonorsChooseDonation.js) model.
 
-## Science Sleuth
-
-The DonorsChooseBot is used by the DS SMS Game, [Science Sleuth](https://www.dosomething.org/us/campaigns/science-sleuth). Upon completing the SMS game, the player is opted into the DonorsChooseBot Mobile Commons Campaign to begin donation conversation.
-
-The final Opt-in Path of the SMS Game needs to trigger the **DonorsChooseBot: Start** mData.
-   * Troubleshooting: If the OIP is set to trigger the incorrect mData, DonorsChooseBot: Chat, the user will receive a invalid zip message back. 
 
 ## Mobile Commons
+The User's number of donations is stored on the Custom Field `ss2016_donation_count`. A User is only able to donate up to whatever the `DONORSCHOOSE_MAX_DONATIONS_ALLOWED` config var is set to.
+
+### Configuration
 
 See https://github.com/DoSomething/gambit/wiki/Mobile-Commons for information on required configurations when using Mobile Commons Opt-in Path and mDatas
 
@@ -31,7 +28,14 @@ It also requires 2 mData's:
 
 * **DonorsChooseBot: Chat** -- posts to Gambit `/v1/donorschoosebot`. Inspects incoming message from User to continue conversation.
 
-## Re-running Science Sleuth
+## Science Sleuth
+
+The DonorsChooseBot is used by the DS SMS Game, [Science Sleuth](https://www.dosomething.org/us/campaigns/science-sleuth). Upon completing the SMS game, the player is opted into the DonorsChooseBot Mobile Commons Campaign to begin donation conversation.
+
+The final Opt-in Path of the SMS Game needs to trigger the **DonorsChooseBot: Start** mData.
+   * Troubleshooting: If the OIP is set to trigger the incorrect mData, DonorsChooseBot: Chat, the user will receive a invalid zip message back. 
+
+### Re-opening 
 
 The Donation Count is currently stored in a Mobile Commons Profile Field, `ss2016_donation_count`.
 
