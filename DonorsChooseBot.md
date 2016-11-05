@@ -27,5 +27,6 @@ DonorsChooseBot uses a single Mobile Commons Campaign with 2 OIPs:
 
 It also requires 2 mData's:
 
-* DonorsChooseBot: Start -- used to initiate the conversation, posting to Gambit `/v1/donorschoose?start=true`. The end of the SMS Game should trigger this mData.
-* DonorsChooseBot: Chat -- inspects incoming message from user to continue conversation
+* **DonorsChooseBot: Start** --  posts to Gambit `/v1/donorschoose?start=true`. Used to send message to User to begin DonorsChooseBot conversation (and ignoring whatever they sent). Opt-in paths should trigger this mData to start the donation conversation.
+
+* **DonorsChooseBot: Chat** -- posts to Gambit `/v1/donorschoosebot`. Inspects incoming message from User to continue conversation.
