@@ -2,6 +2,8 @@ The `donorschoosebot` route handles conversations with the DonorsChooseBot, used
 
 The DonorsChooseBot retrieves and saves the User's first name, email, and zip in their Mobile Commons Profile. This endpoint was built before the `CampaignBot`, so we didn't have a `User` or DS API integration built out yet.
 
+Each successful Donation transaction creates a [DonorsChooseDonation](https://github.com/DoSomething/gambit/blob/develop/app/models/DonorsChooseDonation.js) model.
+
 ## Science Sleuth
 
 The DonorsChooseBot is used by the DS SMS Game, [Science Sleuth](https://www.dosomething.org/us/campaigns/science-sleuth). Upon completing the SMS game, the player is opted into the DonorsChooseBot Mobile Commons Campaign to begin donation conversation.
@@ -15,9 +17,13 @@ See https://github.com/DoSomething/gambit/wiki/Mobile-Commons for information on
 
 DonorsChooseBot uses a single Mobile Commons Campaign with 2 OIPs:
 
-* Chat -- used to trigger the DonorsChooseBot mData. Defined by `MOBILECOMMONS_OIP_DONORSCHOOSEBOT`. The user is opted into this OIP until they have entered all required information and completed a donation.
+* Chat -- used to trigger the DonorsChooseBot mData. The user is opted into this OIP until they have entered all required information and completed a donation.
 
-* Agent View -- User is opted into this has completed a donation, or if there are no DonorsChoose projects found for the user's zip code. Defined by `MOBILECOMMONS_OIP_DONORSCHOOSEBOT_END`
+    * Defined by `MOBILECOMMONS_OIP_DONORSCHOOSEBOT
+
+* Agent View -- User is opted into this has completed a donation, or if there are no DonorsChoose projects found for the user's zip code.
+
+    * Defined by `MOBILECOMMONS_OIP_DONORSCHOOSEBOT_END`
 
 It also requires 2 mData's:
 
