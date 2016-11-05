@@ -33,8 +33,14 @@ Desired behavior: User receives a Closed Campaign message if CampaignBot is runn
 
 ## DonorsChooseBot
 
-To retest donations:
+To re-test donations:
+
 * Clear your first name, email, and zip from your Mobile Commons Profile via the web admin UI
+
 * Also remove the value saved for the `ss2016_donation_count Custom Field
+
 * Text in the (non-public) keyword for Donation to verify you're asked for first name, zip, then email to post a donation
+
 * Also reset profile and verify validation works for each step by submitting invalid values (e.g. submit a photo instead of your first name)
+
+* Go through the flow enough times to verify you can no longer donate after you've donated `DONORSCHOOSE_MAX_DONATIONS_ALLOWED` times 
