@@ -11,12 +11,15 @@ The final Opt-in Path of the SMS Game needs to trigger the **DonorsChooseBot: St
 
 ## Mobile Commons
 
-* DonorsChooseBot Mobile Commons Campaign with OIPs:
+See https://github.com/DoSomething/gambit/wiki/Mobile-Commons for information on required Mobile Commons Opt-in Path and mData configuration.
 
-    * Chat -- used to trigger the DonorsChooseBot mData
-    * Agent View -- used when member has completed a donation, or if an error occurs.
+DonorsChooseBot uses a single Mobile Commons Campaign with 2 OIPs:
 
-* 2 DonorsChooseBot mData's:
+* Chat -- used to trigger the DonorsChooseBot mData. Defined by `MOBILECOMMONS_OIP_DONORSCHOOSEBOT`. The user is opted into this OIP until they have entered all required information and completed a donation.
 
-    * DonorsChooseBot: Start -- used to initiate the conversation, posting to Gambit `/v1/donorschoose?start=true`. The end of the SMS Game should trigger this mData.
-    * DonorsChooseBot: Chat -- inspects incoming message from user to continue conversation
+* Agent View -- User is opted into this has completed a donation, or if there are no DonorsChoose projects found for the user's zip code. Defined by `MOBILECOMMONS_OIP_DONORSCHOOSEBOT_END`
+
+It also requires 2 mData's:
+
+* DonorsChooseBot: Start -- used to initiate the conversation, posting to Gambit `/v1/donorschoose?start=true`. The end of the SMS Game should trigger this mData.
+* DonorsChooseBot: Chat -- inspects incoming message from user to continue conversation
