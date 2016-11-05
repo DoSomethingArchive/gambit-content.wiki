@@ -37,7 +37,7 @@ To re-test donations:
 
 * Clear your first name, email, and zip from your Mobile Commons Profile via the web admin UI
 
-* Also remove the value saved for the `ss2016_donation_count Custom Field
+* Also remove the value saved for the `ss2016_donation_count` Custom Field
 
 * Text in the (non-public) keyword for Donation to verify you're asked for first name, zip, then email to post a donation
 
