@@ -19,7 +19,7 @@ DonorsChooseBot uses a single Mobile Commons Campaign with 2 OIPs:
 
 * Chat -- used to trigger the DonorsChooseBot mData. The user is opted into this OIP until they have entered all required information and completed a donation.
 
-    * Defined by `MOBILECOMMONS_OIP_DONORSCHOOSEBOT
+    * Defined by `MOBILECOMMONS_OIP_DONORSCHOOSEBOT`
 
 * Agent View -- User is opted into this has completed a donation, or if there are no DonorsChoose projects found for the user's zip code.
 
