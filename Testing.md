@@ -1,13 +1,6 @@
-## Development
-
-`npm test` will lint the codebase using our DS [ESLint config](https://github.com/DoSomething/eslint-config]).
-
-Test your branch on our staging environment via the Gambit [Heroku pipeline](https://github.com/DoSomething/gambit/pull/637#event-807401558).
-
-Unit tests to be added.
+Is this thing working?
 
 ## CampaignBot
-
 
 ### Create new Northstar User
 
