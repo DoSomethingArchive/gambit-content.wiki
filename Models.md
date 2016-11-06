@@ -15,6 +15,12 @@ Full list of fields can be found in [`app/models`](https://github.com/DoSomethin
 
 *These properties are not used in any Gambot logic, they're stored on Campaigns temporarily in Gambit API to expose to Quicksilver while we find better place to store
 
+## CampaignBot
+`campaignbots` -- models a Gambit Jr. CampaignBot
+
+Stores conversation messages for signing up for and completing a DS Campaign via chatting with the Gambit API `chatbot` endpoint.
+
+Gambit currently uses a single CampaignBot (id 41) for all Campaigns, defined by the `CAMPAIGNBOT_ID` config variable. Multiple CampaignBots could come in handy to handle language translations, or to support celebrity "take-overs", where the Campaign(s) conversations should have a different set of defaults.
 
 ## Reportback Submission 
 
@@ -22,7 +28,7 @@ Full list of fields can be found in [`app/models`](https://github.com/DoSomethin
 
 * `_id` -- Internal Mongo ObjectId of the Reportback Submission
 * `quantity` -- Total nouns verbed
-* `photo` -- Stores URL of the image sent
+* `photo` -- URL of image sent
 * `caption`
 * `why_participated` -- Only collected for User's first Reportback for a Campaign
 *  `submitted_at` -- Date of successful post to DS Reportbacks API
