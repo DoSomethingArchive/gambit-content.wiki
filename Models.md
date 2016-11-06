@@ -28,6 +28,10 @@ Gambit currently uses a single CampaignBot (id 41) for all Campaigns, defined by
 
 Like CampaignBot, except for the end of our SMS game, Science Sleuth, to post a DonorsChoose donation on behalf of the game player.
 
+### DonorsChooseDonation
+
+`donorschoose_donations` -- models a successful donation transaction posted from DonorsChooseBot conversation
+
 ## Reportback Submission 
 
 `reportback_submissions` -- models data posted to the DS Reportbacks API.
@@ -46,7 +50,7 @@ Like CampaignBot, except for the end of our SMS game, Science Sleuth, to post a 
 
 * `_id` -- DS Signup ID
 * `draft_reportback_submission` -- Reportback Submission ID of a Reportback in progress via CampaignBot conversation.
-
+* `keyword` -- Keyword that User texted to signup for the Campaign
 
 ## User
 
