@@ -1,4 +1,6 @@
-This page lists our database models, and any Gambit-specific fields:
+This page lists our database models, with notes on Gambit-specific fields and/or collections.
+
+Full list of fields can be found in [`app/models`](https://github.com/DoSomething/gambit/tree/master/app/models).
 
 
 ## Campaign
