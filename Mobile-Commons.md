@@ -50,16 +50,14 @@ The more mData's we add, the more `x-gambit-api-key`'s we'll need to manually ch
 
 ## Broadcasts
 
-We use Mobile Commons Broadcasts to send two types of broadcasts: Signups and Reminders.
+We use Mobile Commons Broadcasts to send two types of broadcasts: Campaign Signups and Reminders.
 
 ### Signups
 
 A Signup Broadcast prompts members to signup for the current Broadcast Campaign.
 
-To create a Signup Broadcast:
+*Required configuration*
 
-* Go to the production CampaignBot Mobile Commons Campaign
-
-* Create new Broadcast, where Conversation needs to trigger the [CampaignBot Signup Broadcast mData](https://github.com/DoSomething/gambit/wiki/Mobile-Commons#signup-broadcast) to handle the user's response as a Yes/No to signing up for the Broadcast Campaign.
+* The Signup Broadcast Conversation needs to trigger the [CampaignBot Signup Broadcast mData](https://github.com/DoSomething/gambit/wiki/Mobile-Commons#signup-broadcast) to handle the user's response as a Yes/No to signing up for the Broadcast Campaign.
 
 * Schedule the broadcast and **ensure that CampaignBot Broadcast Campaign is set to the current DS Campaign at the time of broadcast**
