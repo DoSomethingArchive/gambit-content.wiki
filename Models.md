@@ -20,7 +20,13 @@ Full list of fields can be found in [`app/models`](https://github.com/DoSomethin
 
 Stores conversation messages for signing up for and completing a DS Campaign via chatting with the Gambit API `chatbot` endpoint.
 
-Gambit currently uses a single CampaignBot (id 41) for all Campaigns, defined by the `CAMPAIGNBOT_ID` config variable. Multiple CampaignBots could come in handy to handle language translations, or to support celebrity "take-overs", where the Campaign(s) conversations should have a different set of defaults.
+Gambit currently uses a single CampaignBot (id 41) for all Campaigns, defined by the `CAMPAIGNBOT_ID` config variable. Multiple CampaignBots could come in handy one day for language translations, or to support celebrity "take-overs", where the Campaign(s) conversations should have a different set of defaults.
+
+
+## DonorsChooseBot
+`donorschoosebots` -- models a Gambit Jr. DonorsChooseBot
+
+Like CampaignBot, except for the end of our SMS game, Science Sleuth, to post a DonorsChoose donation on behalf of the game player.
 
 ## Reportback Submission 
 
