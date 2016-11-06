@@ -56,8 +56,9 @@ We use Mobile Commons Broadcasts to send two types of broadcasts: Campaign Signu
 
 A Signup Broadcast prompts members to signup for the current Broadcast Campaign.
 
-*Required configuration*
+**Required configuration**
 
 * The Signup Broadcast Conversation needs to trigger the [CampaignBot Signup Broadcast mData](https://github.com/DoSomething/gambit/wiki/Mobile-Commons#signup-broadcast) to handle the user's response as a Yes/No to signing up for the Broadcast Campaign.
 
-* Schedule the broadcast and **ensure that CampaignBot Broadcast Campaign is set to the current DS Campaign at the time of broadcast**
+* When sent, "Yes" responses to the Signup Broadcast Campaign will post Signups to whatever the [Gambit `CAMPAIGNBOT_BROADCAST_CAMPAIGN` is set to](https://github.com/DoSomething/gambit/wiki/Chatbot#broadcast-campaign).
+    * If a broadcast is to be sent for Campaign 46 on Wednesday 4PM -- make sure `CAMPAIGNBOT_BROADCAST_CAMPAIGN=46` on Wednesday at 4 PM! Otherwise YES responses to the sent Signup broadcast may create Signups for the wrong Campaign.
