@@ -49,8 +49,12 @@ Like CampaignBot, except for the end of our SMS game, Science Sleuth, to post a 
 `signups` -- models a DS Signup.
 
 * `_id` -- DS Signup ID
+* `campaign`
 * `draft_reportback_submission` -- Reportback Submission ID of a Reportback in progress via CampaignBot conversation.
 * `keyword` -- Keyword that User texted to signup for the Campaign
+* `reportback` - DS Reportback ID
+* `total_quantity_submitted` - Corresponds to the DS Reportback quantity property
+* `user`
 
 ## User
 
