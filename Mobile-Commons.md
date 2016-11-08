@@ -62,3 +62,6 @@ A Signup Broadcast prompts members to signup for the current Broadcast Campaign.
 
 * When sent, "Yes" responses to the Signup Broadcast Campaign will post Signups to whatever the [Gambit `CAMPAIGNBOT_BROADCAST_CAMPAIGN` is set to](https://github.com/DoSomething/gambit/wiki/Chatbot#broadcast-campaign).
     * If a broadcast is to be sent for Campaign 46 on Wednesday 4PM -- make sure `CAMPAIGNBOT_BROADCAST_CAMPAIGN=46` on Wednesday at 4 PM! Otherwise YES responses to the sent Signup broadcast may create Signups for the wrong Campaign.
+
+
+* Update the [CampaignBot `msg_signup_broadcast_declined`](https://github.com/DoSomething/gambit/wiki/Chatbot#no-responses) property to set what message to send to No responses. No responses are placed into Agent View.
