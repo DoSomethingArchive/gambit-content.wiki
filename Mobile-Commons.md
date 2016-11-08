@@ -44,7 +44,9 @@ We aim to prevent cloning mData's as much as we can, because they need to be con
 
 * Check "Use Advanced Request Builder", and pass `x-gambit-api-key` in "Custom request headers"
 * "Just text a keyword" should be selected for How users interact
-* "Send all future replies to this mData, even without a keyword." should be checked
+* "Send all future replies to this mData, even without a keyword.":
+    * For chat mData's (CampaignBot Chat, DonorsChooseBot Chat) this *needs* to be checked
+    * For start/broadcast mData's (CampaignBot Signup Broadcast, DonorsChooseBot Start), this should **NOT** be checked -- we don't want any replies to this mData going back to it
 
 The more mData's we add, the more `x-gambit-api-key`'s we'll need to manually change (or ask Mobile Commons to run an update query for all mData's).
 
