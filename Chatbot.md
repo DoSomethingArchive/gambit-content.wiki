@@ -96,22 +96,3 @@ If a closed Campaign message is returned, the Campaign's Mobile Commons keyword 
 
 * Remove the keyword from the closed Campaign document in the Gambit DB `campaigns` collection, and instead define the keyword on an active Campaign currently listed in our `CAMPAIGNBOT_CAMPAIGNS`.
 
-
-
-## Networking
-
-The Gambit `/chatbot` (Gambot?) API endpoint receives incoming requests from our [Mobile Commons Chatbot mData](https://github.com/DoSomething/gambit/wiki/Chatbot#mdata). The `config/chatbot-router` determines how to reply, and responds to the sender via SMS by POSTing to the Mobile Commons [`/profile_update` API endpoint](https://mobilecommons.zendesk.com/hc/en-us/articles/202052534-REST-API#ProfileUpdate) (which triggers SMS/MMS delivery).
-
-### DS API
-For any incoming `chatbot` request, Gambit will create a DS account for the sender if an account doesn't exist for the sender's mobile number.
- 
-Gambot checks to see if the sender has a Northstar ID saved on their Mobile Commons Profile (sent as `request.body.profile_northstar_id`). If not, Gambot syncs or registers the sender's DS User account via Northstar API. Gambot also updates their `northstar_id` Mobile Commons Profile field when posting back to Mobile Commons API `/profile_update` to deliver the SMS response.
-
-Gambot posts Campaign Signups and Reportbacks to Phoenix API (via [Phoenix JS](https://github.com/dosomething/phoenix-js) for now.  Adding support to [Northstar JS](https://github.com/dosomething/phoenix-js) is blocked by Northstar [issue#429](https://github.com/DoSomething/northstar/issues/429). 
-
-
-### Quicksilver
-
-Quicksilver posts every new Signup `id` and `source` to the `chatbot` endpoint, to trigger delivery of a Signup confirmation SMS message. If the Signup source is not equal to the Gambit `DS_API_POST_SOURCE`, the chatbot looks up the given Signup ID and then its corresponding Signup User [from Northstar]((https://github.com/DoSomething/gambit/wiki/Chatbot#mdata)) to deliver the confirmation (if the Signup Campaign is defined in `CAMPAIGNBOT_CAMPAIGNS`).
-
-See [gambit pull#675](https://github.com/DoSomething/gambit/pull/675).
