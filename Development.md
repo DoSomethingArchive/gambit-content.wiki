@@ -2,8 +2,11 @@ Adding a new config variable? Update the [env.example](https://github.com/DoSome
 
 ## Branching
 
-We use [gitflow](http://nvie.com/posts/a-successful-git-branching-model/#creating-a-release-branch) to maintain a `develop` branch and a `master` branch. All deployments are done from `master` -- making it easy to view the codebase currently on production (always `master`). 
+We use [gitflow](http://nvie.com/posts/a-successful-git-branching-model/#creating-a-release-branch) to maintain a `develop` branch and a `master` branch. 
 
+**All deployments are done from `master`** -- making it easy to see current code on production.
+
+Follow the steps for creating and finishing a release branch. http://nvie.com/posts/a-successful-git-branching-model/#creating-a-release-branch
 
 TLDR: 
 * Create your feature branch from `develop`, named per issue, e.g. `issue-491`. 
