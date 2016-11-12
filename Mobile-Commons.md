@@ -54,7 +54,7 @@ A Signup Broadcast prompts members to signup for the current Broadcast Campaign.
 
 **Required configuration**
 
-* The Signup Broadcast Conversation needs to trigger the [CampaignBot Signup Broadcast mData](https://github.com/DoSomething/gambit/wiki/Mobile-Commons#signup-broadcast) to handle the user's response as a Yes/No to signing up for the Broadcast Campaign.
+* The Signup Broadcast Conversation needs to trigger the CampaignBot Chat mData to handle the user's response as a Yes/No to signing up for the Broadcast Campaign.
 
 * When sent, "Yes" responses to the Signup Broadcast Campaign will post Signups to whatever the [Gambit `CAMPAIGNBOT_BROADCAST_CAMPAIGN` is set to](https://github.com/DoSomething/gambit/wiki/Chatbot#broadcast-campaign).
     * If a broadcast is to be sent for Campaign 46 on Wednesday 4PM -- make sure `CAMPAIGNBOT_BROADCAST_CAMPAIGN=46` on Wednesday at 4 PM! Otherwise YES responses to the sent Signup broadcast may create Signups for the wrong Campaign.
