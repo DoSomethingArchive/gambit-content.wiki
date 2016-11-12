@@ -21,7 +21,7 @@ When our `chatbot` endpoint receives the request and renders the message to resp
 
 ## mData
 
-We use 2 mData's to post to the Gambit API.
+CampaignBot uses a single mData to post to the Gambit API:
 
 ### Chat
 
@@ -32,12 +32,6 @@ Our [Mobile Commons Campaign Chat OIP]([Mobile Commons Campaign](https://github.
 #### Keywords
 The Chat mData is also triggered by all the Mobile Commons keywords we define on it, which correspond to keywords used to signup for DS Campaigns. [Each keyword needs to also manually added into the Gambit `campaigns` document's `keyword` property](https://github.com/DoSomething/gambit/wiki/Chatbot#adding-campaigns) on the DS Campaign it should post a Signup for. 
 
-### Signup Broadcast
-
-When we send a Signup Broadcast, the Conversation needs to trigger the CampaignBot Signup Broadcast mData. This mData looks a lot like our Chat OIP, except it adds `broadcast=true` query string parameter, posting to `/v1/chatbot?broadcast=true`.
-
-It should **not** have any keywords defined -- this mData is only for use with Signup Broadcasts.
-
 
 ### Required configuration
 We aim to prevent cloning mData's as much as we can, because they need to be configured just right:
@@ -46,7 +40,7 @@ We aim to prevent cloning mData's as much as we can, because they need to be con
 * "Just text a keyword" should be selected for How users interact
 * "Send all future replies to this mData, even without a keyword.":
     * For chat mData's (CampaignBot Chat, DonorsChooseBot Chat) this *needs* to be checked
-    * For start/broadcast mData's (CampaignBot Signup Broadcast, DonorsChooseBot Start), this should **NOT** be checked -- we don't want any replies to this mData going back to it
+    * For the DonorsChooseBot Start mData, this should **NOT** be checked -- we don't want any replies to this mData going back to it
 
 The more mData's we add, the more `x-gambit-api-key`'s we'll need to manually change (or ask Mobile Commons to run an update query for all mData's).
 
