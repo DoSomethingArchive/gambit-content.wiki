@@ -1,6 +1,13 @@
 Is this thing working?
 
-## CampaignBot
+## API
+See https://github.com/DoSomething/gambit/tree/develop/documentation
+
+* Signup Broadcast: post to `chatbot` with `broadcast_id`, passing Yes/No responses
+* CampaignBot: post to `chatbot` to mimic entire campaign conversation, using combinations of including/excluding expected body params invalid quantity, invalid caption, no photo sent
+* DonorsChooseBot: first post is to `donorschoosebot?start=true` (what the Science Sleuth end game posts to), subsequent posts go to POST `donorschoosebot` (no params). mimic entire donation conversation by including/excluding expected body params 
+
+## Integration
 
 ### Create new Northstar User
 
