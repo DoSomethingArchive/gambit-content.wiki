@@ -5,7 +5,7 @@ The Gambit `/chatbot` (Gambot?) API endpoint receives incoming requests from our
 
 For any incoming `chatbot` request, Gambit will create a DS account for the sender if an account doesn't exist for the sender's mobile number.
  
-Gambit queries Northstar to see if a User for the incoming mobile number. If there's no user, we create a new Northstar User and pass the `create_drupal_user` query parameter to create a corresponding Phoenix User as well. 
+Gambit queries Northstar to see if a User for the incoming mobile number. If there's no user, we create a new Northstar User and [pass the `create_drupal_user` query parameter](https://github.com/DoSomething/northstar-js/blob/5cad353cce0ae18c6596b46d15be03c8cf67cae9/lib/northstar-endpoint-users.js#L28) to create a corresponding Phoenix User as well. 
 
 Next, Gambit queries the Northstar Signups endpoint to find the User's current Signup for the CampaignBot Campaign they are in a conversation for. If a Signup doesn't exist, Gambit posts a Signup to the Phoenix API.
 
