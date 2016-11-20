@@ -87,12 +87,13 @@ The Gambit app will need to be restarted for the copy to update (clearing the Ca
 
 These command values are defined as [Heroku config variables](https://cloud.githubusercontent.com/assets/1236811/19730271/7db27178-9b4e-11e6-97d6-b16659b13532.png).
 
-
-
-## Closed Campaigns
-If a closed Campaign message is returned, the Campaign's Mobile Commons keyword is still active on the CampaignBot mData.  Ways to fix:
+## Removing Campaigns
+To remove a Campaign from CampaignBot:
 
 * Remove the keyword from the mData, so it's no longer a Signup keyword.
+* Remove the Campaign ID from the `CAMPAIGNBOT_CAMPAIGNS`.
+    * Note: It's not necessary to remove the corresponding document in the `campaigns` collection. Leaving it in tact can serve as a reference of what the Signup keyword(s) for the Campaign was set to.
 
-* Remove the keyword from the closed Campaign document in the Gambit DB `campaigns` collection, and instead define the keyword on an active Campaign currently listed in our `CAMPAIGNBOT_CAMPAIGNS`.
+## Closed Campaigns
+If a closed Campaign message is returned, the Campaign status in Phoenix is set to closed. If the Campaign status is active in Phoenix but closed in Gambit, restart the app -- Gambit only updates its cache upon app start.
 
