@@ -32,7 +32,8 @@ It also requires 2 mData's:
 
 The DonorsChooseBot is used by the DS SMS Game, [Science Sleuth](https://www.dosomething.org/us/campaigns/science-sleuth). Upon completing the SMS game, the player is opted into the DonorsChooseBot Mobile Commons Campaign to begin donation conversation.
 
-The final Opt-in Path of the SMS Game needs to trigger the **DonorsChooseBot: Start** mData.
+The final Opt-in Path of the SMS Game needs to trigger the **DonorsChooseBot: Start** mData. We don't need to make Gambit code changes to turn donations on or off -- the change is made by the last OIP of the SMS Game, whether it triggers the DonorsChooseBot Start mData.
+
    * Troubleshooting: If the OIP is set to trigger the incorrect mData, DonorsChooseBot: Chat, the user will receive a invalid zip message back. 
 
 ### Re-opening 
