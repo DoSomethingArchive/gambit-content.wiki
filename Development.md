@@ -1,5 +1,9 @@
 Adding a new config variable? Update the [env.example](https://github.com/DoSomething/gambit/blob/develop/.env.example).
 
+## Debugging
+
+Our `LOGGING_LEVEL` config variable defaults to `info`. Setting it to `debug` will output more debug information in the console.
+
 ## Branching
 
 We use [gitflow](http://nvie.com/posts/a-successful-git-branching-model/#creating-a-release-branch) to maintain a `develop` branch and a `master` branch. 
