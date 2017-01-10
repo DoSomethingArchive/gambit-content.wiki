@@ -58,7 +58,7 @@ Example to override the `msg_ask_quantity` (How many nouns did you verb?) messag
         "BILLANDTEDSEXCELLENTADVENTURE"
     ],
     "__v" : 0,
-    "msg_rb_confirmation" : "Score! Thanks for telling people what's up with history.",
+    "msg_menu_completed" : "Score! Thanks for telling people what's up with history.",
     "msg_ask_quantity": "G'day mate! How many {{rb_noun}} would you say you have {{rb_verb}}, old chap?"
 }
 ````
