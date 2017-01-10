@@ -43,7 +43,7 @@ If a member texts back a No response to the Signup Broadcast, the CampaignBot wi
 ## Overriding responses 
 The [default Chatbot responses](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/campaignbots/41) are maintained via [Gambit Jr](https://github.com/DoSomething/gambit-jr). :hatching_chick:
 
-To override a chatbot message for a specific Campaign, find its `campaigns` document in the Gambit DB and set the `msg` (e.g. `msg_invalid_quantity`, `msg_menu_signedup`) property to override. You can find each variable to override in Gambit Jr. If you wish to override the reportback confirmation message, paste the variable "msg_menu_complete" to the campaign doc in Mongo.
+To override a chatbot message for a specific Campaign, find its `campaigns` document in the Gambit DB and set the `msg` (e.g. `msg_invalid_quantity`, `msg_menu_signedup`) property to override. You can find each variable to override in Gambit Jr. If you wish to override the reportback confirmation message, paste the variable "msg_menu_complete" to the campaign document in Robomongo.
 
 Example to override the `msg_ask_quantity` (How many nouns did you verb?) message for Campaign 2900:
 ````
