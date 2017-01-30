@@ -46,18 +46,20 @@ The more mData's we add, the more `x-gambit-api-key`'s we'll need to manually ch
 
 ## Broadcasts
 
-We use Mobile Commons Broadcasts to send two types of broadcasts: Campaign Signups and Reminders.
+We use Mobile Commons Broadcasts to send two types of broadcasts: Campaign Signups and Reminders. All Broadcasts are created in the Chatbot Mobile Commons Campaign.
 
 ### Signups
 
-A Signup Broadcast prompts members to signup for the current Broadcast Campaign.
+A Signup Broadcast prompts members to signup for a DS Campaign.
 
 **Required configuration**
 
 * The Signup Broadcast Conversation needs to trigger the CampaignBot Chat mData to handle the user's response as a Yes/No to signing up for the Broadcast Campaign.
 
-* When sent, "Yes" responses to the Signup Broadcast Campaign will post Signups to whatever the [Gambit `CAMPAIGNBOT_BROADCAST_CAMPAIGN` is set to](https://github.com/DoSomething/gambit/wiki/Chatbot#broadcast-campaign).
-    * If a broadcast is to be sent for Campaign 46 on Wednesday 4PM -- make sure `CAMPAIGNBOT_BROADCAST_CAMPAIGN=46` on Wednesday at 4 PM! Otherwise YES responses to the sent Signup broadcast may create Signups for the wrong Campaign.
+* The broadcast needs a corresponding document in the [Gambit `broadcasts` Mongo collection](https://github.com/DoSomething/gambit/wiki/Chatbot#signup-broadcasts).
 
+### Reminders
+* Absolute Reminder broadcasts are sent as Mobile Commons Broadcasts, and prompt the member to reportback by texting in a keyword. We currently do not support use of an mData (e.g. reply YES to begin reporting back) -- see [#742](https://github.com/DoSomething/gambit/issues/742)
 
-* Update the [CampaignBot `msg_signup_broadcast_declined`](https://github.com/DoSomething/gambit/wiki/Chatbot#no-responses) property to set what message to send to No responses. No responses are placed into Agent View.
+* Relative Reminder messages are sent from Quicksilver, relative to the date of Signup or Reportback. The copy sent is set via the Campaign's `messages` property in its corresponding Gambit `campaigns` DB document.
+
