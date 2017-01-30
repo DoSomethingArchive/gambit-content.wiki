@@ -27,18 +27,26 @@ To add a new DS Campaign:
 
 5. Tell Sergii the campaign IDs of each new campaign so that he can reset the messaging groups in Quicksilver. 
 
-## Broadcast Campaign
-The [CampaignBot Signup Broadcast mData](https://github.com/DoSomething/gambit/wiki/Mobile-Commons#signup-broadcast) will prompt members who receive a Signup Broadcast for whatever Campaign the `CAMPAIGNBOT_BROADCAST_CAMPAIGN` Heroku config variable is set to.
+## Signup Broadcasts
 
+A Signup Broadcast needs a document in the `broadcasts` Mongo collection. Its `_id` should match the Broadcast ID in Mobile Commons (link to screenshot)
+ 
 ````
-CAMPAIGNBOT_BROADCAST_CAMPAIGN=2900
+{
+    "_id" : 1205704,
+    "campaign" : 2299,
+    "messages" : {
+        "prompt_declined" : "Text back KEYWORD to try something else."
+    }
+}
 ````
+
 **REQUIRED**
-* The Broadcast Campaign must also be included in `CAMPAIGNBOT_CAMPAIGNS`
-* The Broadcast Campaign needs to be active in Phoenix, otherwise users who reply Yes will receive the CampaignBot `msg_campaign_closed` message.
+* The Campaign must also be included in `CAMPAIGNBOT_CAMPAIGNS`
+* The Campaign needs to be active in Phoenix, otherwise users who reply Yes will receive the CampaignBot `msg_campaign_closed` message.
 
 ### No responses
-If a member texts back a No response to the Signup Broadcast, the CampaignBot will deliver its `msg_signup_broadcast_declined` message and placed into Agent View.
+If a member texts back a No response to the Signup Broadcast, the CampaignBot will deliver the broadcast `prompt_declined` message and send the member into Agent View.
 
 ## Overriding responses 
 The [default Chatbot responses](http://dev-gambit-jr.pantheonsite.io/wp-json/wp/v2/campaignbots/41) are maintained via [Gambit Jr](https://github.com/DoSomething/gambit-jr). :hatching_chick:
