@@ -1,3 +1,13 @@
+The DS Campaigns running on Gambit are defined by the Heroku `CAMPAIGNBOT_CAMPAIGNS` config var, expecting a comma separated string of campaign ID's.
+````
+CAMPAIGNBOT_CAMPAIGNS=362,2900,2070
+````
+
+We use [Contentful](https://www.contentful.com/) to manage: 
+* **Campaigns**: The message content that Gambit sends to support DS Campaign signup and completion
+* **Keywords**: Associates a Mobile Commons keyword with its corresponding DS Campaign
+* **Broadcasts**: Associates a Mobile Comons Signup broadcast with its corresponding DS Campaign
+
 ### Add Campaign
 
 * Contentful: find or create a Campaign entry for the DS Campaign ID. [(screenshot)](https://cloud.githubusercontent.com/assets/1236811/23179899/6044973c-f824-11e6-8ec0-6c69000ffcd5.png)
@@ -36,3 +46,23 @@ A Signup Broadcast supports signing up a Member for a given Campaign based on wh
 There's a Contentful Campaign entry with Campaign ID `default`. This entry contains the default copy to use for all Campaign messages. [(screenshot)](https://cloud.githubusercontent.com/assets/1236811/23181245/1cf9c20e-f829-11e6-9fd8-e19f14193653.png)
 
 To override any of these fields for a specific Campaign with id 123, set the override on the desired field of the entry with the Campaign ID 123.
+
+### Available variables
+
+* `{{title}}` 
+* `{{tagline}}` - aka Call to action
+* `{{fact_problem}}` - aka Problem Fact / Problem Statement
+* `{{rb_noun}}` 
+* `{{rb_verb}}`
+* `{{rb_confirmation_msg}}` - Reportback confirmation message 
+
+#### Reportback 
+
+* `{{quantity}}` - Last Reportback quantity the current User has submitted
+
+#### Commands 
+
+* `{{cmd_reportback}}` - Begins a new Reportback submission
+* `{{cmd_member_support}}` - Opts current User out of CampaignBot and into Agent View
+
+These command values are defined as [Heroku config variables](https://cloud.githubusercontent.com/assets/1236811/19730271/7db27178-9b4e-11e6-97d6-b16659b13532.png).
