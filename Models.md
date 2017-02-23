@@ -5,23 +5,13 @@ Full list of fields can be found in [`app/models`](https://github.com/DoSomethin
 
 ## Campaign
 
-`campaigns` - models a DS Campaign
+`campaigns` - stores data for a DS Campaign
 
 * `_id` -- DS Campaign ID
-* `keywords` -- Array of Signup keywords, corresponding to keywords defined on the CampaignBot mData
-* [Any `CampaignBot` message overrides](https://github.com/DoSomething/gambit/wiki/Chatbot#overriding-responses), e.g. `msg_ask_quantity`
 * `mobilecommons_group_doing`* -- The Mobile Commons Group ID for Users with mobile numbers who have signed up but not yet reported back
 * `mobilecommons_group_completed`* -- The Mobile Commons Group ID for Users with mobile numbers who have reported back
 
-*These properties are not used in any Gambot logic, they're stored on Campaigns temporarily in Gambit API to expose to Quicksilver while we find better place to store
-
-## CampaignBot
-`campaignbots` -- models a Gambit Jr. CampaignBot
-
-Stores conversation messages for signing up for and completing a DS Campaign via chatting with the Gambit API `chatbot` endpoint.
-
-Gambit currently uses a single CampaignBot (id 41) for all Campaigns, defined by the `CAMPAIGNBOT_ID` config variable. Multiple CampaignBots could come in handy one day for language translations, or to support celebrity "take-overs", where the Campaign(s) conversations should have a different set of defaults.
-
+*These properties are not used in any Gambit logic, they're stored on Campaigns temporarily in Gambit API to expose to Quicksilver while we find better place to store
 
 ## DonorsChooseBot
 `donorschoosebots` -- models a Gambit Jr. DonorsChooseBot
