@@ -30,7 +30,7 @@ Our [Mobile Commons Campaign Chat OIP]([Mobile Commons Campaign](https://github.
 <img width="621" alt="screen shot 2016-10-07 at 1 54 11 pm" src="https://cloud.githubusercontent.com/assets/1236811/19206693/9f2f8786-8c9f-11e6-862e-cb295ba80227.png">
 
 #### Keywords
-The Chat mData is also triggered by all the Mobile Commons keywords we define on it, which correspond to keywords used to signup for DS Campaigns. [Each keyword needs to also manually added into the Gambit `campaigns` document's `keyword` property](https://github.com/DoSomething/gambit/wiki/Chatbot#adding-campaigns) on the DS Campaign it should post a Signup for. 
+The Chat mData is also triggered by all the Mobile Commons keywords we define on it, which correspond to keywords used to signup for DS Campaigns. [Each keyword must also be manually entered in Contentful](https://github.com/DoSomething/gambit/wiki/Admin#add-campaign).  
 
 
 ### Required configuration
@@ -56,10 +56,10 @@ A Signup Broadcast prompts members to signup for a DS Campaign.
 
 * The Signup Broadcast Conversation needs to trigger the CampaignBot Chat mData to handle the user's response as a Yes/No to signing up for the Broadcast Campaign.
 
-* The broadcast needs a corresponding document in the [Gambit `broadcasts` Mongo collection](https://github.com/DoSomething/gambit/wiki/Chatbot#signup-broadcasts).
+* The broadcast needs a corresponding [Broadcast entry in Contentful](https://github.com/DoSomething/gambit/wiki/Admin#add-broadcast).
 
 ### Reminders
 * Absolute Reminder broadcasts are sent as Mobile Commons Broadcasts, and prompt the member to reportback by texting in a keyword. We currently do not support use of an mData (e.g. reply YES to begin reporting back) -- see [#742](https://github.com/DoSomething/gambit/issues/742)
 
-* Relative Reminder messages are sent from Quicksilver, relative to the date of Signup or Reportback. The copy sent is set via the Campaign's `messages` property in its corresponding Gambit `campaigns` DB document.
+* Relative Reminder messages are sent from Quicksilver, relative to the date of Signup or Reportback. The copy sent is set via Contentful.
 
