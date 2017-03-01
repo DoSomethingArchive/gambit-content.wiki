@@ -15,6 +15,7 @@ We use [Contentful](https://www.contentful.com/) to manage:
    * Add any overrides specific to the Campaign from its entry, e.g. overriding its Scheduled Message Relative to Signup Date. See Campaign Defaults section below for more info.
 
 * Contentful: find or create the Keyword entry that members will text to signup for the Campaign. [(screenshot)](https://cloud.githubusercontent.com/assets/1236811/23181220/02437018-f829-11e6-91b1-9b8380f462c2.png)
+    * Add the keyword in all lowercase.
     * The Environment field should be set to `production`, unless you're looking to create a test Thor keyword.
 
 * Mobile Commons: Add the keyword to the Chatbot Production mData (or Thor, if adding test keywords).
