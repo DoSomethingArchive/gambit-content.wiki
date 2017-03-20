@@ -41,3 +41,11 @@ To post from Mobile Commons to your localhost (should rarely do this, but in cas
 * The last and most important step: Change the staging mData's back to the staging URL when you've finished testing. A better way around this might be to log the incoming requests with `logger.verbose`.
 
 * Stop ngrok
+
+## Testing on staging
+
+To test your branch on staging, manually deploy it to the Staging Heroku instance. 
+<img width="600" src="https://cloud.githubusercontent.com/assets/1236811/24105965/d64bb6b6-0d43-11e7-9bac-6073d8d7b6b4.png">
+
+If you've opened a pull request for the branch, the deployment will appear:
+<img width="600" src="https://cloud.githubusercontent.com/assets/1236811/24105928/b76e8804-0d43-11e7-87f3-aeafa327ba9a.png">
