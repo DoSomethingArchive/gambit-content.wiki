@@ -16,6 +16,7 @@ TLDR:
 * Create your feature branch from `develop`, named per issue, e.g. `issue-491`. 
 * Pull requests are opened against `develop`
 * Create release branches from `develop`, named per next release, e.g. `release-1.0.3`
+    * Before creating your release branch, make your local `develop` and `master` branches are up to date to avoid conflicts.
 * Update package.json to bump version number, commit to release branch
 * Merge release branch into `master` and tag with our release number 1.0.3
 * Deploy 1.0.3 to `master`
