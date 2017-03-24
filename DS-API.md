@@ -16,6 +16,4 @@ Gambit posts Campaign Signups and Reportbacks to Phoenix API (via [Phoenix JS](h
 
 ## Quicksilver
 
-Quicksilver posts to the Gambit Signups endpoint for each new Signup `id` and `source` event it processes -- to triggering delivery of a Signup confirmation SMS message. If the Signup source is not equal to the Gambit `DS_API_POST_SOURCE`, the chatbot looks up the given Signup ID and then its corresponding Signup User [from Northstar]((https://github.com/DoSomething/gambit/wiki/Chatbot#mdata)) to deliver the confirmation (if the Signup Campaign is defined in `CAMPAIGNBOT_CAMPAIGNS`).
-
-See [gambit pull#675](https://github.com/DoSomething/gambit/pull/675).
+See the [Quicksilver wiki page](https://github.com/dosomething/gambit/wiki/quicksilver).
