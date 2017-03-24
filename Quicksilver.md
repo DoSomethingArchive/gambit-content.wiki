@@ -44,3 +44,7 @@ When the message is delivered, the user is placed into Agent View. The Scheduled
 
 ### Frequency
 The Relative Reminders are sent daily around 3 PM EST.
+
+### Prioritization
+
+If a member signs up for multiple campaigns in the same day, the campaign for which they receive a relative reminder is determined by the order the node id appears in the heroku variable `campaignbot_campaigns`. So, if a user signs up for 7483, 2178, and 7703 on the same day, they will receive a relative reminder to signup for campaign 7483. ![(Screenshot)](https://cloud.githubusercontent.com/assets/19572934/24305614/0118ed5c-1094-11e7-9831-1292f30f96b9.png)
