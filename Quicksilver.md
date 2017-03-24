@@ -31,7 +31,8 @@ If a user has reported back for a Gambit Campaign, they should receive a text wi
 
 ### Request
 
-Quicksilver makes a **POST** request to the Gambit `/campaigns/:id/message` endpoint for each Gambit Campaign, and members in the Campaign's Doing or Completed Group passing:
+For each member in the Doing or Completed Group of a Gambit Campaign, Quicksilver makes a **POST** request to the Gambit `/campaigns/:id/message` endpoint if the date matches criteria above, passing data:
+
 * `phone` -- Phone number of the member to send message to
 * `type` -- Type of message to send, `scheduled_relative_to_signup_date` or `scheduled_relative_to_reportback_date`
 
