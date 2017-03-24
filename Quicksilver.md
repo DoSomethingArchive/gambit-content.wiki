@@ -10,6 +10,9 @@ The DoSomething Message Broker, Quicksilver, interacts with Gambit to implement 
 When a user signs up for a Gambit Campaign externally (not through a Gambit keyword) and we have their phone number stored in Northstar, they should receive a text with the External Signup Menu Message for the Campaign.
 
 ### Request
+Quicksilver makes a **GET** request to the Gambit `/campaigns` endpoint to determine the ID's of current Gambit campaigns, and caches these results. 
+* todo: how often are they cached?
+
 Quicksilver makes a **POST** request to the Gambit `/signups` endpoint for each External Signup, passing:
 * `id` -- Signup ID
 * `source` -- Signup source, e.g. `niche`
@@ -17,8 +20,9 @@ Quicksilver makes a **POST** request to the Gambit `/signups` endpoint for each 
 When the message is delivered, the user is placed into the Chatbot Mobile Commons Campaign: all replies will be sent to Gambit via the Chatbot mData.
 
 ### Frequency
-[add info here]
 
+* **GET** `/campaigns` - [add info here]
+* **POST** `/signups` - [add info here]
 
 ## Scheduled Relative Messages
 Quicksilver posts to the `/campaigns/:id/message` endpoint for Gambit Campaigns relative to the dates of certain Campaign events:
