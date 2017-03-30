@@ -47,7 +47,7 @@ We need to setup a baseline. It can easily be done by analyzing metrics in Herok
 
     siege --header 'x-gambit-api-key:<API KEY GOES HERE>' --header 'Content-Type:application/x-www-form-urlencoded' -f urls.txt -c1 -r 500
 
-> This command reads a `\r\n` delimited file named `urls.txt` that has 500 URLs. Each URL is of the form: `https://ds-mdata-responder-staging.herokuapp.com/v1/chatbot/ POST phone=5550002400&profile_id=495&keyword=BOOKBOT`. This command will mimic the response of hundreds of users after a broadcast.
+> This command reads a `\r\n` delimited file named `urls.txt` that has 500 URLs. Each URL is of the form: `http://localhost:5000/v1/chatbot/ POST phone=5550002400&profile_id=495&keyword=TACOS`. This command will mimic the response of hundreds of users after a broadcast.
 
 > Result
 
