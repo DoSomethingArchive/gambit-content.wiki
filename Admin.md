@@ -1,6 +1,4 @@
-The DS Campaigns running on Gambit are defined by the published keywords in Contentful.
-
-We use [Contentful](https://www.contentful.com/) to manage: 
+The DS Campaigns running on Gambit are defined by the published keywords in [Contentful](https://www.contentful.com/). We use Contentful to manage: 
 * **Campaigns**: The message content that Gambit sends to support DS Campaign signup and completion
 * **Keywords**: Associates a Mobile Commons keyword with its corresponding DS Campaign
 * **Broadcasts**: Associates a Mobile Comons Signup broadcast with its corresponding DS Campaign
