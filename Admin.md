@@ -1,7 +1,4 @@
-The DS Campaigns running on Gambit are defined by the Heroku `CAMPAIGNBOT_CAMPAIGNS` config var, expecting a comma separated string of campaign ID's.
-````
-CAMPAIGNBOT_CAMPAIGNS=362,2900,2070
-````
+The DS Campaigns running on Gambit are defined by the published keywords in Contentful.
 
 We use [Contentful](https://www.contentful.com/) to manage: 
 * **Campaigns**: The message content that Gambit sends to support DS Campaign signup and completion
@@ -20,15 +17,11 @@ We use [Contentful](https://www.contentful.com/) to manage:
 
 * Mobile Commons: Add the keyword to the Chatbot Production mData (or Thor, if adding test keywords).
 
-* Heroku: Add the Campaign ID to the `GAMBIT_CHATBOT_CAMPAIGNS` config setting once the DS Campaign is configured with its Current Run in Phoenix. Changing the config setting will restart Gambit, which creates the relevant Doing/Completed Groups in Mobile Commons.
-
 * Alert the Quicksilver team via Slack that the Quicksilver Messaging Groups must be reset (this is a manual process)
 
 ### Remove Campaign
 
 * Mobile Commons: Remove each keyword for the Campaign from the Chatbot mData
-
-* Heroku: Remove the Campaign ID from the `GAMBIT_CHATBOT_CAMPAIGNS` config setting 
 
 * Contentful: Unpublish each keyword's Keyword entry in Contentful. 
 
