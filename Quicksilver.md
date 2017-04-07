@@ -47,4 +47,34 @@ The Relative Reminders are sent daily around 3 PM EST.
 
 ### Prioritization
 
-If a member signs up for multiple campaigns in the same day, the campaign for which they receive a relative reminder is determined by the order the node id appears in the heroku variable `campaignbot_campaigns`. So, if a user signs up for 7483, 2178, and 7703 on the same day, they will receive a relative reminder to signup for campaign 7483. ![(Screenshot)](https://cloud.githubusercontent.com/assets/19572934/24305614/0118ed5c-1094-11e7-9831-1292f30f96b9.png)
+If a member signs up for multiple campaigns in the same day, the campaign for which they receive a relative reminder is determined by the order the node id appears in the [Gambit **GET** `/campaigns` response](http://ds-mdata-responder.herokuapp.com/v1/campaigns).  
+
+So, if a user signs up for 2178, 3590, and 7483 on the same day, they will receive a relative reminder to signup for campaign 2178.
+```
+// http://ds-mdata-responder.herokuapp.com/v1/campaigns
+
+{
+  "data": [
+    {
+      "id": "2178",
+      "title": "Give a Spit About Cancer",
+      "status": "active",
+      ...
+    {
+      "id": "3590",
+      "title": "Shower Songs",
+      "status": "active",
+      ...
+    },
+    {
+      "id": "7483",
+      "title": "Rinse, Recycle, Repeat",
+      "status": "active",
+      ...
+    },
+```
+There is currently no sort order defined, as the Gambit `campaigns` router queries keywords first, and compiles then analyzes to compile the list of the unique campaigns.
+
+* We'd need to add a new field like Priority to the Contentful Campaign content type to enforce a sort order.
+
+* Previously, the sort order was set by the heroku variable `CAMPAIGNBOT_CAMPAIGNS`. This was deprecated in https://github.com/DoSomething/gambit/pull/802 (didn't know at the time of development+deploy that the sort order was used by Quicksilver)
