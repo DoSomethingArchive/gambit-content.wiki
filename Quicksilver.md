@@ -75,6 +75,6 @@ So, if a user signs up for 2178, 3590, and 7483 on the same day, they will recei
 ```
 There is currently no sort order defined, as the Gambit `campaigns` router queries keywords first, and compiles then analyzes to compile the list of the unique campaigns.
 
-* We'd need to add a new field like Priority to the Contentful Campaign content type to enforce a sort order.
+* We'd need to add a new field like Priority to the Contentful Campaign content type to enforce a sort order, and make a code change in the `campaigns` router to sort by it.
 
 * Previously, the sort order was set by the heroku variable `CAMPAIGNBOT_CAMPAIGNS`. This was deprecated in https://github.com/DoSomething/gambit/pull/802 (didn't know at the time of development+deploy that the sort order was used by Quicksilver)
