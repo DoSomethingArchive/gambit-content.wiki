@@ -1,6 +1,6 @@
 We use Mobile Commons as our SMS provider to send and receive messages for completing DS Campaigns.
 
-**Note**  Staffers testing Gambit / Mobile Commons conversations may run into messaging rate limits. A staffer's User Profile mobile number needs to match their Mobile Commons Account mobile number. Reference [this thread](https://dosomething.slack.com/archives/C0LCXAWCT/p1469546243000032) for more details.
+**Note**:  Staffers testing Gambit / Mobile Commons conversations may run into messaging rate limits. A staffer's User Profile mobile number needs to match their Mobile Commons Account mobile number. Reference [this thread](https://dosomething.slack.com/archives/C0LCXAWCT/p1469546243000032) for more details.
 
 ## Mobile Commons Campaign
 
