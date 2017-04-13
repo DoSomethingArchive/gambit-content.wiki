@@ -1,5 +1,7 @@
 We use Mobile Commons as our SMS provider to send and receive messages for completing DS Campaigns.
 
+**Note**  Staffers testing Gambit / Mobile Commons conversations may run into messaging rate limits. A staffer's User Profile mobile number needs to match their Mobile Commons Account mobile number. Reference https://dosomething.slack.com/archives/C0LCXAWCT/p1469546243000032 for more details.
+
 ## Mobile Commons Campaign
 
 The Gambot receives sends SMS messages using a single [Mobile Commons Campaign](https://mobilecommons.zendesk.com/hc/en-us/articles/202052534-REST-API#ListCampaigns) configured with 2 Opt-in Paths (OIPs):
