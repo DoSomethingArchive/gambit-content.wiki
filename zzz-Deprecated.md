@@ -1,3 +1,9 @@
+Documentation for code that's been removed from the repo.
+
+* [Legacy DS campaign endpoints](https://github.com/DoSomething/code-graveyard/wiki/Gambit-legacy)
+
+## DonorsChooseBot
+
 The `donorschoosebot` route handles conversations with the DonorsChooseBot, used to donate to a DonorsChoose.org project closest to the User's zip code. A donation requires first name, email, and zip code (to find the closest project to their zip code and then donate to it).
 
 The DonorsChooseBot retrieves and saves the User's first name, email, and zip in their Mobile Commons Profile. This endpoint was built before the `CampaignBot`, so we didn't have a `User` or DS API integration built out yet.
