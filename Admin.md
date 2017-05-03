@@ -23,6 +23,8 @@ The DS Campaigns running on Gambit are defined by the published keywords in [Con
 
 * Contentful: Unpublish each keyword's Keyword entry in Contentful. 
 
+* Alert the Quicksilver team via Slack that the Quicksilver Messaging Groups must be reset (this is a manual process)
+
 ### Add Broadcast
 A Signup Broadcast supports signing up a Member for a given Campaign based on whether they respond with a Yes or No message. 
 
@@ -47,6 +49,7 @@ To override any of these fields for a specific Campaign with id 123, set the ove
 * `{{rb_noun}}` 
 * `{{rb_verb}}`
 * `{{rb_confirmation_msg}}` - Reportback confirmation message 
+* `{{keyword}}` - The Campaign Signup keyword
 
 #### Reportback 
 
