@@ -16,6 +16,8 @@ Gambit executes a series of API requests to determine the reply message:
 * DS API -- Get User and Campaign State
 * Contentful -- Get Message copy to send based on User/Campaign State
 
+This is an example flow chart of when a user texts in a Campaign Signup keyword:
+
 <img src="https://cloud.githubusercontent.com/assets/1236811/26090808/13902bd4-39bc-11e7-8b91-44e0994372c8.png">
 
 [Link](https://cloud.githubusercontent.com/assets/1236811/26090808/13902bd4-39bc-11e7-8b91-44e0994372c8.png)
