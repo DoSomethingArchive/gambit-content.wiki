@@ -7,6 +7,7 @@ We use [Mobile Commons](https://www.mobilecommons.com/) to receive text messages
 When Gambit doesn't know how to respond to an incoming message, the user is placed into Agent View, a Mobile Commons tool used for our Member Support team to text back and forth with the member directly.
 
 <img src="https://cloud.githubusercontent.com/assets/1236811/26091362/914c70f2-39bf-11e7-95f0-8e49f15e5a20.png">
+
 [Link](https://cloud.githubusercontent.com/assets/1236811/26091362/914c70f2-39bf-11e7-95f0-8e49f15e5a20.png)
 
 ## Reply Messages
@@ -15,5 +16,6 @@ Gambit executes a series of API requests to determine the reply message:
 * DS API -- Get User and Campaign State
 * Contentful -- Get Message copy to send based on User/Campaign State
 
- <img src="ttps://cloud.githubusercontent.com/assets/1236811/26090808/13902bd4-39bc-11e7-8b91-44e0994372c8.png">
-[Link](ttps://cloud.githubusercontent.com/assets/1236811/26090808/13902bd4-39bc-11e7-8b91-44e0994372c8.png)
+<img src="https://cloud.githubusercontent.com/assets/1236811/26090808/13902bd4-39bc-11e7-8b91-44e0994372c8.png">
+
+[Link](https://cloud.githubusercontent.com/assets/1236811/26090808/13902bd4-39bc-11e7-8b91-44e0994372c8.png)
