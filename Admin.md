@@ -15,7 +15,7 @@ The DS Campaigns running on Gambit are defined by the published keywords in [Con
 
 * Mobile Commons: Add the keyword to the Chatbot Production mData (or Thor, if adding test keywords).
 
-* Alert the Quicksilver team via Slack that the Quicksilver Messaging Groups must be reset (this is a manual process)
+* Alert the Messaging team via Slack that the Quicksilver Gambit Campaigns cache must be flushed ([this is a manual process](https://github.com/DoSomething/gambit/wiki/Quicksilver#how-to-flush-quicksilver-cache))
 
 ### Remove Campaign
 
@@ -23,7 +23,7 @@ The DS Campaigns running on Gambit are defined by the published keywords in [Con
 
 * Contentful: Unpublish each keyword's Keyword entry in Contentful. 
 
-* Alert the Quicksilver team via Slack that the Quicksilver Messaging Groups must be reset (this is a manual process)
+* Alert the Messaging team via Slack that the Quicksilver Gambit Campaigns cache must be flushed ([this is a manual process](https://github.com/DoSomething/gambit/wiki/Quicksilver#how-to-flush-quicksilver-cache))
 
 ### Add Broadcast
 A Signup Broadcast supports signing up a Member for a given Campaign based on whether they respond with a Yes or No message. 
