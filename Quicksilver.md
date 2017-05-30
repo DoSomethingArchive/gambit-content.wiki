@@ -4,14 +4,26 @@ The DoSomething Message Broker, Quicksilver, interacts with Gambit to implement 
 * **Gambit Campaign** -- A DS Campaign currently running on Gambit (it has a live keyword defined in Mobile Commons / Contentful)
 * **External Signup** -- A Signup that did not originate from texting in a keyword to Gambit, e.g. a signup from the web, or a Niche user
 
+## Campaigns Cache
+
+Quicksilver makes a **GET** request to the Gambit `/campaigns` endpoint to determine the ID's of current Gambit campaigns, and caches these results. 
+
+### Frequency
+This process is done manually anytime campaigns are added/removed from Gambit (usually once a month). 
+
+### How to flush Quicksilver cache: 
+* [Log into MBC PHP](https://github.com/DoSomething/ServerConfig/wiki/2.2-Quicksilver-PHP-Apps#ssh-access)
+* Restart `mbc-registration-mobile` and `messaging-groups-consumer`:
+ 
+```
+ssh mbc-php
+_upstart_jobs | grep mbc-registration-mobile | sort | xargs -n1 sudo restart
+_upstart_jobs | grep messaging-groups-consumer | sort | xargs -n1 sudo restart
+```
 
 ## External Signup Confirmation Messages
 
 When a user signs up for a Gambit Campaign externally (not through a Gambit keyword) and we have their phone number stored in Northstar, they should receive a text with the External Signup Menu Message for the Campaign.
-
-### Request
-Quicksilver makes a **GET** request to the Gambit `/campaigns` endpoint to determine the ID's of current Gambit campaigns, and caches these results. 
-* todo: how often are they cached?
 
 Quicksilver makes a **POST** request to the Gambit `/signups` endpoint for each External Signup, passing:
 * `id` -- Signup ID
@@ -20,9 +32,7 @@ Quicksilver makes a **POST** request to the Gambit `/signups` endpoint for each 
 When the message is delivered, the user is placed into the Chatbot Mobile Commons Campaign: all replies will be sent to Gambit via the Chatbot mData.
 
 ### Frequency
-
-* **GET** `/campaigns` - [add info here]
-* **POST** `/signups` - [add info here]
+Happens on demand per created Signup. We'll see a spike of these requests when an import like Niche runs, that's creating bulk signups per Campaign.
 
 ## Scheduled Relative Messages
 Quicksilver posts to the `/campaigns/:id/message` endpoint for Gambit Campaigns relative to the dates of certain Campaign events:
