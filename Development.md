@@ -1,4 +1,16 @@
+## Contributing 
+
 Adding a new config variable? Update the [env.example](https://github.com/DoSomething/gambit/blob/develop/.env.example).
+
+## Consolebot
+
+Start Gambit locally and open another terminal window. Run the Gambit root directory, run `node shell`.
+
+The text you enter will post to your local `chatbot` endpoint.
+
+Usage:
+* `keyword:[input]` -- Posts input as a keyword, e.g. `keyword:mirrorbot`
+* `photo` -- Sends config photo
 
 ## Debugging
 
