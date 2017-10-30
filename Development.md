@@ -1,6 +1,6 @@
 ## Contributing 
 
-Starting in release **4.9.2** we follow wunder.io's Git workflow:  **[Wunderflow](http://wunderflow.wunder.io/)**. Going forward, contributions to this repo must adhere to the steps in the linked guide.
+Starting in release[4.9.2](https://github.com/DoSomething/gambit/releases/tag/4.9.2) we follow wunder.io's Git workflow:  **[Wunderflow](http://wunderflow.wunder.io/)**. Going forward, contributions to this repo must adhere to the steps in the linked guide.
 
 
 Adding a new config variable? Update the [env.example](https://github.com/DoSomething/gambit/blob/develop/.env.example).
