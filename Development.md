@@ -1,5 +1,8 @@
 ## Contributing 
 
+Starting in release **4.9.2** we follow wunder.io's Git workflow:  **[Wunderflow](http://wunderflow.wunder.io/)**. Going forward, contributions to this repo must adhere to the steps in the linked guide.
+
+
 Adding a new config variable? Update the [env.example](https://github.com/DoSomething/gambit/blob/develop/.env.example).
 
 ## Consolebot
@@ -16,27 +19,6 @@ Usage:
 
 Our `LOGGING_LEVEL` config variable defaults to `info`. Setting it to `debug` will output more debug information in the console.
 
-## Branching
-
-We use [gitflow](http://nvie.com/posts/a-successful-git-branching-model/#creating-a-release-branch) to maintain a `develop` branch and a `master` branch. 
-
-**All deployments are done from `master`** -- making it easy to see current code on production.
-
-Follow the steps for creating and finishing a release branch. http://nvie.com/posts/a-successful-git-branching-model/#creating-a-release-branch
-
-TLDR: 
-* Create your feature branch from `develop`, named per issue, e.g. `issue-491`. 
-* Pull requests are opened against `develop`
-* Create release branches from `develop`, named per next release, e.g. `release-1.0.3`
-    * Before creating your release branch, make your local `develop` and `master` branches are up to date to avoid conflicts.
-* Update package.json to bump version number, commit to release branch
-* Merge release branch into `master` and tag with our release number 1.0.3
-* Deploy 1.0.3 to `master`
-* Merge `release-1.0.3` back into `develop`
-* Delete the release branch
-* Celebrate
-
-For [hotfixes](http://nvie.com/posts/a-successful-git-branching-model/#hotfix-branches) - create a hotfix branch from `master`.
 
 ## Running locally
 
