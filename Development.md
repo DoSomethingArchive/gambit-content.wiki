@@ -9,13 +9,6 @@ Adding a new config variable? Update the [env.example](https://github.com/DoSome
 The `LOGGING_LEVEL` config variable defaults to `info`. Setting it to `debug` will output more debug information in the console.
 
 
-## Running locally
-
-* `sudo mongod`
-* `heroku local`
-
-Post to your local Gambit API [per docs](https://github.com/DoSomething/gambit/tree/develop/documentation) with a client like Postman or Paw.
-
 ## Testing on staging
 
 To test your branch on staging, manually deploy it to the Staging Heroku instance. 
