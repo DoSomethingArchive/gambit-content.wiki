@@ -14,12 +14,12 @@ The Signup's `total_quantity_submitted` and `reportback` properties are inspecte
 POST /signups
 ```
 
-If a Signup doesn't exist, create it.
+If a Signup doesn't exist, Gambit executes a `POST /signups` request to create a new Signup, passing a `source`, `campaign_id`, `campaign_run_id` and `user_id`.
 
 ## Create a Post
 ```
 POST /posts
 ```
-If this the User's first Post for their Signup, and it has a draft submission containing a quantity, photo, caption, and `why_participated`, create a new Post.
+If this the User's first Post for their Signup, and it has a draft [ReportbackSubmission](https://github.com/DoSomething/gambit-campaigns/blob/master/app/models/ReportbackSubmission.js) with `quantity`, `photo`, `caption`, and `why_participated` properties set, Gambit executes a `POST /posts` request to create a new Post.
 
 If the User has already submitted a Post, the `why_participated` is not passed, as Gambit doesn't ask for it a second time.
