@@ -1,4 +1,4 @@
-The Gambit Campaigns `POST /receive-message` endpoint integrates with the **[Rogue API v2](https://github.com/DoSomething/gambit-campaigns/blob/master/lib/rogue.js)** to get and create User Campaign activity:
+The Gambit Campaigns `POST /receive-message` endpoint [integrates](https://github.com/DoSomething/gambit-campaigns/blob/master/lib/rogue.js) with the **[Rogue API v2](https://github.com/DoSomething/rogue/tree/master/documentation#v2)** to get and create User Campaign activity:
 
 ## Get a Signup
 ```
