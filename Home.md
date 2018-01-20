@@ -1,6 +1,39 @@
-Gambit Campaigns is a microservice used by Gambit Conversations, providing:
-* List of SMS keywords and the Campaign they are associated with
-* All available SMS message templates for a Campaign conversation
-* A `POST /receive-message` endpoint to save Rogue Signups and Posts from inbound Gambit Conversations messages
+Gambit Campaigns provides three resources:
+* `GET /campaigns` - lists all Campaigns that have keywords published
+* `GET /campaigns/:id` - lists all templates for a specific Campaign conversation
+* `POST /receive-message` - saves inbound Gambit Conversations messages as Rogue Signups and Posts 
 
-[Here is a flowchart of the Gambit/Rogue relationship.](https://www.lucidchart.com/documents/edit/ba193631-9782-45b1-a2d6-c0d0758f01a3#)
+## Campaign conversations
+
+Gambit Conversations posts to the Gambit Campaigns `POST /receive message` endpoint when it's determined that an inbound message should be parsed for Campaign Signup data, passing the User's `northstarId`, their current `campaignId`, the inbound message `text` and `mediaUrl`.
+
+For each `POST /receive-message` request, Gambit Campaigns checks:
+
+* Does a Signup exist for this User and Campaign? (Rogue `GET /v2/activity`)
+
+    * If NO - Create Signup (Rogue `POST /v2/signups`), and reply to User with `gambitSignupMenu` template, which prompts User to text START once they've completed the Campaign.
+
+    * IF YES - does a draft Reportback Submission exist for the Signup?
+        * If YES - proceed to next check
+        * If NO: Did user text START command?
+            * If YES - create a draft Reportback Submission for the Signup and reply to User with `askQuantity` template.
+            * If NO - reply to User with `invalidSignupMenuCommand`, which prompts them to text START.
+
+* Does the draft Submission contain a quantity?
+    * If NO - reply to User with `askQuantity` template
+
+* Does the draft Submission contain a photo?
+    * If NO - reply to User with `askPhoto` template
+
+* Does the draft Submission contain a caption?
+    * If NO - reply to User with `askCaption` template
+
+
+* Is this the User's first Post for the Campaign?
+    * If YES - reply to User with `askWhyParticipated` template. When user responds with why they participated, post the submission to Rogue as the first Post for the Signup. 
+    * If NO - post the submission to Rogue as another Post for the Signup. The `why_participated` property is only collected on the User's first Post for the Signup.
+
+
+
+## Links
+* [Gambit/Rogue flowchart](https://www.lucidchart.com/documents/edit/ba193631-9782-45b1-a2d6-c0d0758f01a3#)
