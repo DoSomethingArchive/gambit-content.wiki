@@ -7,11 +7,11 @@ Gambit Campaigns provides three resources:
 
 Gambit Conversations posts to the Gambit Campaigns `POST /receive message` endpoint when it's determined that an inbound message should be parsed for Campaign Signup data, passing the User's `northstarId`, their current `campaignId`, the inbound message `text` and `mediaUrl`.
 
-For each `POST /receive-message` request, Gambit Campaigns checks:
+For each `POST /receive-message` request, Gambit Campaigns [integrates with Rogue](https://github.com/dosomething/gambit-campaigns/wiki/rogue) to check:
 
-* Does a Signup exist for this User and Campaign? (Rogue `GET /v2/activity`)
+* Does a Signup exist for this User and Campaign?
 
-    * If NO - Create Signup (Rogue `POST /v2/signups`), and reply to User with `gambitSignupMenu` template, which prompts User to text START once they've completed the Campaign.
+    * If NO - Create Signup, and reply to User with `gambitSignupMenu` template, which prompts User to text START once they've completed the Campaign.
 
     * IF YES - does a draft Reportback Submission exist for the Signup?
         * If YES - proceed to next check
